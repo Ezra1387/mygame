@@ -11,3 +11,17 @@
 - [x] Add collection filters by rarity
 - [x] Add duplicate card tracking
 - [x] Add persistent statistics tracking
+- [ ] Add card attributes/stats (PPG, RPG, APG, etc.)
+- [ ] Add card sets/collections with completion rewards
+- [ ] Add achievements system
+- [ ] Add shop to buy packs with coins
+- [ ] Add card grading/condition system
+- [ ] Add foil/parallel variants
+- [ ] Add trading post for card exchange
+- [ ] Add leaderboards (local storage)
+- [ ] Add card evolution/upgrading system
+- [ ] Add enhanced visual effects and animations
+- [ ] Add sound effect simulation (visual feedback)
+- [ ] Add collection completion bonuses
+- [ ] Add weekly challenges
+- [ ] Add card crafting/dusting system
