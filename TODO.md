@@ -1,3 +1,13 @@
 - [x] Make index.html with a basketball card pack opening screen
 - [x] Add 5 rarities: common, rare, epic, legendary, mythic
 - [x] Add an auction page
+- [x] Add collection viewer page with stats
+- [x] Add daily rewards system with streak bonuses
+- [x] Add statistics dashboard
+- [x] Add player images from NBA CDN
+- [x] Add enhanced pack opening animation
+- [x] Add card detail modal
+- [x] Add auction filters (search, rarity, sort)
+- [x] Add collection filters by rarity
+- [x] Add duplicate card tracking
+- [x] Add persistent statistics tracking
