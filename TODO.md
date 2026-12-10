@@ -1,0 +1,3 @@
+- [ ] Make index.html with a basketball card pack opening screen
+- [ ] Add 5 rarities: common, rare, epic, legendary, mythic
+- [ ] Add an auction page
