@@ -267,7 +267,8 @@ const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
 const packs={starter:{name:'Rookie Pack',cost:150},pro:{name:'All-Star Pack',cost:400},elite:{name:'Legends Pack',cost:800}};
 let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[],totalPulled:0};
-try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}\nstate.totalPulled=Math.max(Number(state.totalPulled)||0,Array.isArray(state.cards)?state.cards.length:0);
+try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}
+state.totalPulled=Math.max(Number(state.totalPulled)||0,Array.isArray(state.cards)?state.cards.length:0);
 /* Upgrade older saved fantasy cards to real-player portraits without resetting progress. */
 state.cards.forEach((c,i)=>{if(!c.photo){const p=players[i%players.length];Object.assign(c,{name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2)});}});
 function save(){localStorage.setItem('fullcourt-save',JSON.stringify(state))}
