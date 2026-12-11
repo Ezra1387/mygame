@@ -392,6 +392,23 @@ body{background:radial-gradient(ellipse at 50% -15%,#244c70 0,transparent 42%),r
 @media(max-width:620px){.app{padding:0 13px 40px}.topbar{height:70px}.brand{font-size:22px}.layout{padding-top:17px}.hero{padding:26px 22px;min-height:260px}.hero h1{font-size:46px}.hero p{font-size:11px;max-width:270px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-grid{grid-template-columns:1fr}.pack-tile{min-height:175px}.pack-screen{padding:18px 13px 20px}.pack-screen-head{align-items:flex-start}.pack-screen-title{font-size:28px}.pack-edition{font-size:7px}.pack-stage{min-height:390px}.hobby-box-art{width:170px;height:210px;left:calc(50% - 190px);top:95px;opacity:.75;transform:scale(.8) rotateY(-17deg) rotateZ(-5deg)}.box-side{height:200px}.box-front>b{font-size:35px}.pack-wrapper{margin-left:72px}.big-pack{width:170px;height:245px}.pack-logo{font-size:43px}.pack-foil-top{height:53px}.pack-foil-bottom{top:65px}.physical-stack{height:345px}.stack-cards{width:220px;height:315px}.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-tools{padding:10px}.stats .stat{padding:13px}.stat strong{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.hobby-box-art,.box-front:after,.foil-glint{animation:none!important}.pack-screen.opening .pack-wrapper,.pack-screen.opening .pack-foil-top,.pack-screen.opening .pack-foil-bottom,.pack-screen.opening .pack-top-seal{animation-duration:.01ms!important}}
 
+
+/* Clear, reliable controls and a less synthetic collector-club visual language. */
+button,.pack-tile{touch-action:manipulation}
+.pack-tile{isolation:isolate;cursor:pointer}
+.pack-tile>*{pointer-events:none}
+.pack-tile .pack-art{pointer-events:none}
+#openPack,#revealNext{position:relative;z-index:6;pointer-events:auto;min-height:48px}
+.pack-actions{position:relative;z-index:6}
+.pack-screen-head{position:relative;z-index:2}
+.pack-stage{isolation:isolate}
+.hobby-box-art{pointer-events:none}
+.pack-wrapper{pointer-events:none}
+.stack-stage{position:relative;z-index:3}
+.stack-top{touch-action:pan-y;cursor:grab}
+.stack-top:active{cursor:grabbing}
+.toast{z-index:100}
+@media(max-width:620px){.pack-actions .primary{width:100%;max-width:340px}.pack-tile{min-height:155px}}
 </style>
 </head>
 <body>
@@ -588,7 +605,14 @@ const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
 const packs={starter:{name:'Rookie Pack',cost:150},pro:{name:'All-Star Pack',cost:400},elite:{name:'Legends Pack',cost:800}};
 let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[],dailyDate:'',dailyStreak:0};
-try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object'&&!Array.isArray(saved))state=Object.assign(state,saved)}catch(e){}
+/* Normalize old or partially written saves before touching collection data. */
+state.coins=Number.isFinite(Number(state.coins))?Math.max(0,Number(state.coins)):1000;
+state.packs=Number.isFinite(Number(state.packs))?Math.max(0,Number(state.packs)):0;
+state.cards=Array.isArray(state.cards)?state.cards.filter(c=>c&&typeof c==='object'):[];
+state.claimed=Array.isArray(state.claimed)?state.claimed:[];
+state.missions=state.missions&&typeof state.missions==='object'?state.missions:{open:false,collect:false,sell:false};
+state.chosen=packs[state.chosen]?state.chosen:'starter';
 /* Upgrade older saved fantasy cards to real-player portraits without resetting progress. */
 state.cards.forEach((c,i)=>{if(!c.photo){const p=players[i%players.length];Object.assign(c,{name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2)});}});
 function save(){
@@ -721,9 +745,16 @@ function open(type){
  },1250);
 }
 function selectPack(type){if(packOpening||pendingCards){toast('Finish the pack you already opened first.');return}state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#openPack').hidden=false;$('#packWrapper').hidden=false;$('#stackStage').hidden=true;$('#revealNext').hidden=true;$('#revealStatus').hidden=true;$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
-$$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
-$$('[data-buy]').forEach(b=>b.addEventListener('click',()=>{go('packs');selectPack(b.dataset.buy);setTimeout(()=>open(b.dataset.buy),100)}));
-$('#openPack').addEventListener('click',()=>open(state.chosen));$('#revealNext').addEventListener('click',()=>{if(pendingCards&&revealIndex>=5)finishReveal();else revealNext()});$('#reveals').addEventListener('click',e=>{if(e.target.closest('[data-reveal-slot]'))revealNext()});
+/* One delegated input path keeps pack controls live after view changes and rerenders. */
+document.addEventListener('click',e=>{
+ const pick=e.target.closest('[data-select]');
+ if(pick){selectPack(pick.dataset.select);return}
+ const buy=e.target.closest('[data-buy]');
+ if(buy){go('packs');selectPack(buy.dataset.buy);window.setTimeout(()=>open(buy.dataset.buy),120);return}
+ if(e.target.closest('#openPack')){open(state.chosen);return}
+ if(e.target.closest('#revealNext')){if(pendingCards&&revealIndex>=5)finishReveal();else revealNext();return}
+ if(e.target.closest('[data-reveal-slot]'))revealNext();
+});
 function renderRecent(){const list=state.cards.slice(-3).reverse();$('#recent').innerHTML=list.length?list.map(c=>'<div class="activity-row"><div><b>'+c.name+'</b><br><span>'+c.team+' · '+c.rarity+'</span></div><b>'+c.rating+' OVR</b></div>').join(''):'<div class="activity-row"><span>No cards yet. Your first pack is waiting.</span><b>—</b></div>'}
 function renderCollection(){let cards=state.cards.slice();const q=($('#searchCards')?.value||'').toLowerCase(),rarity=$('#filterRarity')?.value||'all',sort=$('#sortCards')?.value||'new';cards=cards.filter(c=>(c.name+' '+c.team).toLowerCase().includes(q)&&(rarity==='all'||c.rarity===rarity));if(sort==='rating')cards.sort((a,b)=>b.rating-a.rating);else if(sort==='rarity')cards.sort((a,b)=>b.value-a.value);else cards.sort((a,b)=>b.time-a.time);$('#collectionGrid').innerHTML=cards.length?cards.map(cardHTML).join(''):'<div class="empty"><b>NO MATCHING CARDS</b>Try another search or open a pack to find more players.</div>'}
 ['searchCards','filterRarity','sortCards'].forEach(id=>$('#'+id).addEventListener('input',renderCollection));
