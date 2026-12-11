@@ -53,6 +53,25 @@
 .card.rarity-Mythic{box-shadow:0 0 0 1px #ff719a,0 0 30px #ff719a66,0 12px 25px #0008}
 @media(max-width:620px){.pack-stage{min-height:300px}.big-pack{width:165px;height:235px}.card-name{font-size:16px}}
 
+
+/* Premium pack finishes and a more physical pack-opening stage. */
+.pack-screen{position:relative;background:radial-gradient(ellipse at 50% 37%,#34465c 0%,#172333 38%,#0d141e 78%);}
+.pack-stage:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#ffffff18 0%,#ffffff08 42%,transparent 70%);pointer-events:none;}
+.big-pack{isolation:isolate;transform-style:preserve-3d;border:1px solid #fff9;}
+.big-pack:before{box-shadow:inset 0 0 0 1px #ffffff66,inset 0 0 18px #fff3;}
+.big-pack .pack-logo{line-height:.78;}
+.big-pack .pack-seal{padding:7px 4px;border-top:1px solid #ffffff66;border-bottom:1px solid #ffffff44;background:#0002;}
+#packScreen[data-pack="pro"] .big-pack{background:linear-gradient(112deg,#e7f7ff 0%,#65b9ed 13%,#174c80 34%,#0d294c 53%,#4b9ed2 76%,#d8f5ff 100%);box-shadow:0 28px 65px #000b,inset 0 0 0 2px #fff9,inset 8px 0 16px #fff5,inset -10px 0 18px #061b3999;}
+#packScreen[data-pack="pro"] .big-pack:before{border-color:#c9efff;}
+#packScreen[data-pack="elite"] .big-pack{background:linear-gradient(112deg,#f8e7ff 0%,#b47ae0 13%,#55217e 34%,#24103d 53%,#8844bd 76%,#f1d5ff 100%);box-shadow:0 28px 65px #000b,inset 0 0 0 2px #fff9,inset 8px 0 16px #fff5,inset -10px 0 18px #210b3999;}
+#packScreen[data-pack="elite"] .big-pack:before{border-color:#f1d5ff;}
+.pack-tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.pack-tile .pack-art{filter:saturate(1.15);}
+.card{transition:transform .25s ease,filter .25s ease;transform-style:preserve-3d;}
+.card:hover{transform:translateY(-7px) rotateY(-3deg);filter:brightness(1.08);}
+.card-inner{isolation:isolate;}
+.card.rarity-Epic{box-shadow:0 0 0 1px #bd8bff99,0 0 18px #9a62df44,0 12px 25px #0008;}
+@media(prefers-reduced-motion:reduce){.big-pack .foil-glint,.card,.card.rarity-Rare .card-inner:before,.card.rarity-Epic .card-inner:before,.card.rarity-Legendary .card-inner:before,.card.rarity-Mythic .card-inner:before{animation:none!important;transition:none!important}.card:hover{transform:none;}}
 </style>
 </head>
 <body>
@@ -95,7 +114,7 @@
   <button class="pack-tile featured" data-select="pro"><span class="tag">400 COINS</span><h3>ALL-STAR PACK</h3><p>5 cards · Rare and Epic boosted</p><span class="pack-art blue"></span></button>
   <button class="pack-tile" data-select="elite"><span class="tag">800 COINS</span><h3>LEGENDS PACK</h3><p>5 cards · Legendary chance increased</p><span class="pack-art purple"></span></button>
  </div>
- <div class="pack-screen" id="packScreen"><div class="eyebrow" id="chosenName">ROOKIE PACK SELECTED</div><div class="pack-stage"><div class="big-pack"><div class="pack-logo">FULL<br>COURT<small>TRADING CARDS</small></div><div class="pack-seal">2026 · FIRST EDITION</div><div class="foil-glint"></div></div></div><div class="pack-actions"><button class="primary" id="openPack">RIP PACK · 150 COINS</button></div><p class="hint" id="packHint">Choose a pack above, then open it to reveal 5 players.</p><div class="reveal-grid" id="reveals"></div></div>
+ <div class="pack-screen" id="packScreen" data-pack="starter"><div class="eyebrow" id="chosenName">ROOKIE PACK SELECTED</div><div class="pack-stage"><div class="big-pack"><div class="pack-logo">FULL<br>COURT<small>TRADING CARDS</small></div><div class="pack-seal">2026 · FIRST EDITION</div><div class="foil-glint"></div></div></div><div class="pack-actions"><button class="primary" id="openPack">RIP PACK · 150 COINS</button></div><p class="hint" id="packHint">Choose a pack above, then open it to reveal 5 players.</p><div class="reveal-grid" id="reveals"></div></div>
 </section>
 <section class="view" id="collection">
  <div class="eyebrow">YOUR PERSONAL VAULT</div><h1 class="page-title">MY COLLECTION</h1><p class="sub" id="collectionCount">Every pull tells a story. Keep building.</p>
@@ -159,7 +178,7 @@ function weightedRarity(type){const a=odds[type],r=Math.random()*100;let n=0;for
 function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,base:p[5],value:rarityValue[rarity],time:Date.now()}}
 function cardHTML(c,i){return '<div class="card rarity-'+c.rarity+'" style="--delay:'+(i*.11)+'s"><div class="card-inner"><div class="card-top"><span class="card-rating">'+c.rating+'</span><span class="card-position">'+c.pos+'</span><span class="card-set">2026 · COURT CLUB</span></div><div class="photo-wrap"><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="photo-shine"></div></div><div class="card-bottom"><div><div class="card-name">'+c.name+'</div><div class="card-team">'+(c.teamCode||c.team).toUpperCase()+'</div></div><div style="text-align:right"><div class="card-ovr">'+c.rating+'</div><div class="card-rarity">'+c.rarity+'</div></div></div><div class="card-footer"><span>FULL COURT</span><span>NO. '+String(c.photo).slice(-3)+'</span></div></div></div>'}
 function open(type){const cost=packs[type].cost;if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}state.coins-=cost;state.packs++;state.missions.open=true;const cards=Array.from({length:5},()=>makeCard(type));state.cards.push(...cards);const best=cards.slice().sort((a,b)=>b.value-a.value)[0];if(best.value>(rarityValue[state.best]||0))state.best=best.rarity;const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');$('#reveals').innerHTML='';$('#packHint').textContent='Opening your '+packs[type].name+'...';setTimeout(()=>{screen.classList.remove('opening');$('#reveals').innerHTML=cards.map(cardHTML).join('');$('#packHint').textContent='You pulled '+cards.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length+' top-tier card(s). Nice pull.';update();toast(best.rarity+' pull: '+best.name+'!')},1050);update()}
-function selectPack(type){state.chosen=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
+function selectPack(type){state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
 $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
 $$('[data-buy]').forEach(b=>b.addEventListener('click',()=>{go('packs');selectPack(b.dataset.buy);setTimeout(()=>open(b.dataset.buy),100)}));
 $('#openPack').addEventListener('click',()=>open(state.chosen));
