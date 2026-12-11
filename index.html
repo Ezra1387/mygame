@@ -72,6 +72,18 @@
 .card-inner{isolation:isolate;}
 .card.rarity-Epic{box-shadow:0 0 0 1px #bd8bff99,0 0 18px #9a62df44,0 12px 25px #0008;}
 @media(prefers-reduced-motion:reduce){.big-pack .foil-glint,.card,.card.rarity-Rare .card-inner:before,.card.rarity-Epic .card-inner:before,.card.rarity-Legendary .card-inner:before,.card.rarity-Mythic .card-inner:before{animation:none!important;transition:none!important}.card:hover{transform:none;}}
+
+/* Collector club polish */
+.daily-drop{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:19px 22px;margin:0 0 25px;border:1px solid #d7a65a55;border-radius:16px;background:radial-gradient(circle at 88% 20%,#e89b4530,transparent 30%),linear-gradient(110deg,#1c2938,#211d1b);box-shadow:0 12px 34px #0005}
+.daily-drop .daily-kicker{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#ffc75e}.daily-drop h2{font:900 25px/1 'Barlow Condensed';margin:6px 0}.daily-drop p{font-size:11px;color:#aeb9c7;margin:0;line-height:1.5}.daily-reward{display:flex;align-items:center;gap:12px}.daily-coin{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0b2,#d99a37 58%,#76501e);color:#53320d;font-size:22px;font-weight:900;box-shadow:0 7px 20px #d99a3740}.daily-drop .primary{white-space:nowrap}.daily-drop .primary:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.hero{background:radial-gradient(ellipse at 83% 50%,#ff9a4b22,transparent 30%),linear-gradient(110deg,#1c2c3e 0%,#172332 53%,#3b2722 100%)}
+.hero-ball{box-shadow:inset -15px -18px 25px #44170f88,0 24px 65px #0009,0 0 0 12px #ffffff08,0 0 0 26px #ffffff05}
+.pack-tile{isolation:isolate}.pack-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffffff0b 45%,transparent 65%);transform:translateX(-100%);transition:transform .65s;z-index:-1}.pack-tile:hover:before{transform:translateX(100%)}
+.card{cursor:pointer;transform-style:preserve-3d;transition:transform .22s,filter .22s}.card:hover{filter:brightness(1.12);transform:translateY(-7px) rotateY(-3deg)}
+.card.rarity-Legendary,.card.rarity-Mythic{box-shadow:0 0 0 1px #ffd37a88,0 12px 28px #0008,0 0 22px #ffc75e22}.card.rarity-Mythic{box-shadow:0 0 0 1px #ff8dc988,0 12px 28px #0008,0 0 25px #f56aa344}
+.modal-photo{display:block;width:100%;max-width:210px;height:175px;object-fit:contain;object-position:center bottom;margin:0 auto 12px;border-radius:12px;background:radial-gradient(ellipse at 50% 75%,#ffffff20,transparent 70%),linear-gradient(145deg,#26384c,#101925)}.modal-photo[hidden]{display:none}
+@media(max-width:620px){.daily-drop{grid-template-columns:1fr;padding:16px}.daily-reward{justify-content:space-between}.daily-drop .primary{flex:1}}
+
 </style>
 </head>
 <body>
@@ -93,8 +105,10 @@
 <main class="main">
 <section class="view active" id="home">
  <div class="hero"><div class="hero-copy"><div class="eyebrow">YOUR SEASON STARTS NOW</div><h1>THE NEXT BIG<br><em>THING IS YOU.</em></h1><p>Build your basketball card collection one pack at a time. Chase rare pulls, discover new favorites, and make your lineup legendary.</p><button class="primary" data-go="packs">OPEN YOUR FIRST PACK&nbsp; ↗</button></div><div class="hero-ball"><div class="ball-seam"></div></div></div>
+ <div class="daily-drop"><div><div class="daily-kicker">DAILY COURT BONUS</div><h2 id="dailyTitle">YOUR DAILY COINS ARE READY</h2><p id="dailyCopy">Check in each day to build your streak and earn more coins.</p></div><div class="daily-reward"><div class="daily-coin">●</div><button class="primary" id="dailyClaim">CLAIM 150 COINS</button></div></div>
  <div class="stats">
   <div class="stat"><small>Cards collected</small><strong id="statCards">0</strong></div>
+  <div class="stat"><small>Unique players</small><strong id="statUnique">0/20</strong></div>
   <div class="stat"><small>Best pull</small><strong id="statBest">—</strong></div>
   <div class="stat"><small>Packs opened</small><strong id="statPacks">0</strong></div>
  </div>
@@ -133,7 +147,7 @@
 </div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="modal-backdrop" id="modal"><div class="modal"><h2 id="modalTitle">CARD DETAILS</h2><p id="modalText"></p><div class="modal-actions"><button class="secondary" id="closeModal">CLOSE</button></div></div></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><img id="modalPhoto" class="modal-photo" alt="" hidden><h2 id="modalTitle">CARD DETAILS</h2><p id="modalText"></p><div class="modal-actions"><button class="secondary" id="closeModal">CLOSE</button></div></div></div>
 <script>
 (function(){
 'use strict';
@@ -163,7 +177,7 @@ const players=[
 const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
 const packs={starter:{name:'Rookie Pack',cost:150},pro:{name:'All-Star Pack',cost:400},elite:{name:'Legends Pack',cost:800}};
-let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[]};
+let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[],dailyDate:'',dailyStreak:0};
 try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}
 /* Upgrade older saved fantasy cards to real-player portraits without resetting progress. */
 state.cards.forEach((c,i)=>{if(!c.photo){const p=players[i%players.length];Object.assign(c,{name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2)});}});
@@ -171,13 +185,18 @@ function save(){localStorage.setItem('fullcourt-save',JSON.stringify(state))}
 let toastTimer = null;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 function fmt(n){return Math.floor(n).toLocaleString('en-US')}
-function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderRecent();renderCollection();renderSell();renderMissions();save()}
+function dayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dailyAmount(){return Math.min(300,150+Math.max(0,(state.dailyStreak||0))*25)}
+function renderDaily(){const claimed=state.dailyDate===dayKey();$('#dailyClaim').disabled=claimed;$('#dailyClaim').textContent=claimed?'CLAIMED TODAY':'CLAIM '+fmt(dailyAmount())+' COINS';$('#dailyTitle').textContent=claimed?'DAILY BONUS COLLECTED':'YOUR DAILY COINS ARE READY';$('#dailyCopy').textContent=claimed?'Streak: '+(state.dailyStreak||1)+' day(s). Come back tomorrow for another bonus.':'Claim your daily bonus. Keep your streak going for bigger rewards.'}
+function claimDaily(){if(state.dailyDate===dayKey())return;const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.dailyStreak=state.dailyDate===dayKey(yesterday)?(state.dailyStreak||0)+1:1;const reward=dailyAmount();state.dailyDate=dayKey();state.coins+=reward;toast('Daily bonus claimed · +'+reward+' coins');update()}
+$('#dailyClaim').addEventListener('click',claimDaily);
+function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;$('#statUnique').textContent=new Set(state.cards.map(c=>c.name)).size+'/20';$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function weightedRarity(type){const a=odds[type],r=Math.random()*100;let n=0;for(let i=0;i<a.length;i++){n+=a[i];if(r<n)return ['Common','Rare','Epic','Legendary','Mythic'][i]}return 'Common'}
 function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,base:p[5],value:rarityValue[rarity],time:Date.now()}}
-function cardHTML(c,i){return '<div class="card rarity-'+c.rarity+'" style="--delay:'+(i*.11)+'s"><div class="card-inner"><div class="card-top"><span class="card-rating">'+c.rating+'</span><span class="card-position">'+c.pos+'</span><span class="card-set">2026 · COURT CLUB</span></div><div class="photo-wrap"><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="photo-shine"></div></div><div class="card-bottom"><div><div class="card-name">'+c.name+'</div><div class="card-team">'+(c.teamCode||c.team).toUpperCase()+'</div></div><div style="text-align:right"><div class="card-ovr">'+c.rating+'</div><div class="card-rarity">'+c.rarity+'</div></div></div><div class="card-footer"><span>FULL COURT</span><span>NO. '+String(c.photo).slice(-3)+'</span></div></div></div>'}
+function cardHTML(c,i){return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" style="--delay:'+(i*.11)+'s"><div class="card-inner"><div class="card-top"><span class="card-rating">'+c.rating+'</span><span class="card-position">'+c.pos+'</span><span class="card-set">2026 · COURT CLUB</span></div><div class="photo-wrap"><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="photo-shine"></div></div><div class="card-bottom"><div><div class="card-name">'+c.name+'</div><div class="card-team">'+(c.teamCode||c.team).toUpperCase()+'</div></div><div style="text-align:right"><div class="card-ovr">'+c.rating+'</div><div class="card-rarity">'+c.rarity+'</div></div></div><div class="card-footer"><span>FULL COURT</span><span>NO. '+String(c.photo).slice(-3)+'</span></div></div></div>'}
 function open(type){const cost=packs[type].cost;if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}state.coins-=cost;state.packs++;state.missions.open=true;const cards=Array.from({length:5},()=>makeCard(type));state.cards.push(...cards);const best=cards.slice().sort((a,b)=>b.value-a.value)[0];if(best.value>(rarityValue[state.best]||0))state.best=best.rarity;const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');$('#reveals').innerHTML='';$('#packHint').textContent='Opening your '+packs[type].name+'...';setTimeout(()=>{screen.classList.remove('opening');$('#reveals').innerHTML=cards.map(cardHTML).join('');$('#packHint').textContent='You pulled '+cards.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length+' top-tier card(s). Nice pull.';update();toast(best.rarity+' pull: '+best.name+'!')},1050);update()}
 function selectPack(type){state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
 $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
@@ -191,7 +210,7 @@ function sell(id){const i=state.cards.findIndex(c=>String(c.id)===String(id));if
 const missions=[{id:'open',title:'First rip',desc:'Open any pack.',reward:100},{id:'collect',title:'Growing the vault',desc:'Collect 10 cards.',reward:200},{id:'sell',title:'Make a move',desc:'Sell a card for coins.',reward:75}];
 function renderMissions(){$('#missionList').innerHTML=missions.map(m=>{const done=m.id==='collect'?state.cards.length>=10:!!state.missions[m.id],claimed=state.claimed.includes(m.id);return '<div class="mission"><div class="mission-top"><div><b>'+m.title+'</b><p>'+m.desc+'</p></div><span class="reward">+'+m.reward+' COINS</span></div><div class="progress-wrap"><div class="progress-fill" style="width:'+(done?100:0)+'%"></div></div><button class="'+(done&&!claimed?'primary':'secondary')+'" data-claim="'+m.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'CLAIMED':done?'CLAIM REWARD':'IN PROGRESS')+'</button></div>'}).join('');$$('[data-claim]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.claim,m=missions.find(x=>x.id===id);if(state.claimed.includes(id))return;const done=id==='collect'?state.cards.length>=10:!!state.missions[id];if(!done)return;state.claimed.push(id);state.coins+=m.reward;toast('Challenge complete · +'+m.reward+' coins');update()}))}
 $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('show'));
-document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const idx=Array.from(c.parentNode.children).indexOf(c);const visible=state.cards.slice().sort((a,b)=>b.time-a.time);const card=visible[idx];if(card){$('#modalTitle').textContent=card.name.toUpperCase();$('#modalText').textContent=card.team+' · '+card.pos+' · '+card.rating+' OVR · '+card.rarity+' card. Quick sell value: '+card.value+' coins.';$('#modal').classList.add('show')}});
+document.addEventListener('click',e=>{const el=e.target.closest('.card[data-card-id]');if(!el)return;const card=state.cards.find(x=>String(x.id)===el.dataset.cardId);if(!card)return;const photo=$('#modalPhoto');photo.hidden=!card.photo;if(card.photo){photo.src='https://cdn.nba.com/headshots/nba/latest/1040x760/'+card.photo+'.png';photo.alt=card.name+' NBA headshot';photo.onerror=()=>{photo.hidden=true}}$('#modalTitle').textContent=card.name.toUpperCase();$('#modalText').textContent=card.team+' · '+card.pos+' · '+card.rating+' OVR · '+card.rarity+' edition · '+card.value+' coin value.';$('#modal').classList.add('show')});
 selectPack(state.chosen);update();
 })();
 </script>
