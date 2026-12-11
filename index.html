@@ -72,6 +72,54 @@
 .card-inner{isolation:isolate;}
 .card.rarity-Epic{box-shadow:0 0 0 1px #bd8bff99,0 0 18px #9a62df44,0 12px 25px #0008;}
 @media(prefers-reduced-motion:reduce){.big-pack .foil-glint,.card,.card.rarity-Rare .card-inner:before,.card.rarity-Epic .card-inner:before,.card.rarity-Legendary .card-inner:before,.card.rarity-Mythic .card-inner:before{animation:none!important;transition:none!important}.card:hover{transform:none;}}
+
+/* FULL COURT v2 — unmistakable visual redesign */
+:root{--bg:#080b10;--panel:#101720;--panel2:#172330;--line:#293747;--muted:#9aa9b9;--text:#f7f8fa;--orange:#ff6b35;--gold:#ffd166;--green:#72e0b0;--blue:#76c7ff;--shadow:0 24px 70px #0009}
+body{background:radial-gradient(ellipse at 50% -28%,#3b261d 0,transparent 44%),linear-gradient(180deg,#0c1119,#070a0f 72%);letter-spacing:.05px}
+.app{max-width:1540px;padding-left:42px;padding-right:42px}
+.topbar{height:88px;border-bottom:1px solid #ffffff17}
+.brand{font-size:29px;letter-spacing:2px}.brand-mark{width:42px;height:42px;border-radius:13px;font-size:23px}
+.layout{grid-template-columns:235px minmax(0,1fr);gap:42px;padding-top:34px}
+.sidebar{position:sticky;top:24px;align-self:start;min-height:calc(100vh - 130px)}
+.nav{padding:15px 16px;font-size:13px;border:1px solid transparent}
+.nav.active{background:linear-gradient(100deg,#ff71382b,#ff713808);border-color:#ff8a4c33;box-shadow:inset 3px 0 var(--orange)}
+.side-note{margin-top:38px;border-radius:18px;padding:19px;background:linear-gradient(145deg,#202a35,#101720);border-color:#ffffff1c}
+.page-title{font-size:52px;letter-spacing:1px}
+.hero{min-height:310px;padding:42px 46px;border-radius:25px;background:linear-gradient(112deg,#202c38 0%,#18212d 52%,#4a281b 100%);border-color:#ffffff26}
+.hero h1{font-size:clamp(52px,5.6vw,76px);letter-spacing:1px}
+.hero p{font-size:14px;max-width:440px}
+.hero-ball{width:205px;height:205px;right:14%;box-shadow:inset -17px -20px 28px #44170f99,0 30px 65px #000b}
+.primary{padding:15px 21px;border-radius:11px;font-size:12px;letter-spacing:.8px}
+.stats{gap:16px}.stat{padding:19px 21px;border-radius:16px;background:linear-gradient(145deg,#17212d,#101720);border-color:#ffffff16}
+.stat strong{font-size:34px}
+.section-head{margin-top:34px}.section-head h2{font-size:29px;letter-spacing:1px}
+.pack-grid{gap:17px}
+.pack-tile{min-height:205px;padding:22px;border-radius:18px;background:linear-gradient(145deg,#263747,#121b26);border-color:#ffffff22;box-shadow:0 14px 30px #0003}
+.pack-tile.featured{background:linear-gradient(145deg,#66351f,#251a18);border-color:#ffad6a66}
+.pack-tile h3{font-size:29px;letter-spacing:.5px;margin-top:12px}
+.pack-tile p{font-size:11px;max-width:150px;line-height:1.5}
+.pack-tile .tag{font-size:9px;letter-spacing:1.8px}
+.pack-tile .pack-art{width:100px;height:143px;right:22px;top:24px;border-radius:10px;transform:rotate(9deg) perspective(500px) rotateY(-8deg);box-shadow:0 20px 35px #000b,inset 0 0 0 1px #fff9}
+.pack-screen{margin-top:30px;padding:32px;border-radius:22px;border-color:#ffffff25;box-shadow:0 25px 60px #0005}
+.pack-stage{min-height:365px}
+.big-pack{width:215px;height:300px;border-radius:15px;box-shadow:0 35px 75px #000c,inset 0 0 0 2px #fff9,inset 9px 0 18px #fff4,inset -12px 0 20px #3b100caa}
+.reveal-grid{gap:16px;margin-top:28px}
+.card{border-radius:15px;padding:7px;box-shadow:0 18px 34px #0009}
+.card-inner{border-radius:10px;padding:10px 9px 7px}
+.photo-wrap{left:6px;right:6px;top:34px;height:63%;border-radius:7px;background:linear-gradient(160deg,#34495d,#101923)}
+.player-photo{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 8px #0009)}
+.card-name{font-size:clamp(15px,1.45vw,20px)}
+.card-team{font-size:9px}
+.card-rating{font-size:28px}
+.collection-grid{gap:17px}
+.collection-tools{margin:24px 0}
+.search,.filter{padding:13px 15px;border-radius:11px;background:#111a25}
+.activity{border-radius:17px;background:#101720}
+.activity-row{padding:16px 19px;font-size:12px}
+.modal{border-radius:22px;padding:27px}
+@media(max-width:900px){.app{padding-left:20px;padding-right:20px}.layout{gap:20px}.sidebar{position:static;min-height:0}.hero{min-height:280px}.hero-ball{right:5%}}
+@media(max-width:620px){.app{padding-left:13px;padding-right:13px}.topbar{height:70px}.brand{font-size:22px}.layout{padding-top:18px}.hero{padding:27px 22px;min-height:270px;border-radius:18px}.hero h1{font-size:48px}.hero-ball{width:120px;height:120px;right:-15px;top:73%}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:24px}.pack-tile{min-height:165px;padding:17px}.pack-tile h3{font-size:25px}.pack-tile .pack-art{width:77px;height:112px;right:17px}.pack-screen{padding:17px}.pack-stage{min-height:290px}.big-pack{width:165px;height:235px}.page-title{font-size:42px}.reveal-grid{gap:9px}.collection-grid{gap:10px}}
+
 </style>
 </head>
 <body>
