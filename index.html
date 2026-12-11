@@ -300,6 +300,98 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
 .pack-tile:has(.pack-art.purple) .pack-art{background-image:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 5px),linear-gradient(115deg,#f2ddff 0%,#a66bd1 12%,#4b286e 38%,#1a1534 58%,#9862c4 82%,#f0d5ff)}
 @media(max-width:620px){.pack-tile:after{right:29px;top:18px;width:72px;height:103px}.pack-tile .pack-art{right:12px;top:29px;width:72px;height:108px}}
 
+
+/* ===== FULL COURT / COLLECTOR APP REDESIGN ===== */
+:root{--bg:#07111f;--panel:#101e30;--panel2:#152841;--line:#2a405a;--muted:#a1b5ca;--text:#f5f8ff;--orange:#ff8a42;--gold:#f5d27d;--ice:#78d7f2;--green:#72dfb4}
+body{background:radial-gradient(ellipse at 50% -15%,#244c70 0,transparent 42%),radial-gradient(ellipse at 100% 45%,#26385c66,transparent 34%),#07111f}
+.app{max-width:1600px;padding:0 42px 80px}
+.topbar{height:88px;border-bottom:1px solid #8ab6d122}
+.brand{font-size:30px;letter-spacing:2px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#d8f8ff,#57b9dc 48%,#17618c);color:#06223b;box-shadow:0 0 32px #55c9ef55}
+.brand span:last-child{color:#80d8f2}
+.wallet{border:1px solid #83cce344;background:linear-gradient(145deg,#172b43,#0c1b2d);border-radius:999px;padding:11px 18px}
+.profile{background:linear-gradient(145deg,#b9eaff,#2879a6);color:#071a2a}
+.layout{grid-template-columns:230px minmax(0,1fr);gap:36px;padding-top:34px}
+.sidebar{gap:9px}.nav{padding:14px 15px;border:1px solid transparent;border-radius:13px;font-size:13px}
+.nav.active{background:linear-gradient(100deg,#3b94bd35,#15314b);color:#a9eaff;box-shadow:inset 3px 0 #77d8f4;border-color:#6ac9eb26}
+.side-note{border-color:#3d6481;background:linear-gradient(145deg,#193b56,#102338);border-radius:17px}
+.side-note b{color:#d8f6ff}
+.hero{min-height:310px;border-radius:24px;border:1px solid #8ac9ed3d;background:linear-gradient(110deg,#10243a 0%,#173b58 50%,#4a3650 100%);padding:40px 44px;box-shadow:0 26px 70px #0006}
+.hero:before{right:9%;width:390px;height:390px;border-color:#c5f4ff2b;box-shadow:0 0 0 34px #c5f4ff0a,0 0 0 72px #c5f4ff07}
+.hero h1{font-size:clamp(48px,5.7vw,78px);letter-spacing:1px}.hero h1 em{color:#8de4f5}
+.hero p{color:#c4d9e9;font-size:14px}.primary{background:linear-gradient(135deg,#b4f0ff,#52b7dc 52%,#2b83b2);color:#061d2e;border-radius:12px;box-shadow:0 9px 26px #43b9df38;font-size:12px;letter-spacing:.8px}
+.primary:hover{filter:brightness(1.1);box-shadow:0 12px 32px #43b9df55}
+.stats{gap:14px}.stat{border:1px solid #80bce02b;border-radius:16px;background:linear-gradient(145deg,#142a40,#0d1b2b);padding:18px 20px}.stat small{color:#a4c2d7}.stat strong{font-size:34px;color:#f2f8ff}
+.section-head h2{font-size:28px}
+.pack-grid{gap:18px}
+.pack-tile{min-height:214px;padding:22px;border-radius:19px;border:1px solid #b8eaff3b;background:linear-gradient(135deg,#173b59,#0e2136 70%,#18344b);box-shadow:0 16px 34px #0004}
+.pack-tile:before{opacity:.5;background:repeating-linear-gradient(120deg,transparent 0 9px,#ffffff0c 10px 11px,transparent 12px 21px)}
+.pack-tile.featured{background:linear-gradient(135deg,#174c66,#10283e 65%,#1c4d60)}
+.pack-tile h3{font-size:27px;color:#f4fbff}.pack-tile p{color:#c3d8e7;font-size:11px}.pack-tile .tag{color:#b6eeff}
+.pack-tile .pack-art{width:106px;height:148px;right:25px;top:28px;border-radius:8px;transform:rotate(7deg);border:1px solid #e4faffaa;background:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(110deg,#d8fbff,#429bbd 16%,#0b2b4b 48%,#1e5579 75%,#d4f8ff);box-shadow:0 22px 34px #000b,inset 0 0 18px #ffffff33}
+.pack-tile .pack-art:before{content:"FC";inset:12px 8px 35px;border-color:#e8fbff;font-size:38px;text-shadow:0 3px 12px #001b33}
+.pack-art:after{content:"2025–26\A CHROME\A HOBBY PACK";bottom:9px;font-size:6px;line-height:1.5}
+.pack-tile.featured .pack-art{background:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(110deg,#f4eaff,#9b77d8 16%,#38245f 48%,#7049a1 75%,#f1e5ff)}
+.pack-tile:has(.pack-art.purple) .pack-art{background:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(110deg,#ffe8c5,#d29a43 16%,#53351d 48%,#a66e32 75%,#ffedc7)}
+.pack-screen{position:relative;margin-top:30px;padding:28px 34px 26px;border-radius:24px;border:1px solid #8dd7f055;background:radial-gradient(ellipse at 50% 8%,#2b5a78 0,#18334d 36%,#0c1a2a 78%);box-shadow:inset 0 1px #ffffff18,0 28px 70px #0007;overflow:hidden}
+.pack-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background:radial-gradient(circle at 50% 50%,transparent 0 26%,#8edcf31a 26.3% 26.6%,transparent 27%),linear-gradient(115deg,transparent 0 48%,#ffffff09 49%,transparent 50%)}
+.pack-screen-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left}
+.pack-screen-title{font:900 34px/1 'Barlow Condensed';letter-spacing:1px;margin-top:6px;color:#f3fbff}
+.pack-screen-sub{font-size:11px;color:#a9c7db;margin:6px 0 0}
+.pack-edition{font-size:8px;letter-spacing:1.5px;color:#a9c9dc;text-align:right}.pack-edition b{display:block;font-size:13px;color:#f3d58e;margin-top:5px}
+.pack-stage{min-height:435px;display:grid;place-items:center;position:relative;perspective:1400px;isolation:isolate}
+.hobby-box-art{position:absolute;left:calc(50% - 265px);top:85px;width:230px;height:270px;transform:rotateY(-17deg) rotateZ(-5deg);filter:drop-shadow(0 24px 28px #0009);transition:.4s;z-index:1}
+.box-front{position:absolute;inset:0 26px 0 0;border:1px solid #e8faffaa;border-radius:8px;background:linear-gradient(145deg,#d8f8ff 0%,#4eaccb 9%,#123b5b 42%,#0b213b 74%,#1d6685);box-shadow:inset 0 0 0 6px #ffffff12,inset 0 0 28px #8fe8ff22;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.box-front:before{content:"";position:absolute;inset:13px;border:1px solid #d9f7ff88;border-radius:4px;background:repeating-linear-gradient(125deg,transparent 0 13px,#ffffff0b 14px 15px)}
+.box-front:after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,#ffffff30 49%,transparent 56%);transform:translateX(-60%);animation:boxGleam 5s ease-in-out infinite}
+@keyframes boxGleam{0%,25%{transform:translateX(-65%)}70%,100%{transform:translateX(65%)}}
+.box-side{position:absolute;right:0;top:9px;width:29px;height:260px;transform:skewY(-13deg);transform-origin:left;background:linear-gradient(90deg,#0a233a,#1e5878);border:1px solid #b9e8f466}
+.box-top{position:absolute;left:0;right:25px;top:-13px;height:25px;transform:skewX(-38deg);background:linear-gradient(90deg,#b7eaff,#2c789b,#0d2a45);border:1px solid #d8f6ff88}
+.box-edition{position:relative;z-index:1;font-size:7px;letter-spacing:2px;color:#d5f6ff}
+.box-front>b{position:relative;z-index:1;font:900 47px/.78 'Barlow Condensed';letter-spacing:3px;color:#fff;text-shadow:0 4px 12px #00152a}
+.box-front>small{position:relative;z-index:1;margin-top:12px;font-size:8px;letter-spacing:3px;color:#b8eaff}
+.box-star{position:relative;z-index:1;margin-top:14px;color:#f5d27d;font-size:28px;text-shadow:0 0 22px #f5d27d}
+.box-bottom{position:absolute;z-index:1;bottom:18px;font-size:6px;letter-spacing:1px;color:#d6f5ff}
+.pack-wrapper{position:relative;z-index:3;display:grid;place-items:center;transform-style:preserve-3d;filter:drop-shadow(0 28px 28px #0009);margin-left:110px}
+.big-pack{position:relative;width:204px;height:292px;border-radius:9px;overflow:hidden;outline:1px solid #d8faffaa;outline-offset:4px;transform:rotate(3deg);background:repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(112deg,#f0fdff 0%,#68c4dc 7%,#174d71 26%,#0a203d 52%,#236d91 78%,#e1fbff 100%);box-shadow:inset 0 0 0 2px #ffffff70,inset 9px 0 18px #ffffff30,inset -10px 0 18px #00172eaa,0 24px 50px #0008;isolation:isolate}
+.big-pack:before{content:"";position:absolute;inset:9px;border:1px solid #e8fbff99;border-radius:4px;z-index:5;pointer-events:none}
+.pack-top-seal{position:absolute;z-index:8;left:-5px;right:-5px;top:0;height:22px;border-top:2px solid #fff;border-bottom:2px dashed #d7f7ff;background:linear-gradient(180deg,#ffffff8c,#ffffff12);box-shadow:0 4px 12px #001a2c88}
+.pack-foil-top{position:absolute;z-index:7;left:0;right:0;top:20px;height:62px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 82%,90% 76%,78% 88%,66% 76%,54% 89%,42% 77%,28% 88%,14% 77%,0 86%);background:repeating-linear-gradient(90deg,#ffffff0e 0 1px,transparent 1px 5px),linear-gradient(100deg,#d7f8ff,#5bb2cf 20%,#1d587d 65%,#d7f8ff);border-bottom:1px solid #f2ffff88}
+.pack-foil-top span{font-size:7px;letter-spacing:2px;font-weight:900;color:#eafcff;text-shadow:0 2px 6px #001a2c}
+.pack-foil-bottom{position:absolute;inset:73px 0 0;background:radial-gradient(circle at 50% 40%,#ffffff1b,transparent 35%),linear-gradient(155deg,#164f75,#0b2440 65%,#24789a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.pack-logo{font:900 51px/.76 'Barlow Condensed';letter-spacing:3px;text-align:center;color:#f7fdff;text-shadow:0 4px 0 #0b2842,0 8px 18px #001426}
+.pack-logo small{display:block;margin-top:12px;padding-top:9px;border-top:1px solid #d4f7ff88;font:900 8px 'DM Sans';letter-spacing:3px;color:#c7f1ff}
+.pack-seal{font-size:7px;letter-spacing:2px;font-weight:900;color:#e6faff}
+.pack-rip-mark{position:absolute;z-index:9;right:9px;top:33px;font-size:6px;letter-spacing:1px;color:#f7faff99;transform:rotate(90deg);transform-origin:right top}
+.foil-glint{position:absolute;z-index:6;inset:-80% -40%;background:linear-gradient(115deg,transparent 42%,#ffffff6b 49%,transparent 56%);transform:translateX(-65%);animation:foilSweep 2.8s ease-in-out infinite;pointer-events:none}
+.pack-screen[data-pack="pro"] .big-pack,.pack-screen[data-pack="pro"] .pack-foil-top{background-image:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(110deg,#f1fcff,#66c6ed 12%,#1d628f 40%,#0b2445 65%,#b3f1ff)}
+.pack-screen[data-pack="elite"] .big-pack,.pack-screen[data-pack="elite"] .pack-foil-top{background-image:repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(110deg,#fff0cf,#d4a44e 12%,#68452c 40%,#2a1d3d 65%,#f6dba2)}
+.pack-screen.opening .pack-wrapper{animation:wrapperJolt .38s ease both}
+.pack-screen.opening .pack-foil-top{animation:foilTearUp .78s .28s cubic-bezier(.2,.8,.2,1) both}
+.pack-screen.opening .pack-foil-bottom{animation:foilTearDown .78s .28s cubic-bezier(.2,.8,.2,1) both}
+.pack-screen.opening .pack-top-seal{animation:sealTear .7s .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wrapperJolt{0%,100%{transform:rotate(3deg)}15%{transform:rotate(-6deg) translateX(-8px)}30%{transform:rotate(7deg) translateX(8px)}48%{transform:rotate(-5deg)}65%{transform:rotate(3deg) scale(1.04)}}
+@keyframes foilTearUp{0%{transform:translateY(0) rotate(0);opacity:1}32%{transform:translateY(-8px) rotate(-4deg)}100%{transform:translate(-22px,-155px) rotate(-24deg);opacity:0;filter:brightness(2)}}
+@keyframes foilTearDown{0%{transform:translateY(0);opacity:1}30%{transform:translateY(4px)}100%{transform:translateY(125px) scale(.9);opacity:0;filter:brightness(1.8)}}
+@keyframes sealTear{to{transform:translate(22px,-60px) rotate(18deg);opacity:0}}
+.pack-screen.opening .hobby-box-art{animation:boxSetAside .8s .1s ease both}
+@keyframes boxSetAside{to{transform:translateX(-75px) rotateY(-25deg) rotateZ(-8deg);opacity:.45}}
+.pack-actions{position:relative;z-index:5;margin:12px 0 15px}.pack-actions .primary{min-width:245px;padding:15px 22px;border-radius:999px}.button-icon{font-size:15px;margin-right:7px}
+.reveal-next{background:linear-gradient(135deg,#ffe7a3,#e5a942);color:#35230a}
+.stack-stage{position:relative;z-index:4;gap:17px}.physical-stack{height:395px}.stack-cards{width:255px;height:365px}.stack-top{border-radius:15px}.stack-top-back{background:radial-gradient(circle at 50% 38%,#4a7796,#102b48 67%,#07182a);box-shadow:inset 0 0 0 7px #ffffff0c,inset 0 0 0 9px #d9efff77}
+.stack-top-back>b{color:#e9faff}.stack-top-back>small{color:#bdeeff}.stack-instruction{color:#bcefff}
+.reveal-status{color:#bfeeff}.reveal-track{background:#ffffff20}.reveal-track i{background:linear-gradient(90deg,#7ce0f6,#f6d27d)}
+.card{border-radius:14px;box-shadow:0 17px 35px #0009}.card:hover{transform:translateY(-5px) rotateX(2deg);transition:transform .22s;z-index:4}
+.collection-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
+.collection-tools{padding:14px;border:1px solid #6db9d42b;background:#102239;border-radius:15px}
+.search,.filter{background:#0b1a2b;border-color:#54809c66;color:#effaff}
+.activity{border:1px solid #47708b66;border-radius:16px;background:#102238}
+.mission{border:1px solid #47708b55;background:linear-gradient(145deg,#142b42,#0c1b2c);border-radius:16px}
+.market-card{border-bottom-color:#ffffff17}
+.modal{background:linear-gradient(145deg,#1b3b55,#0b1b2b);border-color:#7dcfe655}
+@media(max-width:900px){.app{padding:0 20px 55px}.hobby-box-art{left:calc(50% - 245px);transform:scale(.86) rotateY(-17deg) rotateZ(-5deg)}.pack-wrapper{margin-left:90px}}
+@media(max-width:620px){.app{padding:0 13px 40px}.topbar{height:70px}.brand{font-size:22px}.layout{padding-top:17px}.hero{padding:26px 22px;min-height:260px}.hero h1{font-size:46px}.hero p{font-size:11px;max-width:270px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-grid{grid-template-columns:1fr}.pack-tile{min-height:175px}.pack-screen{padding:18px 13px 20px}.pack-screen-head{align-items:flex-start}.pack-screen-title{font-size:28px}.pack-edition{font-size:7px}.pack-stage{min-height:390px}.hobby-box-art{width:170px;height:210px;left:calc(50% - 190px);top:95px;opacity:.75;transform:scale(.8) rotateY(-17deg) rotateZ(-5deg)}.box-side{height:200px}.box-front>b{font-size:35px}.pack-wrapper{margin-left:72px}.big-pack{width:170px;height:245px}.pack-logo{font-size:43px}.pack-foil-top{height:53px}.pack-foil-bottom{top:65px}.physical-stack{height:345px}.stack-cards{width:220px;height:315px}.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-tools{padding:10px}.stats .stat{padding:13px}.stat strong{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.hobby-box-art,.box-front:after,.foil-glint{animation:none!important}.pack-screen.opening .pack-wrapper,.pack-screen.opening .pack-foil-top,.pack-screen.opening .pack-foil-bottom,.pack-screen.opening .pack-top-seal{animation-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -324,7 +416,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
  <div class="daily-drop"><div><div class="daily-kicker">DAILY COURT BONUS</div><h2 id="dailyTitle">YOUR DAILY COINS ARE READY</h2><p id="dailyCopy">Check in each day to build your streak and earn more coins.</p></div><div class="daily-reward"><div class="daily-coin">●</div><button class="primary" id="dailyClaim">CLAIM 150 COINS</button></div></div>
  <div class="stats">
   <div class="stat"><small>Cards collected</small><strong id="statCards">0</strong></div>
-  <div class="stat"><small>Unique players</small><strong id="statUnique">0/20</strong></div>
+  <div class="stat"><small>Unique players</small><strong id="statUnique">0/'+players.length+'</strong></div>
   <div class="stat"><small>Best pull</small><strong id="statBest">—</strong></div>
   <div class="stat"><small>Packs opened</small><strong id="statPacks">0</strong></div>
  </div>
@@ -345,7 +437,21 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
   <button class="pack-tile featured" data-select="pro"><span class="tag">400 COINS</span><h3>ALL-STAR PACK</h3><p>5 cards · Rare and Epic boosted</p><span class="pack-art blue"></span></button>
   <button class="pack-tile" data-select="elite"><span class="tag">800 COINS</span><h3>LEGENDS PACK</h3><p>5 cards · Legendary chance increased</p><span class="pack-art purple"></span></button>
  </div>
- <div class="pack-screen" id="packScreen" data-pack="starter"><div class="eyebrow" id="chosenName">ROOKIE PACK SELECTED</div><div class="pack-stage"><div class="pack-wrapper" id="packWrapper"><div class="big-pack"><div class="pack-top-seal"></div><div class="pack-logo">FULL<br>COURT<small>TRADING CARDS</small></div><div class="pack-seal">2026 · FIRST EDITION</div><div class="foil-glint"></div></div></div><div class="stack-stage" id="stackStage" hidden><div class="stack-heading"><span>YOUR PACK IS OPEN</span><b>5 CARDS INSIDE</b></div><div class="physical-stack" id="physicalStack"></div><div class="stack-instruction">SLIDE THE TOP CARD UP TO REVEAL YOUR PULL</div></div></div><div class="pack-actions"><button class="primary" id="openPack">RIP PACK · 150 COINS</button><button class="primary reveal-next" id="revealNext" hidden>REVEAL TOP CARD</button></div><div class="reveal-status" id="revealStatus" hidden><span id="revealStatusText">0 OF 5 REVEALED</span><div class="reveal-track"><i id="revealTrackFill"></i></div></div><p class="hint" id="packHint">Choose a pack above, then open it to reveal 5 players.</p><div class="reveal-grid" id="reveals"></div></div>
+ <div class="pack-screen" id="packScreen" data-pack="starter">
+ <div class="pack-screen-head"><div><div class="eyebrow">THE RIP ROOM · 2025–26 SERIES</div><div class="pack-screen-title" id="chosenName">ROOKIE PACK SELECTED</div><p class="pack-screen-sub">Five cards. One big pull. Your collection starts here.</p></div><div class="pack-edition">HOBBY EDITION <b>2025 / 26</b></div></div>
+ <div class="pack-stage">
+  <div class="hobby-box-art" aria-label="Full Court collector hobby box"><div class="box-side"></div><div class="box-top"></div><div class="box-front"><span class="box-edition">2025–26 · BASKETBALL</span><b>FULL<br>COURT</b><small>CHROME COLLECTION</small><span class="box-star">✦</span><span class="box-bottom">HOBBY BOX · 5-CARD PACKS</span></div></div>
+  <div class="pack-wrapper" id="packWrapper"><div class="big-pack">
+   <div class="pack-top-seal"></div><div class="pack-foil-top"><span>FACTORY SEALED</span></div>
+   <div class="pack-foil-bottom"><div class="pack-logo">FULL<br>COURT<small>CHROME BASKETBALL</small></div><div class="pack-seal">2025–26 · HOBBY PACK</div></div>
+   <div class="foil-glint"></div><div class="pack-rip-mark">PULL HERE</div>
+  </div></div>
+  <div class="stack-stage" id="stackStage" hidden><div class="stack-heading"><span>FRESHLY OPENED</span><b>5 CARDS IN THIS PACK</b></div><div class="physical-stack" id="physicalStack"></div><div class="stack-instruction">DRAG UP TO PEEL THE TOP CARD FROM THE STACK</div></div>
+ </div>
+ <div class="pack-actions"><button class="primary" id="openPack"><span class="button-icon">✦</span> TEAR OPEN PACK · 150 COINS</button><button class="primary reveal-next" id="revealNext" hidden>REVEAL TOP CARD</button></div>
+ <div class="reveal-status" id="revealStatus" hidden><span id="revealStatusText">0 OF 5 REVEALED</span><div class="reveal-track"><i id="revealTrackFill"></i></div></div>
+ <p class="hint" id="packHint">Choose a hobby pack above. The foil wrapper is sealed until you rip it.</p><div class="reveal-grid" id="reveals"></div>
+</div>
 </section>
 <section class="view" id="collection">
  <div class="eyebrow">YOUR PERSONAL VAULT</div><h1 class="page-title">MY COLLECTION</h1><p class="sub" id="collectionCount">Every pull tells a story. Keep building.</p>
@@ -390,6 +496,92 @@ const players=[
  ['Joel Embiid','C','Philadelphia 76ers','PHI',203954,96],
  ['Damian Lillard','PG','Milwaukee Bucks','MIL',203081,93],
  ['Zion Williamson','PF','New Orleans Pelicans','NOP',1629627,92]
+ ['LaMelo Ball','PG','Charlotte Hornets','CHA',1630163,92],
+ ['Cade Cunningham','PG','Detroit Pistons','DET',1630595,94],
+ ['Trae Young','PG','Atlanta Hawks','ATL',1629027,94],
+ ['Anthony Davis','PF','Dallas Mavericks','DAL',203076,95],
+ ['Tyrese Maxey','PG','Philadelphia 76ers','PHI',1630178,94],
+ ['Jalen Brunson','PG','New York Knicks','NYK',1628973,95],
+ ['Pascal Siakam','PF','Indiana Pacers','IND',1627783,91],
+ ['Jamal Murray','PG','Denver Nuggets','DEN',1627750,91],
+ ['James Harden','PG','LA Clippers','LAC',201935,92],
+ ['Kawhi Leonard','SF','LA Clippers','LAC',202695,94],
+ ['Paul George','SF','Philadelphia 76ers','PHI',202331,91],
+ ['Bam Adebayo','C','Miami Heat','MIA',1628389,91],
+ ['Darius Garland','PG','Cleveland Cavaliers','CLE',1629636,90],
+ ['Evan Mobley','PF','Cleveland Cavaliers','CLE',1630596,92],
+ ['Jalen Green','SG','Houston Rockets','HOU',1630224,90],
+ ['Alperen Şengün','C','Houston Rockets','HOU',1630578,92],
+ ['Scottie Barnes','SF','Toronto Raptors','TOR',1630567,91],
+ ['Franz Wagner','SF','Orlando Magic','ORL',1630532,92],
+ ['Jalen Suggs','SG','Orlando Magic','ORL',1630591,89],
+ ['Desmond Bane','SG','Memphis Grizzlies','MEM',1630217,90],
+ ['Jaren Jackson Jr.','PF','Memphis Grizzlies','MEM',1628991,92],
+ ['Rudy Gobert','C','Minnesota Timberwolves','MIN',203497,89],
+ ['Julius Randle','PF','Minnesota Timberwolves','MIN',203944,90],
+ ['Karl-Anthony Towns','C','New York Knicks','NYK',1626157,93],
+ ['Devin Vassell','SG','San Antonio Spurs','SAS',163017ેણ,88],
+ ['DeMar DeRozan','SF','Sacramento Kings','SAC',201942,90],
+ ['Zach LaVine','SG','Sacramento Kings','SAC',203897,90],
+ ['Domantas Sabonis','C','Sacramento Kings','SAC',1627734,92],
+ ['Mikal Bridges','SF','New York Knicks','NYK',1628969,89],
+ ['OG Anunoby','SF','New York Knicks','NYK',1628384,89],
+ ['Josh Hart','SG','New York Knicks','NYK',1628404,88],
+ ['Jrue Holiday','PG','Boston Celtics','BOS',201950,89],
+ ['Derrick White','SG','Boston Celtics','BOS',1628401,90],
+ ['Kristaps Porziņģis','C','Boston Celtics','BOS',204001,91],
+ ['Klay Thompson','SG','Dallas Mavericks','DAL',202691,88],
+ ['Kyrie Irving','PG','Dallas Mavericks','DAL',202681,93],
+ ['Cooper Flagg','SF','Dallas Mavericks','DAL',null,91],
+ ['Dylan Harper','PG','San Antonio Spurs','SAS',null,89],
+ ['VJ Edgecombe','SG','Philadelphia 76ers','PHI',null,88],
+ ['Kon Knueppel','SG','Charlotte Hornets','CHA',null,87],
+ ['Ace Bailey','SF','Utah Jazz','UTA',null,88],
+ ['Tre Johnson III','SG','Washington Wizards','WAS',null,85],
+ ['Jeremiah Fears','PG','New Orleans Pelicans','NOP',null,85],
+ ['Egor Dëmin','PG','Brooklyn Nets','BKN',null,84],
+ ['Collin Murray-Boyles','PF','Toronto Raptors','TOR',null,84],
+ ['Khaman Maluach','C','Phoenix Suns','PHX',null,84],
+ ['Cedric Coward','SF','Memphis Grizzlies','MEM',null,84],
+ ['Noa Essengue','PF','Chicago Bulls','CHI',null,83],
+ ['Derik Queen','C','New Orleans Pelicans','NOP',null,86],
+ ['Carter Bryant','SF','San Antonio Spurs','SAS',null,83],
+ ['Thomas Sorber','C','Oklahoma City Thunder','OKC',null,82],
+ ['Yang Hansen','C','Portland Trail Blazers','POR',null,84],
+ ['Joan Beringer','C','Minnesota Timberwolves','MIN',null,82],
+ ['Walter Clayton Jr.','PG','Utah Jazz','UTA',null,83],
+ ['Nolan Traore','PG','Brooklyn Nets','BKN',null,83],
+ ['Kasparas Jakučionis','PG','Miami Heat','MIA',null,83],
+ ['Will Riley','SF','Washington Wizards','WAS',null,82],
+ ['Drake Powell','SG','Brooklyn Nets','BKN',null,82],
+ ['Asa Newell','PF','Atlanta Hawks','ATL',null,83],
+ ['Nique Clifford','SG','Sacramento Kings','SAC',null,83],
+ ['Jase Richardson','PG','Orlando Magic','ORL',null,83],
+ ['Ben Saraf','PG','Brooklyn Nets','BKN',null,82],
+ ['Danny Wolf','C','Brooklyn Nets','BKN',null,82],
+ ['Hugo González','SF','Boston Celtics','BOS',null,82],
+ ['Liam McNeeley','SF','Charlotte Hornets','CHA',null,82],
+ ['Yanic Konan-Niederhäuser','C','LA Clippers','LAC',null,81],
+ ['Rasheer Fleming','PF','Phoenix Suns','PHX',null,82],
+ ['Noah Penda','SF','Orlando Magic','ORL',null,81],
+ ['Sion James','SG','Charlotte Hornets','CHA',null,81],
+ ['Ryan Kalkbrenner','C','Charlotte Hornets','CHA',null,82],
+ ['Johni Broome','PF','Philadelphia 76ers','PHI',null,81],
+ ['Adou Thiero','SF','Los Angeles Lakers','LAL',null,82],
+ ['Will Richard','SG','Golden State Warriors','GSW',null,81],
+ ['Chaz Lanier','SG','Detroit Pistons','DET',null,81],
+ ['Kam Jones','PG','Indiana Pacers','IND',null,81],
+ ['Alijah Martin','SG','Toronto Raptors','TOR',null,81],
+ ['Micah Peavy','SF','New Orleans Pelicans','NOP',null,81],
+ ['Koby Brea','SG','Phoenix Suns','PHX',null,81],
+ ['Maxime Raynaud','C','Sacramento Kings','SAC',null,82],
+ ['Jamir Watkins','SF','Washington Wizards','WAS',null,81],
+ ['Brooks Barnhizer','SG','Oklahoma City Thunder','OKC',null,81],
+ ['Rocco Zikarsky','C','Minnesota Timberwolves','MIN',null,81],
+ ['Amari Williams','C','Boston Celtics','BOS',null,81],
+ ['Alex Toohey','SF','Golden State Warriors','GSW',null,81],
+ ['Javon Small','PG','Memphis Grizzlies','MEM',null,81]
+
 ];
 const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
@@ -413,12 +605,12 @@ function dailyAmount(){return Math.min(300,150+Math.max(0,(state.dailyStreak||0)
 function renderDaily(){const claimed=state.dailyDate===dayKey();$('#dailyClaim').disabled=claimed;$('#dailyClaim').textContent=claimed?'CLAIMED TODAY':'CLAIM '+fmt(dailyAmount())+' COINS';$('#dailyTitle').textContent=claimed?'DAILY BONUS COLLECTED':'YOUR DAILY COINS ARE READY';$('#dailyCopy').textContent=claimed?'Streak: '+(state.dailyStreak||1)+' day(s). Come back tomorrow for another bonus.':'Claim your daily bonus. Keep your streak going for bigger rewards.'}
 function claimDaily(){if(state.dailyDate===dayKey())return;const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.dailyStreak=state.dailyDate===dayKey(yesterday)?(state.dailyStreak||0)+1:1;const reward=dailyAmount();state.dailyDate=dayKey();state.coins+=reward;toast('Daily bonus claimed · +'+reward+' coins');update()}
 $('#dailyClaim').addEventListener('click',claimDaily);$('#claimSetReward').addEventListener('click',()=>{const unique=new Set(state.cards.map(c=>c.name)).size;if(unique<20||state.setRewardClaimed)return;state.setRewardClaimed=true;state.coins+=1000;toast('FULL COURT SET COMPLETE · +1,000 COINS');update()});
-function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/20';if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / 20';if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/20*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=20&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
+function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/'+players.length;if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / 20';if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/players.length*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=20&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function weightedRarity(type){const a=odds[type],r=Math.random()*100;let n=0;for(let i=0;i<a.length;i++){n+=a[i];if(r<n)return ['Common','Rare','Epic','Legendary','Mythic'][i]}return 'Common'}
-function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,base:p[5],value:rarityValue[rarity],time:Date.now()}}
+function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];const parallels={Common:'BASE',Rare:'REFRACTOR',Epic:'PRISM REFRACTOR',Legendary:'GOLD REFRACTOR',Mythic:'SUPERFRACTOR'};return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,parallel:parallels[rarity],cardNo:String(Math.floor(Math.random()*299)+1).padStart(3,'0'),base:p[5],value:rarityValue[rarity],time:Date.now()}}
 function cardHTML(c,i){
  const team=(c.teamCode||c.team||'NBA').toUpperCase();
  return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" data-team="'+team+'" style="--delay:'+(i*.08)+'s"><div class="card-inner">'+
