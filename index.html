@@ -120,6 +120,59 @@ body{background:radial-gradient(ellipse at 50% -28%,#3b261d 0,transparent 44%),l
 @media(max-width:900px){.app{padding-left:20px;padding-right:20px}.layout{gap:20px}.sidebar{position:static;min-height:0}.hero{min-height:280px}.hero-ball{right:5%}}
 @media(max-width:620px){.app{padding-left:13px;padding-right:13px}.topbar{height:70px}.brand{font-size:22px}.layout{padding-top:18px}.hero{padding:27px 22px;min-height:270px;border-radius:18px}.hero h1{font-size:48px}.hero-ball{width:120px;height:120px;right:-15px;top:73%}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:24px}.pack-tile{min-height:165px;padding:17px}.pack-tile h3{font-size:25px}.pack-tile .pack-art{width:77px;height:112px;right:17px}.pack-screen{padding:17px}.pack-stage{min-height:290px}.big-pack{width:165px;height:235px}.page-title{font-size:42px}.reveal-grid{gap:9px}.collection-grid{gap:10px}}
 
+
+/* Collector edition pass: foil construction, actual-photo cards, vault progress. */
+:root{--orange:#f4773d;--gold:#f7d17b}
+body{background:radial-gradient(ellipse at 78% 0%,#30271f 0,transparent 30%),radial-gradient(ellipse at 12% 40%,#182638 0,transparent 35%),#080b10}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#1b2734,#101720 70%);border-color:#ffffff20}
+.stat:after{content:"";position:absolute;right:-24px;top:-28px;width:85px;height:85px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 12px #ffffff05,0 0 0 25px #ffffff03}
+.vault-progress{margin:20px 0 8px;padding:17px 19px;border:1px solid #ffffff19;border-radius:14px;background:linear-gradient(110deg,#172330,#101720)}
+.vault-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#9eacbb}
+.vault-progress-top b{color:#f4d18b}
+.vault-progress .progress-wrap{height:9px;background:#293544;margin-top:12px}
+.vault-progress .progress-fill{background:linear-gradient(90deg,#d98b4e,#ffe1a0);box-shadow:0 0 14px #f4bb6877}
+.pack-tile{isolation:isolate}
+.pack-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#ffffff0b,transparent 38%,#0003)}
+.pack-tile .pack-art{border:1px solid #ffffffaa;outline:1px solid #0009;outline-offset:-5px}
+.pack-tile .pack-art:after{content:"2026  •  SERIES 01";font-size:6px;bottom:10px;text-shadow:0 1px 4px #000}
+.big-pack{border:1px solid #fff9;outline:1px solid #0009;outline-offset:-7px;overflow:hidden}
+.big-pack:before{inset:11px;border:1px solid #ffffffaa;box-shadow:inset 0 0 30px #fff2,0 0 0 1px #0005}
+.big-pack:after{top:22px;height:17px;border-top:2px dashed #fff9;border-bottom:2px dashed #45170f99;background:linear-gradient(90deg,#fff5,#fff0 40%,#fff6)}
+.big-pack .pack-logo{font-size:48px;letter-spacing:2px;transform:scaleX(.92)}
+.big-pack .pack-logo small{font-size:9px;letter-spacing:3.5px;margin-top:12px}
+.big-pack .pack-seal{bottom:25px;font-size:7px;letter-spacing:2.5px}
+.pack-stage{min-height:390px}
+.pack-screen{background:radial-gradient(ellipse at 50% 47%,#34475b 0%,#1b2837 35%,#0c131c 78%);border-color:#ffffff2c}
+.pack-screen:after{content:"";position:absolute;left:8%;right:8%;bottom:92px;height:1px;background:linear-gradient(90deg,transparent,#ffffff30,transparent);pointer-events:none}
+.reveal-grid .card{animation-duration:1s;animation-delay:var(--delay,0s)}
+.card{border-radius:13px;padding:6px;background:linear-gradient(135deg,#e4c17d,#4d5665 22%,#111923 55%,#e1c17c);box-shadow:0 15px 35px #000b;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff55;border-radius:9px;pointer-events:none;z-index:4}
+.card-inner{border:1px solid #ffffff66;border-radius:8px;background-image:linear-gradient(145deg,#34495e,#0b111a)}
+.photo-wrap{top:34px;height:62%;background:radial-gradient(ellipse at 50% 25%,#60788e 0,#26394c 52%,#101923 100%);border:1px solid #ffffff22}
+.player-photo{object-fit:contain;object-position:center bottom;transform:scale(1.02);filter:drop-shadow(0 12px 9px #000b) saturate(1.05)}
+.card-bottom{padding-bottom:14px}
+.card-name{font-size:clamp(14px,1.3vw,18px);letter-spacing:.25px}
+.card-footer{font-size:6px;letter-spacing:1.2px;color:#ffffffa8}
+.card.rarity-Common{background:linear-gradient(135deg,#aeb8c3,#536274 28%,#17212d 58%,#8492a0)}
+.card.rarity-Rare{background:linear-gradient(135deg,#b7e7ff,#3286b9 25%,#102e4b 58%,#74c9f5)}
+.card.rarity-Epic{background:linear-gradient(135deg,#e3c4ff,#9555d4 25%,#2d1745 58%,#c38bf0)}
+.card.rarity-Legendary{background:linear-gradient(135deg,#fff0b2,#e4a43d 24%,#5c3416 58%,#ffe2a0)}
+.card.rarity-Mythic{background:linear-gradient(135deg,#ffd0e3,#e15d9a 24%,#4a183a 58%,#ff9ac7)}
+.card.rarity-Common .card-inner{background:linear-gradient(160deg,#405266,#111a25)}
+.card.rarity-Rare .card-inner{background:linear-gradient(160deg,#23618a,#101d2c)}
+.card.rarity-Epic .card-inner{background:linear-gradient(160deg,#7043a6,#211637)}
+.card.rarity-Legendary .card-inner{background:linear-gradient(160deg,#98652c,#2a1b12)}
+.card.rarity-Mythic .card-inner{background:linear-gradient(160deg,#913b68,#291326)}
+.card.rarity-Legendary:after,.card.rarity-Mythic:after{content:"";position:absolute;inset:-100% -40%;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 44%,#ffffff48 49%,transparent 54%);animation:premiumGlint 3.5s ease-in-out infinite}
+@keyframes premiumGlint{0%,25%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+.card:hover{z-index:3;transform:translateY(-8px) rotateY(-3deg) scale(1.025)}
+.modal{background:linear-gradient(145deg,#202d3b,#111923);border-color:#d9b87966}
+.modal p{white-space:pre-line}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-stage{min-height:340px}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-stage{min-height:290px}.big-pack{width:165px;height:235px}.vault-progress{padding:14px}.card-name{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.card.rarity-Legendary:after,.card.rarity-Mythic:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -142,9 +195,10 @@ body{background:radial-gradient(ellipse at 50% -28%,#3b261d 0,transparent 44%),l
 <section class="view active" id="home">
  <div class="hero"><div class="hero-copy"><div class="eyebrow">YOUR SEASON STARTS NOW</div><h1>THE NEXT BIG<br><em>THING IS YOU.</em></h1><p>Build your basketball card collection one pack at a time. Chase rare pulls, discover new favorites, and make your lineup legendary.</p><button class="primary" data-go="packs">OPEN YOUR FIRST PACK&nbsp; ↗</button></div><div class="hero-ball"><div class="ball-seam"></div></div></div>
  <div class="stats">
-  <div class="stat"><small>Cards collected</small><strong id="statCards">0</strong></div>
+  <div class="stat"><small>Cards in vault</small><strong id="statCards">0</strong></div>
+  <div class="stat"><small>Unique players</small><strong id="statUnique">0/20</strong></div>
   <div class="stat"><small>Best pull</small><strong id="statBest">—</strong></div>
-  <div class="stat"><small>Packs opened</small><strong id="statPacks">0</strong></div>
+  <div class="stat"><small>Packs ripped</small><strong id="statPacks">0</strong></div>
  </div>
  <div class="section-head"><div><h2>FEATURED PACKS</h2><p>Three ways to find your next favorite card.</p></div><button class="text-btn" data-go="packs">VIEW ALL ↗</button></div>
  <div class="pack-grid">
@@ -166,6 +220,7 @@ body{background:radial-gradient(ellipse at 50% -28%,#3b261d 0,transparent 44%),l
 </section>
 <section class="view" id="collection">
  <div class="eyebrow">YOUR PERSONAL VAULT</div><h1 class="page-title">MY COLLECTION</h1><p class="sub" id="collectionCount">Every pull tells a story. Keep building.</p>
+ <div class="vault-progress"><div class="vault-progress-top"><span>PLAYER CHECKLIST</span><b id="vaultProgressText">0 OF 20 FOUND</b></div><div class="progress-wrap"><div class="progress-fill" id="vaultProgress" style="width:0%"></div></div></div>
  <div class="collection-tools"><input class="search" id="searchCards" placeholder="Search player or team..."><select class="filter" id="filterRarity"><option value="all">All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Mythic</option></select><select class="filter" id="sortCards"><option value="new">Newest first</option><option value="rating">Highest rated</option><option value="rarity">Rarity</option></select></div>
  <div class="collection-grid" id="collectionGrid"><div class="empty"><b>YOUR VAULT IS EMPTY</b>Open a pack to add your first cards.</div></div>
 </section>
@@ -211,21 +266,21 @@ const players=[
 const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
 const packs={starter:{name:'Rookie Pack',cost:150},pro:{name:'All-Star Pack',cost:400},elite:{name:'Legends Pack',cost:800}};
-let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[]};
-try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}
+let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{open:false,collect:false,sell:false},claimed:[],totalPulled:0};
+try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}\nstate.totalPulled=Math.max(Number(state.totalPulled)||0,Array.isArray(state.cards)?state.cards.length:0);
 /* Upgrade older saved fantasy cards to real-player portraits without resetting progress. */
 state.cards.forEach((c,i)=>{if(!c.photo){const p=players[i%players.length];Object.assign(c,{name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2)});}});
 function save(){localStorage.setItem('fullcourt-save',JSON.stringify(state))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 function fmt(n){return Math.floor(n).toLocaleString('en-US')}
-function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderRecent();renderCollection();renderSell();renderMissions();save()}
+function update(){ const unique=new Set(state.cards.map(c=>c.name)).size;$('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;$('#statUnique').textContent=unique+'/20';$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault · '+unique+' unique players';$('#vaultProgressText').textContent=unique+' OF 20 FOUND';$('#vaultProgress').style.width=(unique/20*100)+'%';renderRecent();renderCollection();renderSell();renderMissions();save()}
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function weightedRarity(type){const a=odds[type],r=Math.random()*100;let n=0;for(let i=0;i<a.length;i++){n+=a[i];if(r<n)return ['Common','Rare','Epic','Legendary','Mythic'][i]}return 'Common'}
 function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,base:p[5],value:rarityValue[rarity],time:Date.now()}}
 function cardHTML(c,i){return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" style="--delay:'+(i*.11)+'s"><div class="card-inner"><div class="card-top"><span class="card-rating">'+c.rating+'</span><span class="card-position">'+c.pos+'</span><span class="card-set">2026 · COURT CLUB</span></div><div class="photo-wrap"><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="photo-shine"></div></div><div class="card-bottom"><div><div class="card-name">'+c.name+'</div><div class="card-team">'+(c.teamCode||c.team).toUpperCase()+'</div></div><div style="text-align:right"><div class="card-ovr">'+c.rating+'</div><div class="card-rarity">'+c.rarity+'</div></div></div><div class="card-footer"><span>FULL COURT</span><span>NO. '+String(c.photo).slice(-3)+'</span></div></div></div>'}
-let packOpening=false;function open(type){if(packOpening)return;const cost=packs[type].cost;if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}packOpening=true;$('#openPack').disabled=true;$('#openPack').textContent='OPENING...';state.coins-=cost;state.packs++;state.missions.open=true;const cards=Array.from({length:5},()=>makeCard(type));state.cards.push(...cards);const best=cards.slice().sort((a,b)=>b.value-a.value)[0];if(best.value>(rarityValue[state.best]||0))state.best=best.rarity;const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');$('#reveals').innerHTML='';$('#packHint').textContent='Opening your '+packs[type].name+'...';setTimeout(()=>{screen.classList.remove('opening');$('#reveals').innerHTML=cards.map(cardHTML).join('');$('#packHint').textContent='5 cards pulled · '+cards.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length+' top-tier · Odds per card: '+oddsText(type);update();packOpening=false;$('#openPack').disabled=false;$('#openPack').textContent='RIP PACK · '+fmt(packs[state.chosen].cost)+' COINS';toast(best.rarity+' pull: '+best.name+'!')},1050);update()}
+let packOpening=false;function open(type){if(packOpening)return;const cost=packs[type].cost;if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}packOpening=true;$('#openPack').disabled=true;$('#openPack').textContent='OPENING...';state.coins-=cost;state.packs++;state.missions.open=true;const cards=Array.from({length:5},()=>makeCard(type));state.cards.push(...cards);state.totalPulled+=cards.length;const best=cards.slice().sort((a,b)=>b.value-a.value)[0];if(best.value>(rarityValue[state.best]||0))state.best=best.rarity;const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');$('#reveals').innerHTML='';$('#packHint').textContent='Opening your '+packs[type].name+'...';setTimeout(()=>{screen.classList.remove('opening');$('#reveals').innerHTML=cards.map(cardHTML).join('');$('#packHint').textContent='PACK COMPLETE · '+cards.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length+' high-tier pull(s) · '+oddsText(type);update();packOpening=false;$('#openPack').disabled=false;$('#openPack').textContent='RIP PACK · '+fmt(packs[state.chosen].cost)+' COINS';toast(best.rarity+' pull: '+best.name+'!')},1050);update()}
 function oddsText(type){return odds[type].map((chance,i)=>chance?['Common','Rare','Epic','Legendary','Mythic'][i]+' '+chance+'%':null).filter(Boolean).join(' · ')}function selectPack(type){state.chosen=type;$('#packScreen').dataset.pack=type;$('[data-select]').forEach(b=>b.classList.toggle('selected',b.dataset.select===type));$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#packHint').textContent='5 cards · odds per card: '+oddsText(type);$('#reveals').innerHTML=''}
 $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
 $$('[data-buy]').forEach(b=>b.addEventListener('click',()=>{go('packs');selectPack(b.dataset.buy);setTimeout(()=>open(b.dataset.buy),100)}));
@@ -236,9 +291,9 @@ function renderCollection(){let cards=state.cards.slice();const q=($('#searchCar
 function renderSell(){const el=$('#sellList');if(!state.cards.length){el.innerHTML='<div class="empty"><b>NOTHING TO SELL YET</b>Your cards will show up here.</div>';return}el.innerHTML=state.cards.slice().sort((a,b)=>a.value-b.value).map(c=>'<div class="market-card"><div><b>'+c.name+'</b><small>'+c.team+' · '+c.rarity+' · '+c.rating+' OVR</small></div><div style="display:flex;align-items:center;gap:14px"><span class="sell-value">+'+c.value+' coins</span><button class="secondary" data-sell="'+c.id+'">SELL</button></div></div>').join('');$$('[data-sell]').forEach(b=>b.addEventListener('click',()=>sell(b.dataset.sell)))}
 function sell(id){const i=state.cards.findIndex(c=>String(c.id)===String(id));if(i<0)return;const c=state.cards.splice(i,1)[0];state.coins+=c.value;state.missions.sell=true;toast('Sold '+c.name+' for '+c.value+' coins');update()}
 const missions=[{id:'open',title:'First rip',desc:'Open any pack.',reward:100},{id:'collect',title:'Growing the vault',desc:'Collect 10 cards.',reward:200},{id:'sell',title:'Make a move',desc:'Sell a card for coins.',reward:75}];
-function renderMissions(){$('#missionList').innerHTML=missions.map(m=>{const done=m.id==='collect'?state.cards.length>=10:!!state.missions[m.id],claimed=state.claimed.includes(m.id);return '<div class="mission"><div class="mission-top"><div><b>'+m.title+'</b><p>'+m.desc+'</p></div><span class="reward">+'+m.reward+' COINS</span></div><div class="progress-wrap"><div class="progress-fill" style="width:'+(done?100:0)+'%"></div></div><button class="'+(done&&!claimed?'primary':'secondary')+'" data-claim="'+m.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'CLAIMED':done?'CLAIM REWARD':'IN PROGRESS')+'</button></div>'}).join('');$$('[data-claim]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.claim,m=missions.find(x=>x.id===id);if(state.claimed.includes(id))return;const done=id==='collect'?state.cards.length>=10:!!state.missions[id];if(!done)return;state.claimed.push(id);state.coins+=m.reward;toast('Challenge complete · +'+m.reward+' coins');update()}))}
+function renderMissions(){$('#missionList').innerHTML=missions.map(m=>{const done=m.id==='collect'?state.totalPulled>=10:!!state.missions[m.id],claimed=state.claimed.includes(m.id);return '<div class="mission"><div class="mission-top"><div><b>'+m.title+'</b><p>'+m.desc+'</p></div><span class="reward">+'+m.reward+' COINS</span></div><div class="progress-wrap"><div class="progress-fill" style="width:'+(done?100:0)+'%"></div></div><button class="'+(done&&!claimed?'primary':'secondary')+'" data-claim="'+m.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'CLAIMED':done?'CLAIM REWARD':'IN PROGRESS')+'</button></div>'}).join('');$$('[data-claim]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.claim,m=missions.find(x=>x.id===id);if(state.claimed.includes(id))return;const done=id==='collect'?state.totalPulled>=10:!!state.missions[id];if(!done)return;state.claimed.push(id);state.coins+=m.reward;toast('Challenge complete · +'+m.reward+' coins');update()}))}
 function closeCardModal(){$('#modal').classList.remove('show')}$('#closeModal').addEventListener('click',closeCardModal);$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeCardModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCardModal()});
-document.addEventListener('click',e=>{const el=e.target.closest('.card[data-card-id]');if(!el)return;const card=state.cards.find(x=>String(x.id)===el.dataset.cardId);if(!card)return;const photo=$('#modalPhoto');photo.hidden=!card.photo;if(card.photo){photo.src='https://cdn.nba.com/headshots/nba/latest/1040x760/'+card.photo+'.png';photo.alt=card.name+' NBA headshot';photo.onerror=()=>{photo.hidden=true}}$('#modalTitle').textContent=card.name.toUpperCase();$('#modalText').textContent=card.team+' · '+card.pos+' · '+card.rating+' OVR · '+card.rarity+' card. Quick sell value: '+card.value+' coins.';$('#modal').classList.add('show')});
+document.addEventListener('click',e=>{const el=e.target.closest('.card[data-card-id]');if(!el)return;const card=state.cards.find(x=>String(x.id)===el.dataset.cardId);if(!card)return;const photo=$('#modalPhoto');photo.hidden=!card.photo;if(card.photo){photo.src='https://cdn.nba.com/headshots/nba/latest/1040x760/'+card.photo+'.png';photo.alt=card.name+' NBA headshot';photo.onerror=()=>{photo.hidden=true}}$('#modalTitle').textContent=card.name.toUpperCase();$('#modalText').textContent=card.team+' · '+card.pos+' · '+card.rating+' OVR\\n'+card.rarity.toUpperCase()+' EDITION · BASE RATING '+(card.base||card.rating)+'\\nCOLLECTOR VALUE: '+card.value+' COINS';$('#modal').classList.add('show')});
 selectPack(state.chosen);update();
 })();
 </script>
