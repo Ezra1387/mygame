@@ -165,6 +165,103 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
 .set-reward{margin-top:12px;border-color:#e6bb6c66;color:#ffdc94;font-size:9px;letter-spacing:.7px}
 .set-reward[hidden]{display:none}
 .set-progress:has(.set-reward:not([hidden])){border-color:#e8bd6c88;box-shadow:0 0 25px #e8bd6c18}
+
+/* Physical foil wrapper, card stack, and collector-grade card face */
+.pack-stage{position:relative;display:grid;place-items:center;min-height:390px;perspective:1200px}
+.pack-wrapper{position:relative;z-index:2;display:grid;place-items:center;transform-style:preserve-3d}
+.pack-wrapper[hidden],.stack-stage[hidden]{display:none!important}
+.pack-top-seal{position:absolute;z-index:5;left:0;right:0;top:-2px;height:27px;border-radius:11px 11px 2px 2px;border-top:2px solid #ffffffb8;border-bottom:2px dashed #ffffff9c;background:linear-gradient(180deg,#fff5,#0002);transform-origin:50% 0;box-shadow:0 4px 10px #0004}
+.pack-screen.opening .pack-wrapper{animation:wrapperTear 1.3s cubic-bezier(.2,.75,.2,1) both}
+.pack-screen.opening .pack-top-seal{animation:sealTear .8s .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wrapperTear{0%,100%{transform:translateX(0) rotate(-4deg)}12%{transform:translateX(-8px) rotate(-7deg)}24%{transform:translateX(8px) rotate(5deg)}38%{transform:translateX(-6px) rotate(-5deg)}55%{transform:translateY(8px) rotate(1deg) scale(1.02)}100%{opacity:0;filter:brightness(1.8);transform:translateY(42px) scale(.88)}}
+@keyframes sealTear{0%{transform:translateY(0) rotate(0);opacity:1}45%{transform:translateY(-12px) rotate(-4deg)}100%{transform:translate(15px,-55px) rotate(13deg);opacity:0}}
+.stack-stage{width:100%;display:grid;justify-items:center;gap:14px;padding:6px 0 8px;animation:stackArrive .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stackArrive{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.stack-heading{display:flex;align-items:center;gap:12px;color:#aebed0;font-size:9px;font-weight:900;letter-spacing:2px}
+.stack-heading b{padding:6px 9px;border-radius:99px;background:#ffffff12;color:#f5d18c;font-size:8px}
+.physical-stack{position:relative;width:min(100%,390px);height:390px;display:grid;place-items:center;touch-action:pan-y}
+.stack-shadow{position:absolute;width:260px;height:38px;bottom:4px;border-radius:50%;background:#0009;filter:blur(18px)}
+.stack-cards{position:relative;width:245px;height:350px;perspective:1200px}
+.stack-layer{position:absolute;inset:0;border:1px solid #e8d5ae88;border-radius:14px;background:linear-gradient(135deg,#d4c5a0,#263d56 34%,#101a29 70%,#c4a36a);box-shadow:0 13px 24px #0008,inset 0 0 0 5px #ffffff0c}
+.stack-layer:after{content:"";position:absolute;inset:9px;border:1px solid #e2c68c77;border-radius:8px}
+.layer-1{transform:translate(10px,12px) rotate(3deg)}
+.layer-2{transform:translate(6px,8px) rotate(1.7deg)}
+.layer-3{transform:translate(3px,4px) rotate(-1deg)}
+.layer-4{transform:translate(-2px,2px) rotate(-2deg)}
+.stack-top{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:transparent;cursor:grab;touch-action:none;transform:translateY(var(--pull-y,0));transform-style:preserve-3d;transition:transform .18s ease;box-shadow:0 22px 38px #000a}
+.stack-top.dragging{cursor:grabbing;transition:none}
+.stack-top-back,.stack-top-front{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stack-top-back{border:2px solid #f1d69e;background:radial-gradient(circle at 50% 42%,#425e7c,#142437 66%,#08111e);box-shadow:inset 0 0 0 7px #ffffff0c,inset 0 0 0 9px #d9bd8666}
+.stack-top-back:before{content:"";position:absolute;inset:13px;border:1px solid #e9ce97a8;border-radius:8px}
+.stack-back-orbit{position:absolute;width:70%;aspect-ratio:1;border:1px solid #e5c98d99;border-radius:50%;box-shadow:0 0 0 12px #ffffff08,0 0 0 26px #ffffff05}
+.stack-top-back>b{position:relative;z-index:1;font:900 76px/.9 'Barlow Condensed';letter-spacing:7px;text-shadow:0 5px 15px #000}
+.stack-top-back>small{position:absolute;z-index:1;top:61%;font-size:8px;line-height:1.8;letter-spacing:2.5px;color:#f1d9aa}
+.stack-top-back>i{position:absolute;bottom:30px;font-style:normal;color:#f6d48e;font-size:28px}
+.stack-top-back>em{position:absolute;bottom:13px;font-size:6px;letter-spacing:2px;color:#ffffff8c;font-style:normal}
+.stack-top-front{transform:rotateY(180deg);padding:0}
+.stack-top-front .card{width:100%;height:100%;aspect-ratio:auto;border-radius:14px;padding:7px;animation:none}
+.stack-top-front .card-inner{border-radius:9px}
+.stack-top.is-revealing{animation:stackSlideReveal .72s cubic-bezier(.18,.78,.2,1) both;pointer-events:none}
+@keyframes stackSlideReveal{0%{transform:translateY(0) rotateY(0) scale(1)}35%{transform:translateY(-72px) rotateY(24deg) scale(1.06)}70%{transform:translateY(-110px) rotateY(180deg) scale(1.08)}100%{transform:translateY(-118px) rotateY(180deg) scale(.94);opacity:0}}
+.stack-swipe-arrow{position:absolute;right:-24px;top:45%;font-size:27px;color:#f3d18e;text-shadow:0 3px 14px #000;animation:swipeHint 1.25s ease-in-out infinite;pointer-events:none}
+@keyframes swipeHint{0%,100%{transform:translateY(5px);opacity:.5}50%{transform:translateY(-9px);opacity:1}}
+.stack-count{position:absolute;bottom:-22px;color:#c4d0de;font-size:8px;font-weight:900;letter-spacing:2px}
+.stack-instruction{font-size:9px;color:#f3d18e;font-weight:900;letter-spacing:1.5px;text-align:center}
+.stack-finished{height:350px;display:grid;align-content:center;justify-items:center;gap:10px;color:#eaf0f6}
+.stack-finished-mark{width:58px;height:58px;border:1px solid #f2d28d88;border-radius:50%;display:grid;place-items:center;color:#f2d28d;font-size:25px;background:#f2d28d12;box-shadow:0 0 35px #f2d28d22}
+.stack-finished b{font:900 22px 'Barlow Condensed';letter-spacing:1.5px}
+.stack-finished span{font-size:10px;color:#aebed0}
+.reveal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:100%;margin-top:12px}
+.reveal-grid .card{width:100%;min-width:0}
+.card{padding:5px;border-radius:13px;border:1px solid #ffffff50;box-shadow:0 16px 32px #000a,inset 0 0 0 1px #ffffff24}
+.card-inner{padding:7px 7px 8px;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;background:linear-gradient(160deg,#263a52,#0b1523)}
+.card-micro{position:relative;z-index:4;display:flex;justify-content:space-between;gap:4px;font-size:6px;font-weight:900;letter-spacing:1px;color:#e3d5b5}
+.card-photo-stage{position:absolute;left:5px;right:5px;top:25px;bottom:72px;overflow:hidden;border-radius:7px;background:linear-gradient(160deg,#40566e,#0b1523)}
+.card-photo-aura{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#ffffff3a,transparent 60%),linear-gradient(150deg,#ffffff0d,transparent 60%)}
+.card-watermark{position:absolute;left:-4px;top:30%;font:900 52px 'Barlow Condensed';color:#ffffff0b;letter-spacing:-2px;transform:rotate(-90deg);transform-origin:left top}
+.card-photo-stage .player-photo{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:drop-shadow(0 8px 7px #0009)}
+.card-photo-gloss{position:absolute;z-index:3;inset:0;background:linear-gradient(118deg,transparent 20%,#ffffff20 45%,transparent 59%);pointer-events:none}
+.card-player-line{position:absolute;z-index:5;left:7px;right:7px;bottom:28px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;padding:7px 6px;border:1px solid #ffffff35;border-radius:7px;background:linear-gradient(100deg,#07111ddd,#172638e8);backdrop-filter:blur(8px)}
+.card-player-line .card-rating{font:900 25px/.9 'Barlow Condensed';color:#f8d38e}
+.card-player-line div{min-width:0}
+.card-player-line div b{display:block;font:900 clamp(9px,1vw,13px)/1 'Barlow Condensed';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.card-player-line div small{display:block;margin-top:3px;font-size:6px;color:#b9c8d7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-player-line .card-ovr{font-size:7px;letter-spacing:1px;color:#f0d8a5}
+.card-cardline{position:absolute;left:8px;right:8px;bottom:15px;display:flex;justify-content:space-between;gap:3px;font-size:5px;font-weight:900;letter-spacing:.7px;color:#ffffffa8}
+.card-cardline .card-rarity{color:#f6d18c}
+.card-footer{position:absolute;left:8px;right:8px;bottom:5px;display:flex;justify-content:space-between;font-size:5px;letter-spacing:.7px;font-weight:900;color:#ffffff70}
+.card.rarity-Common{background:linear-gradient(145deg,#b8c4d1,#384d63 38%,#101c2a)}
+.card.rarity-Rare{background:linear-gradient(145deg,#b9e9ff,#2e7bb4 35%,#102a48)}
+.card.rarity-Epic{background:linear-gradient(145deg,#f0d4ff,#9b5ed0 35%,#2c1748)}
+.card.rarity-Legendary{background:linear-gradient(145deg,#fff0b0,#e3a33e 32%,#6a371b)}
+.card.rarity-Mythic{background:linear-gradient(145deg,#ffd2e7,#f06c9d 32%,#4e1d48)}
+.card.rarity-Legendary .card-inner{box-shadow:inset 0 0 0 1px #ffe4a0, inset 0 0 25px #ffbf5040}
+.card.rarity-Mythic .card-inner{box-shadow:inset 0 0 0 1px #ffc2df,inset 0 0 30px #f46ca744}
+.card.rarity-Epic .card-inner{box-shadow:inset 0 0 0 1px #e0bdff,inset 0 0 24px #a76ae044}
+.card[data-team="BOS"] .card-photo-stage{background:linear-gradient(145deg,#236b4a,#10251f)}
+.card[data-team="LAL"] .card-photo-stage{background:linear-gradient(145deg,#7541a5,#24163c)}
+.card[data-team="GSW"] .card-photo-stage{background:linear-gradient(145deg,#286db4,#122949)}
+.card[data-team="NYK"] .card-photo-stage{background:linear-gradient(145deg,#2d75a9,#14243d)}
+.card[data-team="CHI"] .card-photo-stage{background:linear-gradient(145deg,#a52c3a,#32151e)}
+.card[data-team="MIA"] .card-photo-stage{background:linear-gradient(145deg,#b13a53,#321923)}
+.card[data-team="DAL"] .card-photo-stage{background:linear-gradient(145deg,#2463a1,#12243c)}
+.card[data-team="DEN"] .card-photo-stage{background:linear-gradient(145deg,#2866a0,#1c2439)}
+.card[data-team="MIL"] .card-photo-stage{background:linear-gradient(145deg,#267b59,#142a25)}
+.card[data-team="PHX"] .card-photo-stage{background:linear-gradient(145deg,#a95129,#302039)}
+.card[data-team="NOP"] .card-photo-stage{background:linear-gradient(145deg,#a93c50,#172d50)}
+.card[data-team="HOU"] .card-photo-stage{background:linear-gradient(145deg,#a83d45,#2c1821)}
+.card[data-team="ATL"] .card-photo-stage{background:linear-gradient(145deg,#a83c4d,#30202b)}
+.card[data-team="PHI"] .card-photo-stage{background:linear-gradient(145deg,#286cae,#182744)}
+.card[data-team="CLE"] .card-photo-stage{background:linear-gradient(145deg,#a44c39,#33202b)}
+.card[data-team="OKC"] .card-photo-stage{background:linear-gradient(145deg,#2c83a8,#172d47)}
+.card[data-team="SAS"] .card-photo-stage{background:linear-gradient(145deg,#657788,#202a36)}
+.card[data-team="MIN"] .card-photo-stage{background:linear-gradient(145deg,#316b9a,#17243a)}
+.card[data-team="ORL"] .card-photo-stage{background:linear-gradient(145deg,#2875bd,#142849)}
+.card[data-team="POR"] .card-photo-stage{background:linear-gradient(145deg,#a63a45,#2b1820)}
+@media(max-width:900px){.reveal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.pack-stage{min-height:355px}.physical-stack{height:350px}.stack-cards{width:220px;height:315px}.stack-finished{height:315px}.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stack-instruction{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.stack-stage,.stack-swipe-arrow,.pack-screen.opening .pack-wrapper,.pack-screen.opening .pack-top-seal{animation:none!important}.stack-top.is-revealing{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -210,7 +307,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
   <button class="pack-tile featured" data-select="pro"><span class="tag">400 COINS</span><h3>ALL-STAR PACK</h3><p>5 cards · Rare and Epic boosted</p><span class="pack-art blue"></span></button>
   <button class="pack-tile" data-select="elite"><span class="tag">800 COINS</span><h3>LEGENDS PACK</h3><p>5 cards · Legendary chance increased</p><span class="pack-art purple"></span></button>
  </div>
- <div class="pack-screen" id="packScreen" data-pack="starter"><div class="eyebrow" id="chosenName">ROOKIE PACK SELECTED</div><div class="pack-stage"><div class="big-pack"><div class="pack-logo">FULL<br>COURT<small>TRADING CARDS</small></div><div class="pack-seal">2026 · FIRST EDITION</div><div class="foil-glint"></div></div></div><div class="pack-actions"><button class="primary" id="openPack">RIP PACK · 150 COINS</button><button class="primary reveal-next" id="revealNext" hidden>REVEAL FIRST CARD</button></div><div class="reveal-status" id="revealStatus" hidden><span id="revealStatusText">0 OF 5 REVEALED</span><div class="reveal-track"><i id="revealTrackFill"></i></div></div><p class="hint" id="packHint">Choose a pack above, then open it to reveal 5 players.</p><div class="reveal-grid" id="reveals"></div></div>
+ <div class="pack-screen" id="packScreen" data-pack="starter"><div class="eyebrow" id="chosenName">ROOKIE PACK SELECTED</div><div class="pack-stage"><div class="pack-wrapper" id="packWrapper"><div class="big-pack"><div class="pack-top-seal"></div><div class="pack-logo">FULL<br>COURT<small>TRADING CARDS</small></div><div class="pack-seal">2026 · FIRST EDITION</div><div class="foil-glint"></div></div></div><div class="stack-stage" id="stackStage" hidden><div class="stack-heading"><span>YOUR PACK IS OPEN</span><b>5 CARDS INSIDE</b></div><div class="physical-stack" id="physicalStack"></div><div class="stack-instruction">SLIDE THE TOP CARD UP TO REVEAL YOUR PULL</div></div></div><div class="pack-actions"><button class="primary" id="openPack">RIP PACK · 150 COINS</button><button class="primary reveal-next" id="revealNext" hidden>REVEAL TOP CARD</button></div><div class="reveal-status" id="revealStatus" hidden><span id="revealStatusText">0 OF 5 REVEALED</span><div class="reveal-track"><i id="revealTrackFill"></i></div></div><p class="hint" id="packHint">Choose a pack above, then open it to reveal 5 players.</p><div class="reveal-grid" id="reveals"></div></div>
 </section>
 <section class="view" id="collection">
  <div class="eyebrow">YOUR PERSONAL VAULT</div><h1 class="page-title">MY COLLECTION</h1><p class="sub" id="collectionCount">Every pull tells a story. Keep building.</p>
@@ -278,15 +375,63 @@ $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 function weightedRarity(type){const a=odds[type],r=Math.random()*100;let n=0;for(let i=0;i<a.length;i++){n+=a[i];if(r<n)return ['Common','Rare','Epic','Legendary','Mythic'][i]}return 'Common'}
 function makeCard(type){const p=players[Math.floor(Math.random()*players.length)],rarity=weightedRarity(type);const bonus={Common:0,Rare:2,Epic:4,Legendary:6,Mythic:8}[rarity];return {id:Date.now()+Math.random(),name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2),rating:Math.min(99,p[5]+bonus),rarity:rarity,base:p[5],value:rarityValue[rarity],time:Date.now()}}
-function cardHTML(c,i){return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" style="--delay:'+(i*.11)+'s"><div class="card-inner"><div class="card-top"><span class="card-rating">'+c.rating+'</span><span class="card-position">'+c.pos+'</span><span class="card-set">2026 · COURT CLUB</span></div><div class="photo-wrap"><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="photo-shine"></div></div><div class="card-bottom"><div><div class="card-name">'+c.name+'</div><div class="card-team">'+(c.teamCode||c.team).toUpperCase()+'</div></div><div style="text-align:right"><div class="card-ovr">'+c.rating+'</div><div class="card-rarity">'+c.rarity+'</div></div></div><div class="card-footer"><span>FULL COURT</span><span>NO. '+String(c.photo).slice(-3)+'</span></div></div></div>'}
-let packOpening=false,pendingCards=null,revealIndex=0;
+function cardHTML(c,i){
+ const team=(c.teamCode||c.team||'NBA').toUpperCase();
+ return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" data-team="'+team+'" style="--delay:'+(i*.08)+'s"><div class="card-inner">'+
+ '<div class="card-micro"><span>FULL COURT</span><span>2026 · PLAYER EDITION</span></div>'+
+ '<div class="card-photo-stage"><div class="card-photo-aura"></div><div class="card-watermark">'+team+'</div><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="card-photo-gloss"></div></div>'+
+ '<div class="card-player-line"><span class="card-rating">'+c.rating+'</span><div><b>'+c.name+'</b><small>'+c.pos+' · '+(c.team||'NBA')+'</small></div><span class="card-ovr">OVR</span></div>'+
+ '<div class="card-cardline"><span class="card-rarity">'+c.rarity.toUpperCase()+'</span><span>NO. '+String(c.photo).slice(-4)+'</span><span>FC / 026</span></div>'+
+ '<div class="card-footer"><span>FULL COURT COLLECTOR SERIES</span><span>'+team+'</span></div></div></div>';
+}
+let packOpening=false,pendingCards=null,revealIndex=0,revealBusy=false;
 function renderRevealSlots(){
+ const stage=$('#stackStage'),physical=$('#physicalStack');
+ stage.hidden=false;
+ const remaining=pendingCards.length-revealIndex;
+ if(remaining>0){
+  const layers=Math.min(4,remaining-1);
+  let stackLayers='';
+  for(let i=layers;i>0;i--)stackLayers+='<span class="stack-layer layer-'+i+'"></span>';
+  physical.innerHTML='<div class="stack-shadow"></div><div class="stack-cards">'+stackLayers+
+   '<button class="stack-top" id="stackTopCard" type="button" aria-label="Slide the top card up to reveal it"><span class="stack-top-back"><span class="stack-back-orbit"></span><b>FC</b><small>FULL COURT<br>COLLECTOR SERIES</small><i>✦</i><em>2026 · FIRST EDITION</em></span><span class="stack-top-front">'+cardHTML(pendingCards[revealIndex],0)+'</span><span class="stack-swipe-arrow">↑</span></button></div>'+
+   '<div class="stack-count">'+remaining+' CARD'+(remaining===1?'':'S')+' LEFT IN THE STACK</div>';
+  const top=$('#stackTopCard');
+  let startY=null;
+  top.addEventListener('pointerdown',e=>{
+   if(revealBusy)return;
+   startY=e.clientY;top.dataset.dragged='0';top.classList.add('dragging');
+   try{top.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  top.addEventListener('pointermove',e=>{
+   if(startY===null||revealBusy)return;
+   const dy=Math.min(0,e.clientY-startY);
+   top.style.setProperty('--pull-y',Math.max(-115,dy)+'px');
+  });
+  const release=e=>{
+   if(startY===null)return;
+   const dy=e.clientY-startY;startY=null;
+   top.classList.remove('dragging');
+   if(dy<-65){top.dataset.dragged='1';revealNext()}
+   else top.style.removeProperty('--pull-y');
+  };
+  top.addEventListener('pointerup',release);
+  top.addEventListener('pointercancel',release);
+  top.addEventListener('click',()=>{
+   if(top.dataset.dragged==='1'){top.dataset.dragged='0';return}
+   revealNext();
+  });
+ }else{
+  physical.innerHTML='<div class="stack-finished"><div class="stack-finished-mark">✦</div><b>ALL FIVE CARDS REVEALED</b><span>Your pulls are ready for the vault.</span></div>';
+ }
  const revealed=pendingCards.slice(0,revealIndex);
- const backs=pendingCards.slice(revealIndex).map((c,i)=>'<button class="card-back" type="button" data-reveal-slot="'+(revealIndex+i)+'" aria-label="Reveal card '+(revealIndex+i+1)+'"><span class="back-orbit"></span><b>FC</b><small>FULL COURT<br>COLLECTOR SERIES</small><i>✦</i></button>');
- $('#reveals').innerHTML=revealed.map(cardHTML).join('')+backs.join('');
+ $('#reveals').innerHTML=revealed.map(cardHTML).join('');
  $('#revealStatus').hidden=false;
  $('#revealStatusText').textContent=revealIndex+' OF 5 REVEALED';
  $('#revealTrackFill').style.width=(revealIndex/5*100)+'%';
+ $('#revealNext').hidden=false;
+ $('#revealNext').textContent=remaining>0?'REVEAL TOP CARD':'FINISH PACK';
+ $('#packHint').textContent=remaining>0?'Drag the top card upward, or use the reveal button.':'Every card is revealed. Finish the pack to see your results.';
 }
 function finishReveal(){
  const best=pendingCards.slice().sort((a,b)=>b.value-a.value)[0];
@@ -294,42 +439,48 @@ function finishReveal(){
  $('#packHint').textContent='PACK COMPLETE · '+top+' top-tier pull(s). Your cards are now in the vault.';
  $('#revealNext').hidden=true;
  $('#openPack').hidden=false;$('#openPack').textContent='RIP PACK · '+fmt(packs[state.chosen].cost)+' COINS';
- $('#revealStatus').hidden=true;
+ $('#revealStatus').hidden=true;$('#stackStage').hidden=true;$('#packWrapper').hidden=false;$('#reveals').innerHTML='';
  pendingCards=null;revealIndex=0;
  update();
  toast(best.rarity+' pull: '+best.name+'!');
 }
 function revealNext(){
- if(!pendingCards)return;
+ if(!pendingCards||revealBusy)return;
  if(revealIndex>=pendingCards.length){finishReveal();return}
- const card=pendingCards[revealIndex++];
+ revealBusy=true;
+ const card=pendingCards[revealIndex];
+ const top=$('#stackTopCard');
+ if(top)top.classList.add('is-revealing');
  state.cards.push(card);
- const best=card;
- if(best.value>(rarityValue[state.best]||0))state.best=best.rarity;
- renderRevealSlots();update();
- if(revealIndex===5){$('#revealNext').textContent='FINISH PACK';$('#packHint').textContent='That was the final card. Check your pulls, then finish the pack.'}
- else{$('#revealNext').textContent='REVEAL NEXT CARD';$('#packHint').textContent='Card '+revealIndex+' of 5 revealed. One more is waiting.'}
+ if(card.value>(rarityValue[state.best]||0))state.best=card.rarity;
+ revealIndex++;
+ update();
+ setTimeout(()=>{
+  renderRevealSlots();
+  revealBusy=false;
+ },720);
 }
 function open(type){
  if(packOpening||pendingCards)return;
  const cost=packs[type].cost;
  if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}
- packOpening=true;$('#openPack').disabled=true;$('#openPack').textContent='OPENING...';
+ packOpening=true;$('#openPack').disabled=true;$('#openPack').textContent='TEARING OPEN...';
  state.coins-=cost;state.packs++;state.missions.open=true;
  pendingCards=Array.from({length:5},()=>makeCard(type));revealIndex=0;
  const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');
- $('#reveals').innerHTML='';$('#revealNext').hidden=true;$('#revealStatus').hidden=true;
- $('#packHint').textContent='The seal is breaking... get ready for your first card.';
+ $('#packWrapper').hidden=false;$('#stackStage').hidden=true;$('#reveals').innerHTML='';$('#revealNext').hidden=true;$('#revealStatus').hidden=true;
+ $('#packHint').textContent='Tearing the foil seal...';
  update();
  setTimeout(()=>{
   screen.classList.remove('opening');
+  $('#packWrapper').hidden=true;
   renderRevealSlots();
-  $('#openPack').hidden=true;$('#revealNext').hidden=false;$('#revealNext').textContent='REVEAL FIRST CARD';
-  $('#packHint').textContent='Five cards are inside. Reveal them one at a time.';
-  packOpening=false;$('#openPack').disabled=false;$('#openPack').textContent='PACK OPENED';
- },1050);
+  $('#openPack').hidden=true;
+  $('#packHint').textContent='The wrapper is open. Slide the top card up to reveal your first pull.';
+  packOpening=false;$('#openPack').disabled=false;
+ },1350);
 }
-function selectPack(type){state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
+function selectPack(type){if(packOpening||pendingCards){toast('Finish the pack you already opened first.');return}state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#openPack').hidden=false;$('#packWrapper').hidden=false;$('#stackStage').hidden=true;$('#revealNext').hidden=true;$('#revealStatus').hidden=true;$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
 $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
 $$('[data-buy]').forEach(b=>b.addEventListener('click',()=>{go('packs');selectPack(b.dataset.buy);setTimeout(()=>open(b.dataset.buy),100)}));
 $('#openPack').addEventListener('click',()=>open(state.chosen));$('#revealNext').addEventListener('click',()=>{if(pendingCards&&revealIndex>=5)finishReveal();else revealNext()});$('#reveals').addEventListener('click',e=>{if(e.target.closest('[data-reveal-slot]'))revealNext()});
