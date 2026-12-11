@@ -262,6 +262,28 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
 @media(max-width:620px){.pack-stage{min-height:355px}.physical-stack{height:350px}.stack-cards{width:220px;height:315px}.stack-finished{height:315px}.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stack-instruction{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.stack-stage,.stack-swipe-arrow,.pack-screen.opening .pack-wrapper,.pack-screen.opening .pack-top-seal{animation:none!important}.stack-top.is-revealing{animation:none!important}}
 
+
+/* Premium hobby-pack styling — original FULL COURT artwork */
+.pack-tile{isolation:isolate;min-height:190px;padding:19px 18px;background:linear-gradient(125deg,#1b2d42,#101a28 62%,#263344)}
+.pack-tile:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;background:repeating-linear-gradient(115deg,transparent 0 13px,#ffffff12 14px 15px,transparent 16px 28px)}
+.pack-tile .pack-art{width:100px;height:139px;right:17px;top:17px;border-radius:8px;transform:rotate(7deg);background:linear-gradient(110deg,#fff0bd 0%,#d89b50 8%,#7e392c 23%,#172a42 49%,#b66c39 74%,#f2cf8b 88%,#6e2c27 100%);box-shadow:0 18px 30px #000b,inset 0 0 0 1px #fff9,inset 8px 0 14px #fff3}
+.pack-tile .pack-art:before{content:"FC";inset:9px 7px 29px;border:1px solid #fff9;display:grid;place-items:center;font:900 38px/.8 'Barlow Condensed';letter-spacing:2px;color:#fff;text-shadow:0 3px 10px #0009}
+.pack-art:after{content:"2025–26\A BASKETBALL\A HOBBY PACK";white-space:pre;position:absolute;bottom:7px;left:0;right:0;text-align:center;font:900 7px/1.35 'DM Sans';letter-spacing:1px;color:#fff;text-shadow:0 2px 5px #000}
+.pack-tile.featured .pack-art,.pack-art.blue{background:linear-gradient(115deg,#e3f8ff 0%,#69b8d6 12%,#1d4b71 38%,#0c1c36 58%,#4b8fb2 82%,#d9f4ff)}
+.pack-tile:has(.pack-art.purple) .pack-art,.pack-art.purple{background:linear-gradient(115deg,#f2ddff 0%,#a66bd1 12%,#4b286e 38%,#1a1534 58%,#9862c4 82%,#f0d5ff)}
+.pack-tile .tag{position:relative;z-index:2;color:#f4d08c}
+.pack-tile h3,.pack-tile p,.pack-price{position:relative;z-index:2;max-width:62%}
+.pack-tile h3{font-size:25px;line-height:.95}.pack-tile p{line-height:1.5}
+.pack-screen{border-color:#4a5667;background:radial-gradient(ellipse at 50% 18%,#35465a 0,#1a2635 38%,#0d141f 100%);box-shadow:inset 0 1px #ffffff12,0 25px 65px #0005}
+.big-pack{border-radius:9px;outline:1px solid #fff5;outline-offset:4px}
+.big-pack .pack-logo{font-size:47px;letter-spacing:2px}.big-pack .pack-logo small{font-size:9px;letter-spacing:3.2px}
+.pack-screen[data-pack="pro"] .big-pack{background:linear-gradient(112deg,#e5f7ff,#6bb4d6 10%,#164b76 34%,#10223c 58%,#63a8ca 82%,#e5f7ff)}
+.pack-screen[data-pack="elite"] .big-pack{background:linear-gradient(112deg,#f2ddff,#a76ad0 10%,#4c286d 34%,#1d1738 58%,#9b63c4 82%,#f2ddff)}
+.pack-screen.opening .pack-wrapper{pointer-events:none}
+#openPack:disabled{opacity:.72;cursor:wait;transform:none}
+.stack-top{user-select:none;-webkit-user-select:none}.stack-top-front .card{pointer-events:none}
+@media(max-width:620px){.pack-tile{min-height:160px}.pack-tile .pack-art{width:83px;height:119px;right:12px}.pack-tile h3,.pack-tile p{max-width:64%}.physical-stack{height:350px}.stack-cards{width:220px;height:315px}}
+
 </style>
 </head>
 <body>
@@ -360,7 +382,13 @@ let state={coins:1000,cards:[],packs:0,best:'—',chosen:'starter',missions:{ope
 try{const saved=JSON.parse(localStorage.getItem('fullcourt-save'));if(saved&&typeof saved==='object')state=Object.assign(state,saved)}catch(e){}
 /* Upgrade older saved fantasy cards to real-player portraits without resetting progress. */
 state.cards.forEach((c,i)=>{if(!c.photo){const p=players[i%players.length];Object.assign(c,{name:p[0],pos:p[1],team:p[2],teamCode:p[3],photo:p[4],avatar:p[0].split(' ').map(x=>x[0]).join('').slice(0,2)});}});
-function save(){localStorage.setItem('fullcourt-save',JSON.stringify(state))}
+function save(){
+ try{
+  state.pendingPack=pendingCards?pendingCards:null;
+  state.pendingRevealIndex=pendingCards?revealIndex:0;
+  localStorage.setItem('fullcourt-save',JSON.stringify(state));
+ }catch(e){toast('Save storage is unavailable. Your current session can continue.')}
+}
 let toastTimer = null;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 function fmt(n){return Math.floor(n).toLocaleString('en-US')}
@@ -434,15 +462,15 @@ function renderRevealSlots(){
  $('#packHint').textContent=remaining>0?'Drag the top card upward, or use the reveal button.':'Every card is revealed. Finish the pack to see your results.';
 }
 function finishReveal(){
- const best=pendingCards.slice().sort((a,b)=>b.value-a.value)[0];
- const top=pendingCards.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length;
- $('#packHint').textContent='PACK COMPLETE · '+top+' top-tier pull(s). Your cards are now in the vault.';
- $('#revealNext').hidden=true;
- $('#openPack').hidden=false;$('#openPack').textContent='RIP PACK · '+fmt(packs[state.chosen].cost)+' COINS';
+ if(!pendingCards||revealIndex<pendingCards.length)return;
+ const completed=pendingCards.slice(),best=completed.slice().sort((a,b)=>b.value-a.value)[0];
+ const top=completed.filter(c=>c.rarity==='Legendary'||c.rarity==='Mythic').length;
+ $('#packHint').textContent='PACK COMPLETE · '+top+' LEGENDARY / MYTHIC PULL(S). Your cards are in the vault.';
+ $('#revealNext').hidden=true;$('#openPack').hidden=false;$('#openPack').disabled=false;
+ $('#openPack').textContent='OPEN ANOTHER · '+fmt(packs[state.chosen].cost)+' COINS';
  $('#revealStatus').hidden=true;$('#stackStage').hidden=true;$('#packWrapper').hidden=false;$('#reveals').innerHTML='';
- pendingCards=null;revealIndex=0;
- update();
- toast(best.rarity+' pull: '+best.name+'!');
+ pendingCards=null;revealIndex=0;revealBusy=false;packOpening=false;
+ update();toast(best.rarity+' pull: '+best.name+'!');
 }
 function revealNext(){
  if(!pendingCards||revealBusy)return;
@@ -454,31 +482,34 @@ function revealNext(){
  state.cards.push(card);
  if(card.value>(rarityValue[state.best]||0))state.best=card.rarity;
  revealIndex++;
- update();
- setTimeout(()=>{
-  renderRevealSlots();
-  revealBusy=false;
- },720);
+ save();update();
+ window.setTimeout(()=>{
+  renderRevealSlots();revealBusy=false;save();
+ },620);
 }
 function open(type){
  if(packOpening||pendingCards)return;
+ if(!packs[type]){toast('Choose a pack first.');return}
  const cost=packs[type].cost;
- if(state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}
- packOpening=true;$('#openPack').disabled=true;$('#openPack').textContent='TEARING OPEN...';
- state.coins-=cost;state.packs++;state.missions.open=true;
+ if(!Number.isFinite(state.coins)||state.coins<cost){toast('Not enough coins. Sell a card to earn more.');return}
+ packOpening=true;
+ const openButton=$('#openPack'),screen=$('#packScreen');
+ openButton.disabled=true;openButton.textContent='OPENING PACK...';
+ state.chosen=type;state.coins-=cost;state.packs=(Number(state.packs)||0)+1;
+ state.missions=state.missions||{};state.missions.open=true;
  pendingCards=Array.from({length:5},()=>makeCard(type));revealIndex=0;
- const screen=$('#packScreen');screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');
- $('#packWrapper').hidden=false;$('#stackStage').hidden=true;$('#reveals').innerHTML='';$('#revealNext').hidden=true;$('#revealStatus').hidden=true;
- $('#packHint').textContent='Tearing the foil seal...';
- update();
- setTimeout(()=>{
-  screen.classList.remove('opening');
-  $('#packWrapper').hidden=true;
-  renderRevealSlots();
-  $('#openPack').hidden=true;
-  $('#packHint').textContent='The wrapper is open. Slide the top card up to reveal your first pull.';
-  packOpening=false;$('#openPack').disabled=false;
- },1350);
+ save();
+ screen.classList.remove('opening');void screen.offsetWidth;screen.classList.add('opening');
+ $('#packWrapper').hidden=false;$('#stackStage').hidden=true;
+ $('#reveals').innerHTML='';$('#revealNext').hidden=true;$('#revealStatus').hidden=true;
+ $('#packHint').textContent='Opening the foil wrapper...';update();
+ window.setTimeout(()=>{
+  if(!pendingCards)return;
+  screen.classList.remove('opening');$('#packWrapper').hidden=true;
+  renderRevealSlots();openButton.hidden=true;openButton.disabled=false;
+  $('#packHint').textContent='Pack opened. Drag the top card upward, or tap REVEAL TOP CARD.';
+  packOpening=false;save();
+ },1250);
 }
 function selectPack(type){if(packOpening||pendingCards){toast('Finish the pack you already opened first.');return}state.chosen=type;$('#packScreen').dataset.pack=type;$('#chosenName').textContent=packs[type].name.toUpperCase()+' SELECTED';$('#openPack').textContent='RIP PACK · '+fmt(packs[type].cost)+' COINS';$('#openPack').hidden=false;$('#packWrapper').hidden=false;$('#stackStage').hidden=true;$('#revealNext').hidden=true;$('#revealStatus').hidden=true;$('#packHint').textContent='This pack contains 5 players. Your odds improve with higher-tier packs.';$('#reveals').innerHTML=''}
 $$('[data-select]').forEach(b=>b.addEventListener('click',()=>selectPack(b.dataset.select)));
@@ -493,7 +524,24 @@ const missions=[{id:'open',title:'First rip',desc:'Open any pack.',reward:100},{
 function renderMissions(){$('#missionList').innerHTML=missions.map(m=>{const done=m.id==='collect'?state.cards.length>=10:!!state.missions[m.id],claimed=state.claimed.includes(m.id);return '<div class="mission"><div class="mission-top"><div><b>'+m.title+'</b><p>'+m.desc+'</p></div><span class="reward">+'+m.reward+' COINS</span></div><div class="progress-wrap"><div class="progress-fill" style="width:'+(done?100:0)+'%"></div></div><button class="'+(done&&!claimed?'primary':'secondary')+'" data-claim="'+m.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?'CLAIMED':done?'CLAIM REWARD':'IN PROGRESS')+'</button></div>'}).join('');$$('[data-claim]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.claim,m=missions.find(x=>x.id===id);if(state.claimed.includes(id))return;const done=id==='collect'?state.cards.length>=10:!!state.missions[id];if(!done)return;state.claimed.push(id);state.coins+=m.reward;toast('Challenge complete · +'+m.reward+' coins');update()}))}
 $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('show'));$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('show')});
 document.addEventListener('click',e=>{const el=e.target.closest('.card[data-card-id]');if(!el)return;const card=state.cards.find(x=>String(x.id)===el.dataset.cardId);if(!card)return;const photo=$('#modalPhoto');photo.hidden=!card.photo;if(card.photo){photo.src='https://cdn.nba.com/headshots/nba/latest/1040x760/'+card.photo+'.png';photo.alt=card.name+' NBA headshot';photo.onerror=()=>{photo.hidden=true}}$('#modalTitle').textContent=card.name.toUpperCase();$('#modalText').textContent=card.team+' · '+card.pos+' · '+card.rating+' OVR · '+card.rarity+' edition · '+card.value+' coin value.';$('#modal').classList.add('show')});
-selectPack(state.chosen);update();
+/* Recover an interrupted pack after refresh without charging again. */
+if(!Array.isArray(state.cards))state.cards=[];
+if(!Array.isArray(state.claimed))state.claimed=[];
+if(!state.missions||typeof state.missions!=='object')state.missions={open:false,collect:false,sell:false};
+if(!packs[state.chosen])state.chosen='starter';
+if(Array.isArray(state.pendingPack)&&state.pendingPack.length===5){
+ pendingCards=state.pendingPack;
+ revealIndex=Math.max(0,Math.min(5,Number(state.pendingRevealIndex)||0));
+ packOpening=false;revealBusy=false;
+ $('#packScreen').dataset.pack=state.chosen;
+ $('#chosenName').textContent=packs[state.chosen].name.toUpperCase()+' SELECTED';
+ $('#packWrapper').hidden=true;renderRevealSlots();$('#openPack').hidden=true;
+ $('#packHint').textContent='Your pack was restored. Continue revealing your cards.';
+}else{
+ pendingCards=null;revealIndex=0;state.pendingPack=null;state.pendingRevealIndex=0;
+ selectPack(state.chosen);
+}
+update();
 })();
 </script>
 </body>
