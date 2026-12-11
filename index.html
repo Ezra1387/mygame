@@ -420,7 +420,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#244c70 0,transparent 42%),r
   <div class="stat"><small>Best pull</small><strong id="statBest">—</strong></div>
   <div class="stat"><small>Packs opened</small><strong id="statPacks">0</strong></div>
  </div>
- <div class="set-progress"><div class="set-progress-top"><div><span class="eyebrow">THE 20-PLAYER CHECKLIST</span><h2>COMPLETE THE COURT</h2><p>Find every player to finish your first collection set.</p></div><strong id="setProgressText">0 / 107</strong></div><div class="progress-wrap"><div class="progress-fill" id="setProgressFill" style="width:0%"></div></div><button class="secondary set-reward" id="claimSetReward" hidden>CLAIM COMPLETE SET BONUS · 1,000 COINS</button></div>
+ <div class="set-progress"><div class="set-progress-top"><div><span class="eyebrow">THE 20-PLAYER CHECKLIST</span><h2>COMPLETE THE COURT</h2><p>Find every player to finish your first collection set.</p></div><strong id="setProgressText">0 / —</strong></div><div class="progress-wrap"><div class="progress-fill" id="setProgressFill" style="width:0%"></div></div><button class="secondary set-reward" id="claimSetReward" hidden>CLAIM COMPLETE SET BONUS · 1,000 COINS</button></div>
  <div class="section-head"><div><h2>FEATURED PACKS</h2><p>Three ways to find your next favorite card.</p></div><button class="text-btn" data-go="packs">VIEW ALL ↗</button></div>
  <div class="pack-grid">
   <button class="pack-tile" data-buy="starter"><span class="tag">THE EVERYDAY RIP</span><h3>ROOKIE PACK</h3><p>5 cards · Great for getting started</p><span class="pack-price">● 150 COINS</span><span class="pack-art"></span></button>
@@ -581,8 +581,9 @@ const players=[
  ['Amari Williams','C','Boston Celtics','BOS',null,81],
  ['Alex Toohey','SF','Golden State Warriors','GSW',null,81],
  ['Javon Small','PG','Memphis Grizzlies','MEM',null,81]
-
 ];
+/* Keep one current checklist entry per player name. */
+const playerSeen=new Set();for(let i=players.length-1;i>=0;i--){const key=players[i][0].toLowerCase();if(playerSeen.has(key))players.splice(i,1);else playerSeen.add(key);}
 const rarityValue={Common:35,Rare:65,Epic:120,Legendary:250,Mythic:600};
 const odds={starter:[65,25,8,2,0],pro:[35,35,22,7,1],elite:[10,28,35,22,5]};
 const packs={starter:{name:'Rookie Pack',cost:150},pro:{name:'All-Star Pack',cost:400},elite:{name:'Legends Pack',cost:800}};
@@ -604,8 +605,8 @@ function dayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).
 function dailyAmount(){return Math.min(300,150+Math.max(0,(state.dailyStreak||0)-1)*25)}
 function renderDaily(){const claimed=state.dailyDate===dayKey();$('#dailyClaim').disabled=claimed;$('#dailyClaim').textContent=claimed?'CLAIMED TODAY':'CLAIM '+fmt(dailyAmount())+' COINS';$('#dailyTitle').textContent=claimed?'DAILY BONUS COLLECTED':'YOUR DAILY COINS ARE READY';$('#dailyCopy').textContent=claimed?'Streak: '+(state.dailyStreak||1)+' day(s). Come back tomorrow for another bonus.':'Claim your daily bonus. Keep your streak going for bigger rewards.'}
 function claimDaily(){if(state.dailyDate===dayKey())return;const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.dailyStreak=state.dailyDate===dayKey(yesterday)?(state.dailyStreak||0)+1:1;const reward=dailyAmount();state.dailyDate=dayKey();state.coins+=reward;toast('Daily bonus claimed · +'+reward+' coins');update()}
-$('#dailyClaim').addEventListener('click',claimDaily);$('#claimSetReward').addEventListener('click',()=>{const unique=new Set(state.cards.map(c=>c.name)).size;if(unique<20||state.setRewardClaimed)return;state.setRewardClaimed=true;state.coins+=1000;toast('FULL COURT SET COMPLETE · +1,000 COINS');update()});
-function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/'+players.length;if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / 20';if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/players.length*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=players.length&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
+$('#dailyClaim').addEventListener('click',claimDaily);$('#claimSetReward').addEventListener('click',()=>{const unique=new Set(state.cards.map(c=>c.name)).size;if(unique<players.length||state.setRewardClaimed)return;state.setRewardClaimed=true;state.coins+=1000;toast('FULL COURT SET COMPLETE · +1,000 COINS');update()});
+function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/'+players.length;if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / '+players.length;if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/players.length*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=players.length&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
