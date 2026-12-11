@@ -284,6 +284,22 @@ body{background:radial-gradient(ellipse at 78% 0%,#263c54 0,transparent 33%),rad
 .stack-top{user-select:none;-webkit-user-select:none}.stack-top-front .card{pointer-events:none}
 @media(max-width:620px){.pack-tile{min-height:160px}.pack-tile .pack-art{width:83px;height:119px;right:12px}.pack-tile h3,.pack-tile p{max-width:64%}.physical-stack{height:350px}.stack-cards{width:220px;height:315px}}
 
+
+/* Collector hobby-box + loose foil booster product art */
+.pack-tile{overflow:hidden}
+.pack-tile:after{content:"";position:absolute;z-index:0;right:39px;top:24px;width:84px;height:118px;border-radius:5px;transform:rotate(-9deg) skewY(-2deg);background:linear-gradient(145deg,#34465a 0%,#152236 48%,#0b1422 100%);border:1px solid #d8c18b99;box-shadow:0 16px 28px #0009,inset 0 0 0 4px #ffffff0a,inset 0 0 0 5px #d8c18b55}
+.pack-tile:after{background-image:linear-gradient(145deg,#ffffff18,transparent 32%),repeating-linear-gradient(0deg,transparent 0 17px,#ffffff0c 18px 19px),linear-gradient(145deg,#34465a,#152236 55%,#0b1422)}
+.pack-tile .pack-art{z-index:2;right:18px;top:35px;width:83px;height:123px;transform:rotate(7deg)}
+.pack-tile .pack-art:before{content:"FC";inset:8px 6px 27px;font-size:34px}
+.pack-tile .pack-art:after{content:"2025–26\A BASKETBALL\A FOIL PACK";font-size:6px;bottom:6px}
+.pack-tile .tag:after{content:"  /  HOBBY";color:#ffffff75;font-size:8px;letter-spacing:1px}
+.pack-tile.featured:after{background-image:linear-gradient(145deg,#ffffff22,transparent 32%),repeating-linear-gradient(0deg,transparent 0 17px,#ffffff0c 18px 19px),linear-gradient(145deg,#285274,#10223e 55%,#09172b)}
+.pack-tile:has(.pack-art.purple):after{background-image:linear-gradient(145deg,#ffffff22,transparent 32%),repeating-linear-gradient(0deg,transparent 0 17px,#ffffff0c 18px 19px),linear-gradient(145deg,#573575,#24143d 55%,#130d25)}
+.pack-tile .pack-art{background-image:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 5px),linear-gradient(110deg,#fff0bd 0%,#d89b50 8%,#7e392c 23%,#172a42 49%,#b66c39 74%,#f2cf8b 88%,#6e2c27 100%)}
+.pack-tile.featured .pack-art{background-image:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 5px),linear-gradient(115deg,#e3f8ff 0%,#69b8d6 12%,#1d4b71 38%,#0c1c36 58%,#4b8fb2 82%,#d9f4ff)}
+.pack-tile:has(.pack-art.purple) .pack-art{background-image:repeating-linear-gradient(90deg,#ffffff0b 0 1px,transparent 1px 5px),linear-gradient(115deg,#f2ddff 0%,#a66bd1 12%,#4b286e 38%,#1a1534 58%,#9862c4 82%,#f0d5ff)}
+@media(max-width:620px){.pack-tile:after{right:29px;top:18px;width:72px;height:103px}.pack-tile .pack-art{right:12px;top:29px;width:72px;height:108px}}
+
 </style>
 </head>
 <body>
