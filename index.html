@@ -45,6 +45,16 @@
             background: #e94560;
             box-shadow: 0 4px 6px rgba(233, 69, 96, 0.4);
         }
+        .nav-btn.has-notification::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: #f44336;
+            border-radius: 50%;
+        }
         h1 {
             color: #333;
             margin-top: 0;
@@ -561,7 +571,7 @@
             align-items: center;
             margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 10px.
         }
         .collection-stats {
             display: flex;
@@ -590,7 +600,7 @@
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
-            flex-wrap: wrap;
+            flex-wrap: wrap.
         }
         .filter-btn {
             padding: 8px 16px;
@@ -763,17 +773,17 @@
             border-radius: 20px;
             cursor: pointer;
             font-size: 12px;
-            margin-top: 5px;
+            margin-top: 5px.
         }
         .claim-btn:hover:not(:disabled) {
             background: #d63a55;
         }
         .claim-btn:disabled {
             background: #9e9e9e;
-            cursor: not-allowed;
+            cursor: not-allowed.
         }
         .claim-btn.claimed {
-            background: #4caf50;
+            background: #4caf50.
         }
 
         /* Statistics Page */
@@ -946,20 +956,20 @@
             font-size: 64px;
             margin-bottom: 20px;
             position: relative;
-            overflow: hidden;
+            overflow: hidden.
         }
         .card-detail-image img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover.
         }
         .card-detail-info {
-            text-align: center;
+            text-align: center.
         }
         .card-detail-name {
             font-size: 24px;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .card-detail-rarity {
             display: inline-block;
@@ -968,28 +978,28 @@
             font-weight: bold;
             text-transform: uppercase;
             font-size: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 20px.
         }
         .card-detail-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 20px.
         }
         .card-detail-stat {
             background: #f5f5f5;
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 8px.
         }
         .card-detail-stat-value {
             font-size: 24px;
             font-weight: bold;
-            color: #e94560;
+            color: #e94560.
         }
         .card-detail-stat-label {
             font-size: 12px;
             color: #666;
-            text-transform: uppercase;
+            text-transform: uppercase.
         }
         .card-detail-attributes {
             display: grid;
@@ -998,20 +1008,20 @@
             margin: 20px 0;
             padding: 15px;
             background: #fafafa;
-            border-radius: 8px;
+            border-radius: 8px.
         }
         .card-attr {
-            text-align: center;
+            text-align: center.
         }
         .card-attr-value {
             font-size: 20px;
             font-weight: bold;
-            color: #1a1a2e;
+            color: #1a1a2e.
         }
         .card-attr-label {
             font-size: 11px;
             color: #666;
-            text-transform: uppercase;
+            text-transform: uppercase.
         }
         .card-detail-grade {
             display: inline-block;
@@ -1020,50 +1030,50 @@
             font-weight: bold;
             font-size: 14px;
             margin-bottom: 20px;
-            color: white;
+            color: white.
         }
 
         /* Sets Page */
         .sets-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 20px.
         }
         .set-card {
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            overflow: hidden;
+            overflow: hidden.
         }
         .set-header {
             padding: 20px;
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: white;
+            color: white.
         }
         .set-name {
             font-size: 20px;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .set-progress {
             height: 8px;
             background: rgba(255,255,255,0.2);
             border-radius: 4px;
-            overflow: hidden;
+            overflow: hidden.
         }
         .set-progress-fill {
             height: 100%;
             background: #e94560;
             border-radius: 4px;
-            transition: width 0.5s;
+            transition: width 0.5s.
         }
         .set-progress-text {
             margin-top: 5px;
             font-size: 14px;
-            opacity: 0.9;
+            opacity: 0.9.
         }
         .set-body {
-            padding: 20px;
+            padding: 20px.
         }
         .set-reward {
             display: flex;
@@ -1072,24 +1082,24 @@
             padding: 15px;
             background: #fff3e0;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .set-reward-icon {
-            font-size: 32px;
+            font-size: 32px.
         }
         .set-reward-info h4 {
             margin: 0 0 5px 0;
-            color: #e65100;
+            color: #e65100.
         }
         .set-reward-info p {
             margin: 0;
             font-size: 14px;
-            color: #bf360c;
+            color: #bf360c.
         }
         .set-cards {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            gap: 10px.
         }
         .set-card-mini {
             aspect-ratio: 3/4;
@@ -1102,34 +1112,34 @@
             padding: 5px;
             font-size: 10px;
             text-align: center;
-            border: 2px solid #ddd;
+            border: 2px solid #ddd.
         }
         .set-card-mini.owned {
             border-color: #4caf50;
-            background: #e8f5e9;
+            background: #e8f5e9.
         }
         .set-card-mini.missing {
             border-color: #f44336;
             background: #fbe9e7;
-            opacity: 0.5;
+            opacity: 0.5.
         }
         .set-card-mini-name {
             font-weight: bold;
-            margin-top: 5px;
+            margin-top: 5px.
         }
         .set-card-mini-rarity {
             font-size: 9px;
             text-transform: uppercase;
             padding: 1px 4px;
             border-radius: 3px;
-            color: white;
+            color: white.
         }
 
         /* Achievements Page */
         .achievements-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 20px.
         }
         .achievement-card {
             background: white;
@@ -1139,15 +1149,15 @@
             display: flex;
             gap: 15px;
             transition: all 0.3s;
-            border: 2px solid transparent;
+            border: 2px solid transparent.
         }
         .achievement-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15).
         }
         .achievement-card.completed {
             border-color: #4caf50;
-            background: #f1f8e9;
+            background: #f1f8e9.
         }
         .achievement-icon {
             width: 60px;
@@ -1157,49 +1167,49 @@
             justify-content: center;
             align-items: center;
             font-size: 24px;
-            flex-shrink: 0;
+            flex-shrink: 0.
         }
         .achievement-info {
-            flex: 1;
+            flex: 1.
         }
         .achievement-name {
             font-weight: bold;
             font-size: 16px;
-            margin-bottom: 5px;
+            margin-bottom: 5px.
         }
         .achievement-desc {
             font-size: 13px;
             color: #666;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .achievement-progress {
             height: 6px;
             background: #eee;
             border-radius: 3px;
-            overflow: hidden;
+            overflow: hidden.
         }
         .achievement-progress-fill {
             height: 100%;
             background: #e94560;
             border-radius: 3px;
-            transition: width 0.5s;
+            transition: width 0.5s.
         }
         .achievement-progress-text {
             font-size: 12px;
             color: #666;
-            margin-top: 5px;
+            margin-top: 5px.
         }
         .achievement-reward {
             font-size: 12px;
             color: #e94560;
-            font-weight: bold;
+            font-weight: bold.
         }
 
         /* Shop Page */
         .shop-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
+            gap: 20px.
         }
         .shop-item {
             background: white;
@@ -1208,32 +1218,32 @@
             padding: 20px;
             text-align: center;
             transition: all 0.3s;
-            border: 2px solid transparent;
+            border: 2px solid transparent.
         }
         .shop-item:hover {
             transform: translateY(-4px);
             box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-            border-color: #e94560;
+            border-color: #e94560.
         }
         .shop-item-icon {
             font-size: 48px;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .shop-item-name {
             font-size: 18px;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .shop-item-desc {
             font-size: 14px;
             color: #666;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .shop-item-price {
             font-size: 20px;
             font-weight: bold;
             color: #e94560;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .shop-btn {
             width: 100%;
@@ -1244,37 +1254,37 @@
             border-radius: 30px;
             cursor: pointer;
             font-size: 16px;
-            transition: all 0.3s;
+            transition: all 0.3s.
         }
         .shop-btn:hover:not(:disabled) {
-            background: #d63a55;
+            background: #d63a55.
         }
         .shop-btn:disabled {
             background: #ccc;
-            cursor: not-allowed;
+            cursor: not-allowed.
         }
 
         /* Trading Post */
         .trade-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 20px.
         }
         .trade-panel {
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            padding: 20px;
+            padding: 20px.
         }
         .trade-panel h3 {
             margin-top: 0;
             margin-bottom: 15px;
-            color: #333;
+            color: #333.
         }
         .trade-offers {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 10px.
         }
         .trade-offer {
             background: #f5f5f5;
@@ -1282,12 +1292,12 @@
             padding: 15px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: center.
         }
         .trade-offer-cards {
             display: flex;
             gap: 10px;
-            flex-wrap: wrap;
+            flex-wrap: wrap.
         }
         .trade-offer-card {
             width: 60px;
@@ -1301,13 +1311,13 @@
             justify-content: center;
             font-size: 10px;
             text-align: center;
-            padding: 3px;
+            padding: 3px.
         }
         .trade-offer-card img {
             width: 100%;
             height: 50px;
             object-fit: cover;
-            border-radius: 2px;
+            border-radius: 2px.
         }
         .trade-btn {
             padding: 8px 16px;
@@ -1316,14 +1326,14 @@
             border: none;
             border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s.
         }
         .trade-btn:hover {
-            background: #43a047;
+            background: #43a047.
         }
         .trade-btn:disabled {
             background: #ccc;
-            cursor: not-allowed;
+            cursor: not-allowed.
         }
 
         /* Leaderboard */
@@ -1331,7 +1341,7 @@
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            overflow: hidden;
+            overflow: hidden.
         }
         .leaderboard-header {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
@@ -1339,11 +1349,11 @@
             padding: 20px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: center.
         }
         .leaderboard-tabs {
             display: flex;
-            gap: 10px;
+            gap: 10px.
         }
         .leaderboard-tab {
             padding: 8px 16px;
@@ -1352,29 +1362,29 @@
             border: none;
             border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s.
         }
         .leaderboard-tab.active {
-            background: #e94560;
+            background: #e94560.
         }
         .leaderboard-list {
-            padding: 20px;
+            padding: 20px.
         }
         .leaderboard-entry {
             display: flex;
             align-items: center;
             padding: 15px;
             border-bottom: 1px solid #eee;
-            gap: 15px;
+            gap: 15px.
         }
         .leaderboard-entry:last-child {
-            border-bottom: none;
+            border-bottom: none.
         }
         .leaderboard-rank {
             width: 50px;
             font-weight: bold;
             font-size: 18px;
-            color: #e94560;
+            color: #e94560.
         }
         .leaderboard-rank.first { color: #ffd700; }
         .leaderboard-rank.second { color: #c0c0c0; }
@@ -1388,70 +1398,70 @@
             justify-content: center;
             align-items: center;
             color: white;
-            font-weight: bold;
+            font-weight: bold.
         }
         .leaderboard-info {
-            flex: 1;
+            flex: 1.
         }
         .leaderboard-name {
             font-weight: bold;
-            margin-bottom: 2px;
+            margin-bottom: 2px.
         }
         .leaderboard-stats {
             font-size: 12px;
-            color: #666;
+            color: #666.
         }
         .leaderboard-value {
             font-weight: bold;
             color: #333;
             text-align: right;
-            min-width: 100px;
+            min-width: 100px.
         }
 
         /* Challenges */
         .challenges-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 20px.
         }
         .challenge-card {
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            padding: 20px;
+            padding: 20px.
         }
         .challenge-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .challenge-name {
             font-weight: bold;
-            font-size: 16px;
+            font-size: 16px.
         }
         .challenge-time {
             font-size: 12px;
             color: #e94560;
-            font-weight: bold;
+            font-weight: bold.
         }
         .challenge-desc {
             font-size: 14px;
             color: #666;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .challenge-progress {
             height: 8px;
             background: #eee;
             border-radius: 4px;
             overflow: hidden;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .challenge-progress-fill {
             height: 100%;
             background: #e94560;
             border-radius: 4px;
-            transition: width 0.5s;
+            transition: width 0.5s.
         }
         .challenge-reward {
             display: flex;
@@ -1460,67 +1470,67 @@
             padding: 10px;
             background: #fff3e0;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 13px.
         }
         .challenge-reward-icon {
-            font-size: 20px;
+            font-size: 20px.
         }
 
         /* Crafting */
         .crafting-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 20px.
         }
         .crafting-panel {
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            padding: 20px;
+            padding: 20px.
         }
         .crafting-panel h3 {
             margin-top: 0;
-            margin-bottom: 15px;
+            margin-bottom: 15px.
         }
         .crafting-recipes {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 10px.
         }
         .crafting-recipe {
             background: #f5f5f5;
             border-radius: 8px;
-            padding: 15px;
+            padding: 15px.
         }
         .crafting-recipe-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 10px.
         }
         .crafting-recipe-name {
-            font-weight: bold;
+            font-weight: bold.
         }
         .crafting-recipe-cost {
             color: #e94560;
-            font-weight: bold;
+            font-weight: bold.
         }
         .crafting-recipe-ingredients {
             display: flex;
             gap: 10px;
             margin-bottom: 10px;
-            flex-wrap: wrap;
+            flex-wrap: wrap.
         }
         .crafting-ingredient {
             background: white;
             padding: 8px 12px;
             border-radius: 6px;
             border: 1px solid #ddd;
-            font-size: 13px;
+            font-size: 13px.
         }
         .crafting-ingredient.missing {
             border-color: #f44336;
-            color: #f44336;
+            color: #f44336.
         }
         .craft-btn {
             width: 100%;
@@ -1530,63 +1540,63 @@
             border: none;
             border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s.
         }
         .craft-btn:hover:not(:disabled) {
-            background: #8e24aa;
+            background: #8e24aa.
         }
         .craft-btn:disabled {
             background: #ccc;
-            cursor: not-allowed;
+            cursor: not-allowed.
         }
         .dust-display {
             text-align: center;
             padding: 20px;
             background: #f5f5f5;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 20px.
         }
         .dust-amount {
             font-size: 32px;
             font-weight: bold;
-            color: #9c27b0;
+            color: #9c27b0.
         }
         .dust-label {
             font-size: 12px;
             color: #666;
-            text-transform: uppercase;
+            text-transform: uppercase.
         }
 
         /* Evolution */
         .evolution-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 20px.
         }
         .evolution-card {
             background: white;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            padding: 20px;
+            padding: 20px.
         }
         .evolution-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 20px.
         }
         .evolution-stages {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 20px;
-            flex-wrap: wrap;
+            flex-wrap: wrap.
         }
         .evolution-stage {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 10px.
         }
         .evolution-stage-card {
             width: 120px;
@@ -1597,33 +1607,33 @@
             flex-direction: column;
             align-items: center;
             padding: 10px;
-            position: relative;
+            position: relative.
         }
         .evolution-stage-card.current {
-            border: 3px solid #e94560;
+            border: 3px solid #e94560.
         }
         .evolution-stage-card.max {
-            border: 3px solid #4caf50;
+            border: 3px solid #4caf50.
         }
         .evolution-arrow {
             font-size: 24px;
-            color: #666;
+            color: #666.
         }
         .evolution-requirements {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 15px;
+            margin-top: 15px.
         }
         .evolution-req {
             background: #f5f5f5;
             padding: 10px 15px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 13px.
         }
         .evolution-req.met {
             background: #e8f5e9;
-            color: #2e7d32;
+            color: #2e7d32.
         }
         .evolve-btn {
             width: 100%;
@@ -1635,14 +1645,14 @@
             cursor: pointer;
             font-size: 16px;
             transition: all 0.3s;
-            margin-top: 15px;
+            margin-top: 15px.
         }
         .evolve-btn:hover:not(:disabled) {
-            background: #d63a55;
+            background: #d63a55.
         }
         .evolve-btn:disabled {
             background: #ccc;
-            cursor: not-allowed;
+            cursor: not-allowed.
         }
 
         /* Visual Feedback */
@@ -1652,7 +1662,7 @@
             z-index: 3000;
             font-size: 24px;
             font-weight: bold;
-            animation: floatUp 1s forwards;
+            animation: floatUp 1s forwards.
         }
         @keyframes floatUp {
             0% { opacity: 1; transform: translateY(0) scale(1); }
@@ -1663,9 +1673,408 @@
         .feedback-xp { color: #9c27b0; text-shadow: 0 0 10px #9c27b0; }
         .feedback-dust { color: #9c27b0; text-shadow: 0 0 10px #9c27b0; }
 
+        /* NEW: Seasonal Events */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px.
+        }
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden.
+        }
+        .event-header {
+            padding: 20px;
+            color: white;
+            position: relative.
+        }
+        .event-header.active { background: linear-gradient(135deg, #e94560 0%, #d63a55 100%); }
+        .event-header.upcoming { background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); }
+        .event-header.ended { background: linear-gradient(135deg, #9e9e9e 0%, #757575 100%); }
+        .event-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px.
+        }
+        .event-timer {
+            font-size: 14px;
+            opacity: 0.9.
+        }
+        .event-body {
+            padding: 20px.
+        }
+        .event-desc {
+            color: #666;
+            margin-bottom: 15px.
+        }
+        .event-rewards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px.
+        }
+        .event-reward {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px.
+        }
+        .event-reward-icon {
+            font-size: 24px.
+        }
+        .event-progress {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px.
+        }
+        .event-progress-fill {
+            height: 100%;
+            background: #e94560;
+            border-radius: 4px;
+            transition: width 0.5s.
+        }
+        .event-btn {
+            width: 100%;
+            padding: 12px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px.
+        }
+        .event-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed.
+        }
+
+        /* NEW: Team Collections */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px.
+        }
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden.
+        }
+        .team-header {
+            padding: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px.
+        }
+        .team-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px.
+        }
+        .team-name {
+            font-size: 18px;
+            font-weight: bold.
+        }
+        .team-progress {
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            flex: 1.
+        }
+        .team-progress-fill {
+            height: 100%;
+            background: #ffd700;
+            border-radius: 3px.
+        }
+        .team-body {
+            padding: 15px.
+        }
+        .team-players {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px.
+        }
+        .team-player-mini {
+            aspect-ratio: 3/4;
+            background: #f5f5f5;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            font-size: 9px;
+            text-align: center;
+            border: 2px solid #ddd.
+        }
+        .team-player-mini.owned {
+            border-color: #4caf50;
+            background: #e8f5e9.
+        }
+        .team-player-mini.missing {
+            border-color: #f44336;
+            background: #fbe9e7;
+            opacity: 0.5.
+        }
+        .team-reward {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #fff3e0;
+            border-radius: 8px;
+            margin-top: 15px.
+        }
+        .team-reward-icon {
+            font-size: 24px.
+        }
+
+        /* NEW: Pack History */
+        .history-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap.
+        }
+        .history-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden.
+        }
+        .history-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 15px 20px;
+            display: grid;
+            grid-template-columns: 150px 1fr 100px 100px 80px;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 13px.
+        }
+        .history-entry {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: grid;
+            grid-template-columns: 150px 1fr 100px 100px 80px;
+            gap: 10px;
+            align-items: center.
+        }
+        .history-entry:last-child {
+            border-bottom: none.
+        }
+        .history-date {
+            font-size: 13px;
+            color: #666.
+        }
+        .history-pack {
+            font-weight: bold.
+        }
+        .history-cards {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap.
+        }
+        .history-card-mini {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold.
+        }
+        .history-rarity {
+            text-align: center;
+            font-weight: bold.
+        }
+        .history-value {
+            text-align: right;
+            color: #e94560;
+            font-weight: bold.
+        }
+
+        /* NEW: Card Customization */
+        .customization-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px.
+        }
+        .customization-panel {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px.
+        }
+        .customization-panel h3 {
+            margin-top: 0;
+            margin-bottom: 15px.
+        }
+        .frame-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px.
+        }
+        .frame-option {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s.
+        }
+        .frame-option:hover {
+            border-color: #e94560.
+        }
+        .frame-option.selected {
+            border-color: #e94560;
+            box-shadow: 0 0 0 2px #e94560.
+        }
+        .frame-preview {
+            width: 80px;
+            height: 112px;
+            border-radius: 6px;
+            margin: 0 auto 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center.
+        }
+        .frame-name {
+            font-size: 12px;
+            font-weight: bold.
+        }
+        .frame-price {
+            font-size: 11px;
+            color: #e94560.
+        }
+        .effect-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px.
+        }
+        .effect-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer.
+        }
+        .effect-option.selected {
+            background: #fff3e0;
+            border: 2px solid #ff9800.
+        }
+        .effect-preview {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px.
+        }
+        .effect-info {
+            flex: 1.
+        }
+        .effect-name {
+            font-weight: bold.
+        }
+        .effect-desc {
+            font-size: 12px;
+            color: #666.
+        }
+        .effect-price {
+            color: #e94560;
+            font-weight: bold.
+        }
+
+        /* NEW: Dynamic Market */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px.
+        }
+        .market-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden.
+        }
+        .market-header {
+            padding: 15px;
+            background: #1a1a2e;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center.
+        }
+        .market-player {
+            font-weight: bold;
+            font-size: 16px.
+        }
+        .market-trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px.
+        }
+        .market-trend.up { color: #4caf50; }
+        .market-trend.down { color: #f44336; }
+        .market-body {
+            padding: 15px.
+        }
+        .market-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px.
+        }
+        .market-stat {
+            text-align: center;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px.
+        }
+        .market-stat-value {
+            font-size: 18px;
+            font-weight: bold.
+        }
+        .market-stat-label {
+            font-size: 11px;
+            color: #666.
+        }
+        .market-chart {
+            height: 80px;
+            background: #fafafa;
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 15px.
+        }
+        .market-btn {
+            width: 100%;
+            padding: 10px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer.
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
-            .trade-container, .crafting-container {
+            .trade-container, .crafting-container, .customization-container {
                 grid-template-columns: 1fr;
             }
             .navbar {
@@ -1674,6 +2083,13 @@
             .nav-btn {
                 padding: 8px 12px;
                 font-size: 12px;
+            }
+            .history-header, .history-entry {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            .market-stats {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -1686,12 +2102,17 @@
         <button class="nav-btn" id="tradingTab" onclick="showSection('trading')">Trading Post</button>
         <button class="nav-btn" id="collectionTab" onclick="showSection('collection')">My Collection</button>
         <button class="nav-btn" id="setsTab" onclick="showSection('sets')">Card Sets</button>
+        <button class="nav-btn" id="teamsTab" onclick="showSection('teams')">Team Collections</button>
         <button class="nav-btn" id="evolutionTab" onclick="showSection('evolution')">Evolution</button>
         <button class="nav-btn" id="craftingTab" onclick="showSection('crafting')">Crafting</button>
+        <button class="nav-btn" id="customizationTab" onclick="showSection('customization')">Customize</button>
+        <button class="nav-btn" id="eventsTab" onclick="showSection('events')">Events</button>
+        <button class="nav-btn" id="marketTab" onclick="showSection('market')">Market</button>
         <button class="nav-btn" id="achievementsTab" onclick="showSection('achievements')">Achievements</button>
         <button class="nav-btn" id="challengesTab" onclick="showSection('challenges')">Challenges</button>
         <button class="nav-btn" id="leaderboardTab" onclick="showSection('leaderboard')">Leaderboard</button>
         <button class="nav-btn" id="statsTab" onclick="showSection('stats')">Statistics</button>
+        <button class="nav-btn" id="historyTab" onclick="showSection('history')">Pack History</button>
     </nav>
 
     <h1>Basketball Card Pack Opening</h1>
@@ -1899,6 +2320,13 @@
         <div class="sets-grid" id="setsGrid"></div>
     </div>
 
+    <!-- NEW: Team Collections Section -->
+    <div id="teams" class="section">
+        <h2>Team Collections</h2>
+        <p style="color: #666; margin-bottom: 20px;">Collect all players from each NBA team to earn exclusive rewards!</p>
+        <div class="teams-grid" id="teamsGrid"></div>
+    </div>
+
     <!-- Evolution Section -->
     <div id="evolution" class="section">
         <h2>Card Evolution</h2>
@@ -1927,6 +2355,38 @@
                 <button class="list-btn" style="margin-top: 15px;" onclick="dustSelectedCards()">Dust Selected Cards</button>
             </div>
         </div>
+    </div>
+
+    <!-- NEW: Card Customization Section -->
+    <div id="customization" class="section">
+        <h2>Card Customization</h2>
+        <p style="color: #666; margin-bottom: 20px;">Personalize your cards with custom frames and effects!</p>
+        <div class="customization-container">
+            <div class="customization-panel">
+                <h3>Card Frames</h3>
+                <p style="color: #666; margin-bottom: 15px;">Select a frame to apply to your cards</p>
+                <div class="frame-options" id="frameOptions"></div>
+            </div>
+            <div class="customization-panel">
+                <h3>Card Effects</h3>
+                <p style="color: #666; margin-bottom: 15px;">Add special visual effects to your cards</p>
+                <div class="effect-options" id="effectOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Seasonal Events Section -->
+    <div id="events" class="section">
+        <h2>Seasonal Events</h2>
+        <p style="color: #666; margin-bottom: 20px;">Participate in limited-time events for exclusive rewards!</p>
+        <div class="events-grid" id="eventsGrid"></div>
+    </div>
+
+    <!-- NEW: Dynamic Market Section -->
+    <div id="market" class="section">
+        <h2>Dynamic Market</h2>
+        <p style="color: #666; margin-bottom: 20px;">Track card values and market trends in real-time!</p>
+        <div class="market-grid" id="marketGrid"></div>
     </div>
 
     <!-- Achievements Section -->
@@ -2045,6 +2505,29 @@
         </div>
     </div>
 
+    <!-- NEW: Pack History Section -->
+    <div id="history" class="section">
+        <h2>Pack Opening History</h2>
+        <p style="color: #666; margin-bottom: 20px;">Track all your pack openings and best pulls!</p>
+        <div class="history-filters">
+            <select id="historyRarityFilter" onchange="filterHistory()" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px;">
+                <option value="">All Rarities</option>
+                <option value="common">Common</option>
+                <option value="rare">Rare</option>
+                <option value="epic">Epic</option>
+                <option value="legendary">Legendary</option>
+                <option value="mythic">Mythic</option>
+            </select>
+            <select id="historyTimeFilter" onchange="filterHistory()" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px;">
+                <option value="all">All Time</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+            </select>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div style="text-align: center; padding: 40px; color: #777;" id="historyEmpty">No pack history yet. Open some packs!</div>
+    </div>
+
     <!-- Pack Opening Animation Overlay -->
     <div class="pack-opening-animation" id="packOpeningAnimation">
         <div class="pack-opening-card" id="packOpeningCard">
@@ -2130,6 +2613,25 @@
             { name: "Ja Morant", team: "Grizzlies", image: "https://cdn.nba.com/headshots/nba/latest/1040x760/1629630.png", baseStats: { ppg: 25.1, rpg: 5.6, apg: 8.1, spg: 1.1, bpg: 0.4 } }
         ];
         
+        // NBA Teams for Team Collections
+        const nbaTeams = [
+            { name: "Lakers", abbreviation: "LAL", color: "#552583", secondary: "#FDB927", players: ["LeBron James", "Anthony Davis", "Austin Reaves", "D'Angelo Russell"] },
+            { name: "Warriors", abbreviation: "GSW", color: "#1D428A", secondary: "#FFC72C", players: ["Stephen Curry", "Klay Thompson", "Draymond Green", "Andrew Wiggins"] },
+            { name: "Celtics", abbreviation: "BOS", color: "#007A33", secondary: "#BA9653", players: ["Jayson Tatum", "Jaylen Brown", "Kristaps Porziņģis", "Jrue Holiday"] },
+            { name: "Bucks", abbreviation: "MIL", color: "#00471B", secondary: "#EEE1C6", players: ["Giannis Antetokounmpo", "Damian Lillard", "Khris Middleton", "Brook Lopez"] },
+            { name: "Suns", abbreviation: "PHX", color: "#1D1160", secondary: "#E56020", players: ["Kevin Durant", "Devin Booker", "Bradley Beal", "Jusuf Nurkić"] },
+            { name: "Nuggets", abbreviation: "DEN", color: "#0E2240", secondary: "#FEC524", players: ["Nikola Jokić", "Jamal Murray", "Michael Porter Jr.", "Aaron Gordon"] },
+            { name: "76ers", abbreviation: "PHI", color: "#006BB6", secondary: "#ED174C", players: ["Joel Embiid", "Tyrese Maxey", "Paul George", "Kelly Oubre Jr."] },
+            { name: "Mavericks", abbreviation: "DAL", color: "#00538C", secondary: "#B8C4CA", players: ["Luka Dončić", "Kyrie Irving", "Klay Thompson", "Dereck Lively II"] },
+            { name: "Thunder", abbreviation: "OKC", color: "#007AC1", secondary: "#EF3B24", players: ["Shai Gilgeous-Alexander", "Chet Holmgren", "Jalen Williams", "Josh Giddey"] },
+            { name: "Timberwolves", abbreviation: "MIN", color: "#0C2340", secondary: "#236192", players: ["Anthony Edwards", "Rudy Gobert", "Karl-Anthony Towns", "Mike Conley"] },
+            { name: "Spurs", abbreviation: "SAS", color: "#C4CED4", secondary: "#000000", players: ["Victor Wembanyama", "Devin Vassell", "Keldon Johnson", "Jeremy Sochan"] },
+            { name: "Magic", abbreviation: "ORL", color: "#0077C0", secondary: "#C4CED4", players: ["Paolo Banchero", "Franz Wagner", "Jalen Suggs", "Wendell Carter Jr."] },
+            { name: "Pacers", abbreviation: "IND", color: "#002D62", secondary: "#FDBB30", players: ["Tyrese Haliburton", "Pascal Siakam", "Myles Turner", "Bennedict Mathurin"] },
+            { name: "Grizzlies", abbreviation: "MEM", color: "#5D76A9", secondary: "#12173F", players: ["Ja Morant", "Jaren Jackson Jr.", "Desmond Bane", "Marcus Smart"] },
+            { name: "Heat", abbreviation: "MIA", color: "#98002E", secondary: "#F9A01B", players: ["Bam Adebayo", "Tyler Herro", "Terry Rozier", "Duncan Robinson"] }
+        ];
+        
         // Rarity probabilities (weights)
         const rarities = [
             { name: 'common', weight: 60, color: '#9e9e9e', baseValue: 50, statMultiplier: 0.7 },
@@ -2206,7 +2708,10 @@
             { id: 'evolver', name: 'Evolver', desc: 'Evolve 10 cards', target: 10, stat: 'cardsEvolved', reward: { type: 'pack', amount: 1, rarity: 'epic' }, icon: '🔄' },
             { id: 'crafter', name: 'Master Crafter', desc: 'Craft 20 cards', target: 20, stat: 'cardsCrafted', reward: { type: 'coins', amount: 5000 }, icon: '🔨' },
             { id: 'set_collector', name: 'Set Collector', desc: 'Complete 3 card sets', target: 3, stat: 'setsCompleted', reward: { type: 'pack', amount: 1, rarity: 'mythic' }, icon: '🎯' },
-            { id: 'whale', name: 'High Roller', desc: 'Spend 100,000 coins total', target: 100000, stat: 'coinsSpent', reward: { type: 'pack', amount: 5, rarity: 'legendary' }, icon: '💰' }
+            { id: 'whale', name: 'High Roller', desc: 'Spend 100,000 coins total', target: 100000, stat: 'coinsSpent', reward: { type: 'pack', amount: 5, rarity: 'legendary' }, icon: '💰' },
+            { id: 'team_collector', name: 'Team Loyalist', desc: 'Complete 5 team collections', target: 5, stat: 'teamsCompleted', reward: { type: 'pack', amount: 2, rarity: 'legendary' }, icon: '🏀' },
+            { id: 'event_master', name: 'Event Master', desc: 'Complete 10 seasonal events', target: 10, stat: 'eventsCompleted', reward: { type: 'coins', amount: 10000 }, icon: '🎪' },
+            { id: 'market_mogul', name: 'Market Mogul', desc: 'Make 50,000 profit on market', target: 50000, stat: 'marketProfit', reward: { type: 'pack', amount: 1, rarity: 'mythic' }, icon: '📈' }
         ];
         
         // Weekly Challenges
@@ -2218,7 +2723,9 @@
             { type: 'evolve_cards', name: 'Evolution Expert', desc: 'Evolve {target} cards', baseTarget: 2, reward: { type: 'coins', amount: 1000 } },
             { type: 'craft_cards', name: 'Crafting Master', desc: 'Craft {target} cards', baseTarget: 3, reward: { type: 'pack', amount: 1, rarity: 'rare' } },
             { type: 'collect_players', name: 'Roster Builder', desc: 'Collect {target} unique players', baseTarget: 5, reward: { type: 'coins', amount: 800 } },
-            { type: 'pull_rarity', name: 'Rarity Seeker', desc: 'Pull {target} {rarity} cards', baseTarget: 3, reward: { type: 'pack', amount: 2, rarity: 'rare' } }
+            { type: 'pull_rarity', name: 'Rarity Seeker', desc: 'Pull {target} {rarity} cards', baseTarget: 3, reward: { type: 'pack', amount: 2, rarity: 'rare' } },
+            { type: 'complete_teams', name: 'Team Builder', desc: 'Complete {target} team collections', baseTarget: 1, reward: { type: 'pack', amount: 1, rarity: 'epic' } },
+            { type: 'complete_events', name: 'Event Goer', desc: 'Complete {target} seasonal events', baseTarget: 2, reward: { type: 'coins', amount: 2000 } }
         ];
         
         // Shop Items
@@ -2252,6 +2759,104 @@
             { name: 'Diamond', multiplier: 1.75, req: { same: 5, dust: 1000 } },
             { name: 'Ruby', multiplier: 2.0, req: { same: 6, dust: 2000 } }
         ];
+        
+        // NEW: Card Frames
+        const cardFrames = [
+            { id: 'default', name: 'Default', price: 0, border: '2px solid #ddd', bg: 'linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%)', owned: true },
+            { id: 'gold', name: 'Gold Frame', price: 5000, border: '3px solid #ffd700', bg: 'linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%)', owned: false },
+            { id: 'diamond', name: 'Diamond Frame', price: 15000, border: '3px solid #b9f2ff', bg: 'linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%)', owned: false },
+            { id: 'ruby', name: 'Ruby Frame', price: 30000, border: '3px solid #f44336', bg: 'linear-gradient(135deg, #fbe9e7 0%, #ffcdd2 100%)', owned: false },
+            { id: 'holographic', name: 'Holographic', price: 50000, border: '3px solid #9c27b0', bg: 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)', owned: false },
+            { id: 'obsidian', name: 'Obsidian', price: 75000, border: '3px solid #1a1a2e', bg: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)', owned: false },
+            { id: 'championship', name: 'Championship', price: 100000, border: '4px solid #ffd700', bg: 'linear-gradient(135deg, #fffde7 0%, #fff9c4 100%)', owned: false },
+            { id: 'hall_of_fame', name: 'Hall of Fame', price: 200000, border: '4px solid #9c27b0', bg: 'linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%)', owned: false }
+        ];
+        
+        // NEW: Card Effects
+        const cardEffects = [
+            { id: 'none', name: 'None', price: 0, icon: '✨', desc: 'No special effect', owned: true },
+            { id: 'sparkle', name: 'Sparkle', price: 2000, icon: '✨', desc: 'Subtle sparkle animation', owned: false },
+            { id: 'glow', name: 'Glow', price: 5000, icon: '💫', desc: 'Pulsing glow around card', owned: false },
+            { id: 'particles', name: 'Particles', price: 10000, icon: '⭐', desc: 'Floating particles', owned: false },
+            { id: 'lightning', name: 'Lightning', price: 20000, icon: '⚡', desc: 'Electric arcs', owned: false },
+            { id: 'fire', name: 'Fire', price: 25000, icon: '🔥', desc: 'Flame animation', owned: false },
+            { id: 'cosmic', name: 'Cosmic', price: 50000, icon: '🌌', desc: 'Galaxy background', owned: false },
+            { id: 'legendary_aura', name: 'Legendary Aura', price: 100000, icon: '👑', desc: 'Regal golden aura', owned: false }
+        ];
+        
+        // NEW: Seasonal Events
+        const seasonalEvents = [
+            {
+                id: 'rookie_showcase',
+                name: 'Rookie Showcase',
+                desc: 'Collect all rookie cards for exclusive rewards!',
+                startDate: Date.now() - 86400000 * 2,
+                endDate: Date.now() + 86400000 * 12,
+                type: 'collect_players',
+                targetPlayers: ['Victor Wembanyama', 'Chet Holmgren', 'Paolo Banchero'],
+                progress: 0,
+                maxProgress: 3,
+                rewards: [
+                    { type: 'coins', amount: 2000 },
+                    { type: 'pack', amount: 2, rarity: 'rare' },
+                    { type: 'frame', id: 'gold' }
+                ],
+                status: 'active'
+            },
+            {
+                id: 'playoffs_push',
+                name: 'Playoffs Push',
+                desc: 'Collect playoff team stars!',
+                startDate: Date.now() + 86400000 * 15,
+                endDate: Date.now() + 86400000 * 30,
+                type: 'collect_teams',
+                targetTeams: ['Lakers', 'Warriors', 'Celtics', 'Bucks', 'Nuggets'],
+                progress: 0,
+                maxProgress: 5,
+                rewards: [
+                    { type: 'coins', amount: 5000 },
+                    { type: 'pack', amount: 1, rarity: 'epic' },
+                    { type: 'effect', id: 'glow' }
+                ],
+                status: 'upcoming'
+            },
+            {
+                id: 'summer_league',
+                name: 'Summer League',
+                desc: 'Rookie cards have increased drop rates!',
+                startDate: Date.now() - 86400000 * 30,
+                endDate: Date.now() - 86400000 * 15,
+                type: 'open_packs',
+                target: 20,
+                progress: 15,
+                maxProgress: 20,
+                rewards: [
+                    { type: 'coins', amount: 3000 },
+                    { type: 'pack', amount: 3, rarity: 'rare' }
+                ],
+                status: 'ended'
+            },
+            {
+                id: 'all_star_weekend',
+                name: 'All-Star Weekend',
+                desc: 'Collect All-Star players for exclusive frame!',
+                startDate: Date.now() + 86400000 * 45,
+                endDate: Date.now() + 86400000 * 60,
+                type: 'collect_players',
+                targetPlayers: ['LeBron James', 'Stephen Curry', 'Kevin Durant', 'Giannis Antetokounmpo', 'Luka Dončić', 'Nikola Jokić', 'Joel Embiid', 'Jayson Tatum', 'Shai Gilgeous-Alexander', 'Anthony Edwards'],
+                progress: 0,
+                maxProgress: 10,
+                rewards: [
+                    { type: 'coins', amount: 10000 },
+                    { type: 'pack', amount: 1, rarity: 'legendary' },
+                    { type: 'frame', id: 'championship' }
+                ],
+                status: 'upcoming'
+            }
+        ];
+        
+        // NEW: Market Data
+        let marketData = {};
         
         let packsRemaining = 3;
         const packCountEl = document.getElementById('packCount');
@@ -2292,7 +2897,10 @@
             mythicPulled: 0,
             foilPulled: 0,
             setsCompleted: 0,
-            uniquePlayers: 0
+            uniquePlayers: 0,
+            teamsCompleted: 0,
+            eventsCompleted: 0,
+            marketProfit: 0
         };
         
         // Daily Rewards
@@ -2308,6 +2916,18 @@
         // Leaderboard (simulated)
         let leaderboardData = JSON.parse(localStorage.getItem('basketballCardLeaderboard')) || generateMockLeaderboard();
         
+        // NEW: Owned Frames & Effects
+        let ownedFrames = JSON.parse(localStorage.getItem('basketballCardFrames')) || ['default'];
+        let ownedEffects = JSON.parse(localStorage.getItem('basketballCardEffects')) || ['none'];
+        let activeFrame = JSON.parse(localStorage.getItem('basketballCardActiveFrame')) || 'default';
+        let activeEffect = JSON.parse(localStorage.getItem('basketballCardActiveEffect')) || 'none';
+        
+        // NEW: Pack History
+        let packHistory = JSON.parse(localStorage.getItem('basketballCardPackHistory')) || [];
+        
+        // NEW: Event Progress
+        let eventProgress = JSON.parse(localStorage.getItem('basketballCardEventProgress')) || {};
+        
         // Initialize with some mock auctions if empty
         if (activeAuctions.length === 0) {
             generateMockAuctions();
@@ -2318,6 +2938,12 @@
         if (currentChallenges.length === 0) {
             generateWeeklyChallenges();
         }
+        
+        // Initialize market data
+        initializeMarketData();
+        
+        // Initialize event progress
+        initializeEventProgress();
         
         function getRandomRarity(guaranteedRarity = null) {
             if (guaranteedRarity) {
@@ -2349,7 +2975,6 @@
         }
         
         function getRandomGrade() {
-            // Apply grade booster if active
             let gradeChances = [...grades];
             if (activeBoosters.grade > 0) {
                 gradeChances = gradeChances.map(g => ({ ...g, chance: g.chance * 2 }));
@@ -2370,9 +2995,9 @@
         }
         
         function getRandomFoil() {
-            let foilChance = 0.05; // 5% base chance
+            let foilChance = 0.05;
             if (activeBoosters.foil > 0) {
-                foilChance = 0.25; // 25% with booster
+                foilChance = 0.25;
                 activeBoosters.foil--;
                 saveBoosters();
             }
@@ -2455,7 +3080,6 @@
                 <div class="card-rarity">${rarity}</div>
             `;
             
-            // Add click handler for card detail
             card.onclick = () => showCardDetail(playerName, rarity, grade, foil, evolutionTier);
             
             return card;
@@ -2473,7 +3097,6 @@
                 ? `<img src="${playerImage}" alt="${cardData.player}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:48px;">🏀</div>`
                 : `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:48px;">🏀</div>`;
             
-            // Count duplicates
             const duplicateCount = userCollection.filter(c => c.player === cardData.player && c.rarity === cardData.rarity && c.grade === cardData.grade && c.foil === isFoil && c.evolutionTier === evolutionTier).length;
             
             const gradeObj = grades.find(g => g.name === cardData.grade);
@@ -2515,7 +3138,6 @@
             saveCollection();
             stats.packsOpened++;
             
-            // Update stats for special pulls
             newCards.forEach(card => {
                 if (card.rarity === 'mythic') stats.mythicPulled++;
                 if (card.foil) stats.foilPulled++;
@@ -2523,10 +3145,21 @@
             
             saveStats();
             
+            // Record pack opening in history
+            const packEntry = {
+                id: Date.now(),
+                date: Date.now(),
+                packType: 'Standard Pack',
+                cards: newCards.map(c => ({ player: c.player, rarity: c.rarity, grade: c.grade, foil: c.foil })),
+                totalValue: newCards.reduce((sum, c) => sum + calculateCardValue(c.rarity, c.grade, c.foil, c.evolutionTier), 0)
+            };
+            packHistory.unshift(packEntry);
+            if (packHistory.length > 100) packHistory.pop();
+            savePackHistory();
+            
             packsRemaining--;
             packCountEl.textContent = packsRemaining;
             
-            // Show animation for each card
             let cardIndex = 0;
             function showNextCard() {
                 if (cardIndex >= newCards.length) {
@@ -2534,33 +3167,23 @@
                         packEl.classList.remove('opened');
                         openBtn.disabled = packsRemaining <= 0;
                         document.getElementById('packOpeningAnimation').classList.remove('active');
-                        // Show all cards in container
                         cardsContainer.innerHTML = '';
                         newCards.forEach(cardData => {
                             const card = createCard(cardData.rarity, cardData.player, true, cardData.grade, cardData.foil, cardData.evolutionTier);
                             cardsContainer.appendChild(card);
                         });
-                        if (document.getElementById('collection').classList.contains('active')) {
-                            renderCollection();
-                        }
-                        if (document.getElementById('sets').classList.contains('active')) {
-                            renderSets();
-                        }
-                        if (document.getElementById('evolution').classList.contains('active')) {
-                            renderEvolution();
-                        }
-                        if (document.getElementById('crafting').classList.contains('active')) {
-                            renderCrafting();
-                        }
-                        if (document.getElementById('achievements').classList.contains('active')) {
-                            renderAchievements();
-                        }
-                        if (document.getElementById('challenges').classList.contains('active')) {
-                            renderChallenges();
-                        }
+                        if (document.getElementById('collection').classList.contains('active')) renderCollection();
+                        if (document.getElementById('sets').classList.contains('active')) renderSets();
+                        if (document.getElementById('teams').classList.contains('active')) renderTeams();
+                        if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
+                        if (document.getElementById('crafting').classList.contains('active')) renderCrafting();
+                        if (document.getElementById('achievements').classList.contains('active')) renderAchievements();
+                        if (document.getElementById('challenges').classList.contains('active')) renderChallenges();
+                        if (document.getElementById('history').classList.contains('active')) renderHistory();
                         updateStatsDisplay();
                         checkAchievements();
                         updateChallengeProgress('open_packs', 1);
+                        checkEventProgress('open_packs', 1);
                     }, 500);
                     return;
                 }
@@ -2580,7 +3203,6 @@
                 imageEl.innerHTML = imageHtml;
                 animationEl.classList.add('active');
                 
-                // Show visual feedback for rare+ cards
                 if (['rare', 'epic', 'legendary', 'mythic'].includes(cardData.rarity) || cardData.foil) {
                     setTimeout(() => {
                         showVisualFeedback(cardData.rarity === 'mythic' ? '💎 MYTHIC!' : cardData.rarity === 'legendary' ? '⭐ LEGENDARY!' : cardData.rarity === 'epic' ? '💜 EPIC!' : cardData.foil ? '✨ FOIL!' : '🔵 RARE!', 
@@ -2597,7 +3219,6 @@
         
         function skipPackAnimation() {
             document.getElementById('packOpeningAnimation').classList.remove('active');
-            // Show all cards immediately
             const newCards = [];
             for (let i = 0; i < 5; i++) {
                 const rarity = getRandomRarity();
@@ -2615,6 +3236,17 @@
             });
             saveStats();
             
+            const packEntry = {
+                id: Date.now(),
+                date: Date.now(),
+                packType: 'Standard Pack',
+                cards: newCards.map(c => ({ player: c.player, rarity: c.rarity, grade: c.grade, foil: c.foil })),
+                totalValue: newCards.reduce((sum, c) => sum + calculateCardValue(c.rarity, c.grade, c.foil, c.evolutionTier), 0)
+            };
+            packHistory.unshift(packEntry);
+            if (packHistory.length > 100) packHistory.pop();
+            savePackHistory();
+            
             packsRemaining--;
             packCountEl.textContent = packsRemaining;
             
@@ -2626,12 +3258,11 @@
             packEl.classList.remove('opened');
             openBtn.disabled = packsRemaining <= 0;
             
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
             updateStatsDisplay();
             checkAchievements();
             updateChallengeProgress('open_packs', 1);
+            checkEventProgress('open_packs', 1);
         }
         
         function showVisualFeedback(text, className) {
@@ -2645,72 +3276,43 @@
             setTimeout(() => feedback.remove(), 1000);
         }
         
-        // Auction House Functions
+        // Section Navigation
         function showSection(sectionId) {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.remove('active');
-            });
-            // Show selected section
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
             
-            // Update nav buttons
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(sectionId + 'Tab').classList.add('active');
             
-            // Refresh specific section content
-            if (sectionId === 'auction') {
-                refreshAuctionHouse();
-            } else if (sectionId === 'collection') {
-                renderCollection();
-            } else if (sectionId === 'stats') {
-                updateStatsDisplay();
-            } else if (sectionId === 'packOpening') {
-                renderDailyRewards();
-            } else if (sectionId === 'shop') {
-                renderShop();
-                updateCoinsDisplay();
-            } else if (sectionId === 'trading') {
-                renderTradingPost();
-            } else if (sectionId === 'sets') {
-                renderSets();
-            } else if (sectionId === 'evolution') {
-                renderEvolution();
-            } else if (sectionId === 'crafting') {
-                renderCrafting();
-            } else if (sectionId === 'achievements') {
-                renderAchievements();
-            } else if (sectionId === 'challenges') {
-                renderChallenges();
-            } else if (sectionId === 'leaderboard') {
-                renderLeaderboard('value');
-            }
+            if (sectionId === 'auction') refreshAuctionHouse();
+            else if (sectionId === 'collection') renderCollection();
+            else if (sectionId === 'stats') updateStatsDisplay();
+            else if (sectionId === 'packOpening') renderDailyRewards();
+            else if (sectionId === 'shop') { renderShop(); updateCoinsDisplay(); }
+            else if (sectionId === 'trading') renderTradingPost();
+            else if (sectionId === 'sets') renderSets();
+            else if (sectionId === 'teams') renderTeams();
+            else if (sectionId === 'evolution') renderEvolution();
+            else if (sectionId === 'crafting') renderCrafting();
+            else if (sectionId === 'customization') renderCustomization();
+            else if (sectionId === 'events') renderEvents();
+            else if (sectionId === 'market') renderMarket();
+            else if (sectionId === 'achievements') renderAchievements();
+            else if (sectionId === 'challenges') renderChallenges();
+            else if (sectionId === 'leaderboard') renderLeaderboard('value');
+            else if (sectionId === 'history') renderHistory();
         }
         
         function showAuctionTab(tabId) {
-            // Hide all tab contents
-            document.querySelectorAll('.auction-tab-content').forEach(tab => {
-                tab.style.display = 'none';
-            });
-            // Show selected tab
+            document.querySelectorAll('.auction-tab-content').forEach(tab => tab.style.display = 'none');
             document.getElementById(tabId + 'Section').style.display = 'block';
             
-            // Update tab buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById(tabId + 'Tab').classList.add('active');
             
-            // Refresh specific tab content
-            if (tabId === 'browse') {
-                renderBrowseAuctions();
-            } else if (tabId === 'myAuctions') {
-                renderMyAuctions();
-            } else if (tabId === 'list') {
-                renderCollectionForListing();
-            }
+            if (tabId === 'browse') renderBrowseAuctions();
+            else if (tabId === 'myAuctions') renderMyAuctions();
+            else if (tabId === 'list') renderCollectionForListing();
         }
         
         function refreshAuctionHouse() {
@@ -2771,6 +3373,24 @@
             localStorage.setItem('basketballCardDust', userDust.toString());
         }
         
+        function saveFrames() {
+            localStorage.setItem('basketballCardFrames', JSON.stringify(ownedFrames));
+            localStorage.setItem('basketballCardActiveFrame', JSON.stringify(activeFrame));
+        }
+        
+        function saveEffects() {
+            localStorage.setItem('basketballCardEffects', JSON.stringify(ownedEffects));
+            localStorage.setItem('basketballCardActiveEffect', JSON.stringify(activeEffect));
+        }
+        
+        function savePackHistory() {
+            localStorage.setItem('basketballCardPackHistory', JSON.stringify(packHistory));
+        }
+        
+        function saveEventProgress() {
+            localStorage.setItem('basketballCardEventProgress', JSON.stringify(eventProgress));
+        }
+        
         function generateMockAuctions() {
             const mockPlayers = ["LeBron James", "Stephen Curry", "Kevin Durant", "Giannis Antetokounmpo", "Luka Dončić", "Nikola Jokić", "Joel Embiid", "Jayson Tatum"];
             const mockRarities = ['rare', 'epic', 'legendary', 'mythic'];
@@ -2807,59 +3427,33 @@
             const emptyMsg = document.getElementById('browseEmpty');
             container.innerHTML = '';
             
-            // Filter out expired auctions and user's own auctions
             const now = Date.now();
-            let validAuctions = activeAuctions.filter(auction => 
-                auction.endTime > now && auction.owner !== 'current_user'
-            );
+            let validAuctions = activeAuctions.filter(auction => auction.endTime > now && auction.owner !== 'current_user');
             
-            // Apply filters
             const searchTerm = document.getElementById('auctionSearch')?.value.toLowerCase() || '';
             const rarityFilter = document.getElementById('rarityFilter')?.value || '';
             const gradeFilter = document.getElementById('gradeFilter')?.value || '';
             const sortFilter = document.getElementById('sortFilter')?.value || 'ending';
             
-            if (searchTerm) {
-                validAuctions = validAuctions.filter(a => a.player.toLowerCase().includes(searchTerm));
-            }
-            if (rarityFilter) {
-                validAuctions = validAuctions.filter(a => a.rarity === rarityFilter);
-            }
-            if (gradeFilter) {
-                validAuctions = validAuctions.filter(a => a.grade === gradeFilter);
-            }
+            if (searchTerm) validAuctions = validAuctions.filter(a => a.player.toLowerCase().includes(searchTerm));
+            if (rarityFilter) validAuctions = validAuctions.filter(a => a.rarity === rarityFilter);
+            if (gradeFilter) validAuctions = validAuctions.filter(a => a.grade === gradeFilter);
             
-            // Sort
             switch (sortFilter) {
-                case 'price-low':
-                    validAuctions.sort((a, b) => a.currentBid - b.currentBid);
-                    break;
-                case 'price-high':
-                    validAuctions.sort((a, b) => b.currentBid - a.currentBid);
-                    break;
-                case 'newest':
-                    validAuctions.sort((a, b) => b.endTime - a.endTime);
-                    break;
+                case 'price-low': validAuctions.sort((a, b) => a.currentBid - b.currentBid); break;
+                case 'price-high': validAuctions.sort((a, b) => b.currentBid - a.currentBid); break;
+                case 'newest': validAuctions.sort((a, b) => b.endTime - a.endTime); break;
                 case 'ending':
-                default:
-                    validAuctions.sort((a, b) => a.endTime - b.endTime);
-                    break;
+                default: validAuctions.sort((a, b) => a.endTime - b.endTime); break;
             }
             
-            if (validAuctions.length === 0) {
-                emptyMsg.style.display = 'block';
-                return;
-            }
+            if (validAuctions.length === 0) { emptyMsg.style.display = 'block'; return; }
             emptyMsg.style.display = 'none';
             
-            validAuctions.forEach(auction => {
-                container.appendChild(createAuctionCardElement(auction, false));
-            });
+            validAuctions.forEach(auction => container.appendChild(createAuctionCardElement(auction, false)));
         }
         
-        function filterAuctions() {
-            renderBrowseAuctions();
-        }
+        function filterAuctions() { renderBrowseAuctions(); }
         
         function renderMyAuctions() {
             const container = document.getElementById('myAuctionsList');
@@ -2869,15 +3463,10 @@
             const now = Date.now();
             const validAuctions = myAuctions.filter(auction => auction.endTime > now);
             
-            if (validAuctions.length === 0) {
-                emptyMsg.style.display = 'block';
-                return;
-            }
+            if (validAuctions.length === 0) { emptyMsg.style.display = 'block'; return; }
             emptyMsg.style.display = 'none';
             
-            validAuctions.forEach(auction => {
-                container.appendChild(createAuctionCardElement(auction, true));
-            });
+            validAuctions.forEach(auction => container.appendChild(createAuctionCardElement(auction, true)));
         }
         
         function createAuctionCardElement(auction, isOwn) {
@@ -2936,23 +3525,16 @@
             listingForm.style.display = 'none';
             selectedCardForListing = null;
             
-            // Filter out cards that are already in auctions
             const auctionedCardIds = [...activeAuctions, ...myAuctions].map(a => a.cardId).filter(Boolean);
             const availableCards = userCollection.filter(card => !auctionedCardIds.includes(card.id));
             
-            if (availableCards.length === 0) {
-                noCardsMsg.style.display = 'block';
-                return;
-            }
+            if (availableCards.length === 0) { noCardsMsg.style.display = 'block'; return; }
             noCardsMsg.style.display = 'none';
             
-            // Group by player+rarity+grade+foil+evolution to show counts
             const cardGroups = {};
             availableCards.forEach(card => {
                 const key = `${card.player}_${card.rarity}_${card.grade}_${card.foil}_${card.evolutionTier || 0}`;
-                if (!cardGroups[key]) {
-                    cardGroups[key] = { ...card, count: 0, ids: [] };
-                }
+                if (!cardGroups[key]) cardGroups[key] = { ...card, count: 0, ids: [] };
                 cardGroups[key].count++;
                 cardGroups[key].ids.push(card.id);
             });
@@ -2986,17 +3568,11 @@
         }
         
         function selectCardForListing(cardGroup, cardEl) {
-            // Remove previous selection
             document.querySelectorAll('.collection-card').forEach(c => c.classList.remove('selected'));
             cardEl.classList.add('selected');
-            
             selectedCardForListing = cardGroup;
             
-            // Show listing form
-            const listingForm = document.getElementById('listingForm');
-            listingForm.style.display = 'block';
-            
-            // Update selected card display
+            document.getElementById('listingForm').style.display = 'block';
             document.getElementById('selectedCardName').textContent = cardGroup.player;
             document.getElementById('selectedCardRarity').textContent = cardGroup.rarity;
             document.getElementById('selectedCardRarity').style.background = getRarityColor(cardGroup.rarity);
@@ -3010,19 +3586,13 @@
                 gradeDisplay.style.padding = '2px 6px';
                 gradeDisplay.style.borderRadius = '3px';
                 gradeDisplay.style.fontSize = '10px';
-            } else {
-                gradeDisplay.textContent = '';
-            }
+            } else gradeDisplay.textContent = '';
             
             const playerImage = getPlayerImage(cardGroup.player);
             const imageEl = document.getElementById('selectedCardImage');
-            if (playerImage) {
-                imageEl.innerHTML = `<img src="${playerImage}" alt="${cardGroup.player}" style="width:100%; height:100%; object-fit:cover; border-radius:4px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:24px;">🏀</div>`;
-            } else {
-                imageEl.innerHTML = `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:24px;">🏀</div>`;
-            }
+            if (playerImage) imageEl.innerHTML = `<img src="${playerImage}" alt="${cardGroup.player}" style="width:100%; height:100%; object-fit:cover; border-radius:4px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:24px;">🏀</div>`;
+            else imageEl.innerHTML = `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:24px;">🏀</div>`;
             
-            // Set default prices based on rarity and grade
             const basePrice = calculateCardValue(cardGroup.rarity, cardGroup.grade, cardGroup.foil, cardGroup.evolutionTier || 0);
             document.getElementById('startingBid').value = Math.round(basePrice * 0.5);
             document.getElementById('buyoutPrice').value = Math.round(basePrice * 1.5);
@@ -3035,23 +3605,14 @@
             const buyoutPrice = parseInt(document.getElementById('buyoutPrice').value);
             const durationHours = parseInt(document.getElementById('auctionDuration').value);
             
-            if (startingBid >= buyoutPrice) {
-                alert('Buyout price must be higher than starting bid!');
-                return;
-            }
+            if (startingBid >= buyoutPrice) { alert('Buyout price must be higher than starting bid!'); return; }
+            if (startingBid < 1) { alert('Starting bid must be at least 1 coin!'); return; }
             
-            if (startingBid < 1) {
-                alert('Starting bid must be at least 1 coin!');
-                return;
-            }
-            
-            // Use the first card ID from the group
             const cardId = selectedCardForListing.ids[0];
             
-            // Create auction
             const auction = {
                 id: 'user_' + Date.now(),
-                cardId: cardId,
+                cardId,
                 player: selectedCardForListing.player,
                 rarity: selectedCardForListing.rarity,
                 grade: selectedCardForListing.grade,
@@ -3068,21 +3629,16 @@
             activeAuctions.push(auction);
             myAuctions.push(auction);
             saveAuctions();
-            
-            // Update stats
             stats.cardsListed++;
             saveStats();
             
-            // Reset form
             selectedCardForListing = null;
             document.getElementById('listingForm').style.display = 'none';
             document.querySelectorAll('.collection-card').forEach(c => c.classList.remove('selected'));
             
-            // Refresh tabs
             renderBrowseAuctions();
             renderMyAuctions();
             renderCollectionForListing();
-            
             alert('Card listed successfully!');
         }
         
@@ -3109,29 +3665,14 @@
             const bidAmount = parseInt(document.getElementById('bidAmount').value);
             const minBid = currentBidAuction.currentBid + 1;
             
-            if (bidAmount < minBid) {
-                alert(`Bid must be at least ${minBid} coins!`);
-                return;
-            }
+            if (bidAmount < minBid) { alert(`Bid must be at least ${minBid} coins!`); return; }
+            if (bidAmount > userCoins) { alert('You don\'t have enough coins!'); return; }
+            if (bidAmount >= currentBidAuction.buyoutPrice) { alert('Bid amount cannot exceed buyout price! Use buyout instead.'); return; }
             
-            if (bidAmount > userCoins) {
-                alert('You don\'t have enough coins!');
-                return;
-            }
-            
-            if (bidAmount >= currentBidAuction.buyoutPrice) {
-                alert('Bid amount cannot exceed buyout price! Use buyout instead.');
-                return;
-            }
-            
-            // Process bid
             userCoins -= bidAmount;
-            
-            // Update auction
             currentBidAuction.currentBid = bidAmount;
             currentBidAuction.bidder = 'current_user';
             
-            // Update in both arrays
             updateAuctionInArrays(currentBidAuction);
             saveAuctions();
             updateCoinsDisplay();
@@ -3161,16 +3702,10 @@
             if (!currentBuyoutAuction) return;
             
             const buyoutPrice = currentBuyoutAuction.buyoutPrice;
+            if (buyoutPrice > userCoins) { alert('You don\'t have enough coins!'); return; }
             
-            if (buyoutPrice > userCoins) {
-                alert('You don\'t have enough coins!');
-                return;
-            }
-            
-            // Process buyout
             userCoins -= buyoutPrice;
             
-            // Add card to user's collection
             userCollection.push({
                 id: Date.now(),
                 player: currentBuyoutAuction.player,
@@ -3181,13 +3716,11 @@
             });
             saveCollection();
             
-            // Update stats
             stats.auctionsWon++;
             stats.coinsSpent += buyoutPrice;
             stats.totalPurchases += buyoutPrice;
             saveStats();
             
-            // Remove auction
             removeAuction(currentBuyoutAuction.id);
             saveAuctions();
             updateCoinsDisplay();
@@ -3195,18 +3728,11 @@
             
             closeBuyoutModal();
             refreshAuctionHouse();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('sets').classList.contains('active')) {
-                renderSets();
-            }
-            if (document.getElementById('evolution').classList.contains('active')) {
-                renderEvolution();
-            }
-            if (document.getElementById('crafting').classList.contains('active')) {
-                renderCrafting();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('sets').classList.contains('active')) renderSets();
+            if (document.getElementById('teams').classList.contains('active')) renderTeams();
+            if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
+            if (document.getElementById('crafting').classList.contains('active')) renderCrafting();
             updateStatsDisplay();
             checkAchievements();
             updateChallengeProgress('win_auctions', 1);
@@ -3217,7 +3743,6 @@
         function updateAuctionInArrays(auction) {
             const index1 = activeAuctions.findIndex(a => a.id === auction.id);
             if (index1 !== -1) activeAuctions[index1] = auction;
-            
             const index2 = myAuctions.findIndex(a => a.id === auction.id);
             if (index2 !== -1) myAuctions[index2] = auction;
         }
@@ -3236,26 +3761,18 @@
             const currentFilter = document.querySelector('.collection-filters .filter-btn.active')?.dataset.rarity || 'all';
             const currentFoilFilter = document.querySelector('.collection-filters .filter-btn.active')?.dataset.foil === 'true';
             
-            // Group cards by player+rarity+grade+foil+evolution
             const cardGroups = {};
             userCollection.forEach(card => {
                 const key = `${card.player}_${card.rarity}_${card.grade}_${card.foil}_${card.evolutionTier || 0}`;
-                if (!cardGroups[key]) {
-                    cardGroups[key] = { ...card, count: 0 };
-                }
+                if (!cardGroups[key]) cardGroups[key] = { ...card, count: 0 };
                 cardGroups[key].count++;
             });
             
             let cardsToShow = Object.values(cardGroups);
             
-            if (currentFilter !== 'all' && currentFilter !== 'foil') {
-                cardsToShow = cardsToShow.filter(c => c.rarity === currentFilter);
-            }
-            if (currentFoilFilter) {
-                cardsToShow = cardsToShow.filter(c => c.foil);
-            }
+            if (currentFilter !== 'all' && currentFilter !== 'foil') cardsToShow = cardsToShow.filter(c => c.rarity === currentFilter);
+            if (currentFoilFilter) cardsToShow = cardsToShow.filter(c => c.foil);
             
-            // Sort by rarity value (highest first), then by player name
             const rarityOrder = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
             cardsToShow.sort((a, b) => {
                 const rarityDiff = rarityOrder[b.rarity] - rarityOrder[a.rarity];
@@ -3268,30 +3785,16 @@
                 return a.player.localeCompare(b.player);
             });
             
-            if (cardsToShow.length === 0) {
-                emptyMsg.style.display = 'block';
-                grid.style.display = 'none';
-            } else {
-                emptyMsg.style.display = 'none';
-                grid.style.display = 'grid';
-                cardsToShow.forEach(cardData => {
-                    grid.appendChild(createCollectionCard(cardData));
-                });
-            }
+            if (cardsToShow.length === 0) { emptyMsg.style.display = 'block'; grid.style.display = 'none'; }
+            else { emptyMsg.style.display = 'none'; grid.style.display = 'grid'; cardsToShow.forEach(cardData => grid.appendChild(createCollectionCard(cardData))); }
             
-            // Update collection stats
             updateCollectionStats();
         }
         
         function filterCollection(rarity) {
-            document.querySelectorAll('.collection-filters .filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            if (rarity === 'foil') {
-                document.querySelector('.collection-filters .filter-btn[data-foil="true"]').classList.add('active');
-            } else {
-                document.querySelector(`.collection-filters .filter-btn[data-rarity="${rarity}"]`).classList.add('active');
-            }
+            document.querySelectorAll('.collection-filters .filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (rarity === 'foil') document.querySelector('.collection-filters .filter-btn[data-foil="true"]').classList.add('active');
+            else document.querySelector(`.collection-filters .filter-btn[data-rarity="${rarity}"]`).classList.add('active');
             renderCollection();
         }
         
@@ -3328,14 +3831,11 @@
             document.getElementById('statProfitLoss').textContent = profitLoss.toLocaleString();
             document.getElementById('statProfitLoss').style.color = profitLoss >= 0 ? '#4caf50' : '#f44336';
             
-            // Rarity breakdown
             const rarityBreakdown = document.getElementById('rarityBreakdown');
             rarityBreakdown.innerHTML = '';
             
             const rarityCounts = {};
-            userCollection.forEach(card => {
-                rarityCounts[card.rarity] = (rarityCounts[card.rarity] || 0) + 1;
-            });
+            userCollection.forEach(card => rarityCounts[card.rarity] = (rarityCounts[card.rarity] || 0) + 1);
             
             const total = userCollection.length || 1;
             rarities.forEach(r => {
@@ -3343,40 +3843,22 @@
                 const percentage = (count / total * 100).toFixed(1);
                 const bar = document.createElement('div');
                 bar.className = 'rarity-bar';
-                bar.innerHTML = `
-                    <span class="rarity-bar-label" style="color: ${r.color};">${r.name}</span>
-                    <div class="rarity-bar-track">
-                        <div class="rarity-bar-fill" style="width: ${percentage}%; background: ${r.color};"></div>
-                    </div>
-                    <span class="rarity-bar-value">${count} (${percentage}%)</span>
-                `;
+                bar.innerHTML = `<span class="rarity-bar-label" style="color: ${r.color};">${r.name}</span><div class="rarity-bar-track"><div class="rarity-bar-fill" style="width: ${percentage}%; background: ${r.color};"></div></div><span class="rarity-bar-value">${count} (${percentage}%)</span>`;
                 rarityBreakdown.appendChild(bar);
             });
             
-            // Player breakdown (top 10)
             const playerBreakdown = document.getElementById('playerBreakdown');
             playerBreakdown.innerHTML = '';
             
             const playerCounts = {};
-            userCollection.forEach(card => {
-                playerCounts[card.player] = (playerCounts[card.player] || 0) + 1;
-            });
+            userCollection.forEach(card => playerCounts[card.player] = (playerCounts[card.player] || 0) + 1);
             
-            const topPlayers = Object.entries(playerCounts)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 10);
-            
+            const topPlayers = Object.entries(playerCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
             topPlayers.forEach(([player, count]) => {
                 const bar = document.createElement('div');
                 bar.className = 'rarity-bar';
                 const percentage = (count / total * 100).toFixed(1);
-                bar.innerHTML = `
-                    <span class="rarity-bar-label">${player}</span>
-                    <div class="rarity-bar-track">
-                        <div class="rarity-bar-fill" style="width: ${percentage}%; background: #1a1a2e;"></div>
-                    </div>
-                    <span class="rarity-bar-value">${count}</span>
-                `;
+                bar.innerHTML = `<span class="rarity-bar-label">${player}</span><div class="rarity-bar-track"><div class="rarity-bar-fill" style="width: ${percentage}%; background: #1a1a2e;"></div></div><span class="rarity-bar-value">${count}</span>`;
                 playerBreakdown.appendChild(bar);
             });
         }
@@ -3390,7 +3872,6 @@
             const today = new Date(now).setHours(0,0,0,0);
             const lastClaimedDay = dailyRewards.lastClaimed ? new Date(dailyRewards.lastClaimed).setHours(0,0,0,0) : 0;
             
-            // Check if streak should reset (missed a day)
             if (lastClaimedDay > 0 && today - lastClaimedDay > 86400000) {
                 dailyRewards.streak = 0;
                 dailyRewards.claimedDays = [];
@@ -3456,18 +3937,10 @@
                 showVisualFeedback(`+${reward.amount} Pack(s)!`, 'feedback-pack');
                 alert(`Claimed ${reward.amount} pack(s)!`);
             } else if (reward.type === 'mythic') {
-                // Give a mythic card
                 const player = getRandomPlayer();
                 const grade = getRandomGrade();
                 const foil = getRandomFoil();
-                userCollection.push({
-                    id: Date.now(),
-                    player: player.name,
-                    rarity: 'mythic',
-                    grade,
-                    foil,
-                    evolutionTier: 0
-                });
+                userCollection.push({ id: Date.now(), player: player.name, rarity: 'mythic', grade, foil, evolutionTier: 0 });
                 saveCollection();
                 stats.mythicPulled++;
                 saveStats();
@@ -3493,11 +3966,8 @@
             const playerImage = getPlayerImage(playerName);
             const imageEl = document.getElementById('cardDetailImage');
             
-            if (playerImage) {
-                imageEl.innerHTML = `<img src="${playerImage}" alt="${playerName}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:64px; border-radius:8px;">🏀</div>`;
-            } else {
-                imageEl.innerHTML = `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:64px; border-radius:8px;">🏀</div>`;
-            }
+            if (playerImage) imageEl.innerHTML = `<img src="${playerImage}" alt="${playerName}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:64px; border-radius:8px;">🏀</div>`;
+            else imageEl.innerHTML = `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:64px; border-radius:8px;">🏀</div>`;
             
             document.getElementById('cardDetailName').textContent = playerName;
             const rarityEl = document.getElementById('cardDetailRarity');
@@ -3511,30 +3981,15 @@
                 gradeEl.textContent = gradeObj.label + (foil ? ' • FOIL' : '') + (evolutionTier > 0 ? ` • ${evolutionTiers[evolutionTier].name}` : '');
                 gradeEl.style.background = gradeObj.color;
                 gradeEl.style.color = 'white';
-            } else {
-                gradeEl.textContent = '';
-            }
+            } else gradeEl.textContent = '';
             
-            // Calculate stats
             const cardStats = calculateCardStats(playerName, rarity, grade, evolutionTier);
             const attributesEl = document.getElementById('cardDetailAttributes');
             attributesEl.innerHTML = `
-                <div class="card-attr">
-                    <div class="card-attr-value">${cardStats.ppg}</div>
-                    <div class="card-attr-label">PPG</div>
-                </div>
-                <div class="card-attr">
-                    <div class="card-attr-value">${cardStats.rpg}</div>
-                    <div class="card-attr-label">RPG</div>
-                </div>
-                <div class="card-attr">
-                    <div class="card-attr-value">${cardStats.apg}</div>
-                    <div class="card-attr-label">APG</div>
-                </div>
-                <div class="card-attr">
-                    <div class="card-attr-value">${cardStats.spg + cardStats.bpg}</div>
-                    <div class="card-attr-label">STK+BLK</div>
-                </div>
+                <div class="card-attr"><div class="card-attr-value">${cardStats.ppg}</div><div class="card-attr-label">PPG</div></div>
+                <div class="card-attr"><div class="card-attr-value">${cardStats.rpg}</div><div class="card-attr-label">RPG</div></div>
+                <div class="card-attr"><div class="card-attr-value">${cardStats.apg}</div><div class="card-attr-label">APG</div></div>
+                <div class="card-attr"><div class="card-attr-value">${cardStats.spg + cardStats.bpg}</div><div class="card-attr-label">STK+BLK</div></div>
             `;
             
             const baseValue = calculateCardValue(rarity, grade, foil, evolutionTier);
@@ -3562,9 +4017,7 @@
                 itemEl.className = 'shop-item';
                 
                 let desc = item.desc;
-                if (item.type === 'pack' && item.rarity) {
-                    desc = `5 cards with at least 1 ${item.rarity.charAt(0).toUpperCase() + item.rarity.slice(1)}+`;
-                }
+                if (item.type === 'pack' && item.rarity) desc = `5 cards with at least 1 ${item.rarity.charAt(0).toUpperCase() + item.rarity.slice(1)}+`;
                 
                 itemEl.innerHTML = `
                     <div class="shop-item-icon">${item.icon}</div>
@@ -3581,11 +4034,7 @@
         function buyShopItem(itemId) {
             const item = shopItems.find(i => i.id === itemId);
             if (!item) return;
-            
-            if (userCoins < item.price) {
-                alert('Not enough coins!');
-                return;
-            }
+            if (userCoins < item.price) { alert('Not enough coins!'); return; }
             
             userCoins -= item.price;
             stats.coinsSpent += item.price;
@@ -3599,14 +4048,7 @@
                     const player = getRandomPlayer();
                     const grade = getRandomGrade();
                     const foil = getRandomFoil();
-                    userCollection.push({
-                        id: Date.now() + i,
-                        player: player.name,
-                        rarity,
-                        grade,
-                        foil,
-                        evolutionTier: 0
-                    });
+                    userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil, evolutionTier: 0 });
                 }
                 saveCollection();
                 stats.packsOpened += item.count;
@@ -3618,14 +4060,7 @@
                     const rarity = getRandomRarity();
                     const player = getRandomPlayer();
                     const grade = getRandomGrade();
-                    userCollection.push({
-                        id: Date.now() + i,
-                        player: player.name,
-                        rarity,
-                        grade,
-                        foil: true,
-                        evolutionTier: 0
-                    });
+                    userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil: true, evolutionTier: 0 });
                 }
                 saveCollection();
                 stats.packsOpened += item.count;
@@ -3634,35 +4069,21 @@
                 showVisualFeedback(`+${item.count} Foil Pack(s) opened!`, 'feedback-pack');
                 alert(`Opened ${item.count} Foil Pack(s)! Check your collection.`);
             } else if (item.type === 'booster') {
-                if (item.effect === 'grade') {
-                    activeBoosters.grade += 5;
-                } else if (item.effect === 'foil') {
-                    activeBoosters.foil += 5;
-                }
+                if (item.effect === 'grade') activeBoosters.grade += 5;
+                else if (item.effect === 'foil') activeBoosters.foil += 5;
                 saveBoosters();
                 showVisualFeedback(`${item.name} activated!`, 'feedback-xp');
                 alert(`${item.name} activated for 5 packs!`);
             }
             
             updateStatsDisplay();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('sets').classList.contains('active')) {
-                renderSets();
-            }
-            if (document.getElementById('evolution').classList.contains('active')) {
-                renderEvolution();
-            }
-            if (document.getElementById('crafting').classList.contains('active')) {
-                renderCrafting();
-            }
-            if (document.getElementById('achievements').classList.contains('active')) {
-                renderAchievements();
-            }
-            if (document.getElementById('challenges').classList.contains('active')) {
-                renderChallenges();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('sets').classList.contains('active')) renderSets();
+            if (document.getElementById('teams').classList.contains('active')) renderTeams();
+            if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
+            if (document.getElementById('crafting').classList.contains('active')) renderCrafting();
+            if (document.getElementById('achievements').classList.contains('active')) renderAchievements();
+            if (document.getElementById('challenges').classList.contains('active')) renderChallenges();
         }
         
         // Trading Post Functions
@@ -3676,16 +4097,10 @@
             const container = document.getElementById('tradeOffers');
             container.innerHTML = '';
             
-            // Filter out expired offers and user's own offers
             const now = Date.now();
-            const validOffers = tradeOffers.filter(offer => 
-                offer.endTime > now && offer.owner !== 'current_user'
-            );
+            const validOffers = tradeOffers.filter(offer => offer.endTime > now && offer.owner !== 'current_user');
             
-            if (validOffers.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #777; padding: 20px;">No trade offers available. Create one or check back later!</p>';
-                return;
-            }
+            if (validOffers.length === 0) { container.innerHTML = '<p style="text-align: center; color: #777; padding: 20px;">No trade offers available. Create one or check back later!</p>'; return; }
             
             validOffers.forEach(offer => {
                 const offerEl = document.createElement('div');
@@ -3696,28 +4111,12 @@
                     const imageHtml = playerImage 
                         ? `<img src="${playerImage}" alt="${card.player}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:50px; justify-content:center; align-items:center; font-size:12px;">🏀</div>`
                         : `<div style="width:100%; height:50px; display:flex; justify-content:center; align-items:center; font-size:12px;">🏀</div>`;
-                    return `
-                        <div class="trade-offer-card">
-                            ${imageHtml}
-                            <div style="font-size: 8px; margin-top: 2px;">${card.player}</div>
-                            <div class="collection-card-rarity" style="background: ${getRarityColor(card.rarity)}; color: white; font-size: 7px; margin-top: 2px;">${card.rarity}</div>
-                        </div>
-                    `;
+                    return `<div class="trade-offer-card">${imageHtml}<div style="font-size: 8px; margin-top: 2px;">${card.player}</div><div class="collection-card-rarity" style="background: ${getRarityColor(card.rarity)}; color: white; font-size: 7px; margin-top: 2px;">${card.rarity}</div></div>`;
                 }).join('');
                 
-                const requestedHtml = `
-                    <div style="text-align: right;">
-                        <div style="font-weight: bold; margin-bottom: 5px;">Wants:</div>
-                        <div>${offer.requestedPlayer || 'Any'} ${offer.requestedRarity ? '(' + offer.requestedRarity + ')' : ''}</div>
-                    </div>
-                `;
+                const requestedHtml = `<div style="text-align: right;"><div style="font-weight: bold; margin-bottom: 5px;">Wants:</div><div>${offer.requestedPlayer || 'Any'} ${offer.requestedRarity ? '(' + offer.requestedRarity + ')' : ''}</div></div>`;
                 
-                offerEl.innerHTML = `
-                    <div class="trade-offer-cards">${offeredCardsHtml}</div>
-                    ${requestedHtml}
-                    <button class="trade-btn" onclick="acceptTrade('${offer.id}')">Accept Trade</button>
-                `;
-                
+                offerEl.innerHTML = `<div class="trade-offer-cards">${offeredCardsHtml}</div>${requestedHtml}<button class="trade-btn" onclick="acceptTrade('${offer.id}')">Accept Trade</button>`;
                 container.appendChild(offerEl);
             });
         }
@@ -3727,24 +4126,17 @@
             grid.innerHTML = '';
             selectedTradeCards = [];
             
-            // Filter out cards that are already in auctions or trades
             const auctionedCardIds = [...activeAuctions, ...myAuctions].map(a => a.cardId).filter(Boolean);
             const tradedCardIds = tradeOffers.flatMap(o => o.offeredCardIds || []).filter(Boolean);
             const unavailableIds = [...auctionedCardIds, ...tradedCardIds];
             const availableCards = userCollection.filter(card => !unavailableIds.includes(card.id));
             
-            if (availableCards.length === 0) {
-                grid.innerHTML = '<p style="text-align: center; color: #777; padding: 20px;">No cards available for trading</p>';
-                return;
-            }
+            if (availableCards.length === 0) { grid.innerHTML = '<p style="text-align: center; color: #777; padding: 20px;">No cards available for trading</p>'; return; }
             
-            // Group by player+rarity+grade+foil+evolution
             const cardGroups = {};
             availableCards.forEach(card => {
                 const key = `${card.player}_${card.rarity}_${card.grade}_${card.foil}_${card.evolutionTier || 0}`;
-                if (!cardGroups[key]) {
-                    cardGroups[key] = { ...card, count: 0, ids: [] };
-                }
+                if (!cardGroups[key]) cardGroups[key] = { ...card, count: 0, ids: [] };
                 cardGroups[key].count++;
                 cardGroups[key].ids.push(card.id);
             });
@@ -3764,83 +4156,42 @@
                 const foilHtml = group.foil ? `<span class="collection-card-rarity" style="background: #ffd700; color: #333; margin-top: 3px; display: block;">FOIL</span>` : '';
                 const evoHtml = (group.evolutionTier || 0) > 0 ? `<span class="collection-card-rarity" style="background: #e94560; color: white; margin-top: 3px; display: block;">${evolutionTiers[group.evolutionTier].name}</span>` : '';
                 
-                cardEl.innerHTML = `
-                    <div class="collection-card-image">${imageHtml}</div>
-                    <div class="collection-card-name">${group.player}</div>
-                    <div class="collection-card-rarity" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}${group.count > 1 ? ` x${group.count}` : ''}</div>
-                    ${gradeHtml}
-                    ${foilHtml}
-                    ${evoHtml}
-                `;
-                
+                cardEl.innerHTML = `<div class="collection-card-image">${imageHtml}</div><div class="collection-card-name">${group.player}</div><div class="collection-card-rarity" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}${group.count > 1 ? ` x${group.count}` : ''}</div>${gradeHtml}${foilHtml}${evoHtml}`;
                 grid.appendChild(cardEl);
             });
         }
         
         function toggleTradeCardSelection(cardGroup, cardEl) {
             const index = selectedTradeCards.findIndex(c => c.ids[0] === cardGroup.ids[0]);
-            if (index >= 0) {
-                selectedTradeCards.splice(index, 1);
-                cardEl.classList.remove('selected');
-            } else {
-                selectedTradeCards.push(cardGroup);
-                cardEl.classList.add('selected');
-            }
+            if (index >= 0) { selectedTradeCards.splice(index, 1); cardEl.classList.remove('selected'); }
+            else { selectedTradeCards.push(cardGroup); cardEl.classList.add('selected'); }
         }
         
         function populateTradeRequestPlayers() {
             const select = document.getElementById('tradeRequestPlayer');
             const playersList = [...new Set(userCollection.map(c => c.player))].sort();
             select.innerHTML = '<option value="">Select a player...</option>';
-            playersList.forEach(player => {
-                const option = document.createElement('option');
-                option.value = player;
-                option.textContent = player;
-                select.appendChild(option);
-            });
+            playersList.forEach(player => { const option = document.createElement('option'); option.value = player; option.textContent = player; select.appendChild(option); });
         }
         
         function createTradeOffer() {
-            if (selectedTradeCards.length === 0) {
-                alert('Select at least one card to offer!');
-                return;
-            }
+            if (selectedTradeCards.length === 0) { alert('Select at least one card to offer!'); return; }
             
             const requestedPlayer = document.getElementById('tradeRequestPlayer').value;
             const requestedRarity = document.getElementById('tradeRequestRarity').value;
+            if (!requestedPlayer) { alert('Select a player you want!'); return; }
             
-            if (!requestedPlayer) {
-                alert('Select a player you want!');
-                return;
-            }
-            
-            // Flatten selected cards
             const offeredCards = [];
             const offeredCardIds = [];
             selectedTradeCards.forEach(group => {
-                // Use first card from each group
                 const card = userCollection.find(c => c.id === group.ids[0]);
-                if (card) {
-                    offeredCards.push({ player: card.player, rarity: card.rarity, grade: card.grade, foil: card.foil, evolutionTier: card.evolutionTier || 0 });
-                    offeredCardIds.push(card.id);
-                }
+                if (card) { offeredCards.push({ player: card.player, rarity: card.rarity, grade: card.grade, foil: card.foil, evolutionTier: card.evolutionTier || 0 }); offeredCardIds.push(card.id); }
             });
             
-            const offer = {
-                id: 'trade_' + Date.now(),
-                owner: 'current_user',
-                offeredCards,
-                offeredCardIds,
-                requestedPlayer,
-                requestedRarity,
-                endTime: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
-                createdAt: Date.now()
-            };
-            
+            const offer = { id: 'trade_' + Date.now(), owner: 'current_user', offeredCards, offeredCardIds, requestedPlayer, requestedRarity, endTime: Date.now() + 7 * 24 * 60 * 60 * 1000, createdAt: Date.now() };
             tradeOffers.push(offer);
             saveTradeOffers();
             
-            // Reset selection
             selectedTradeCards = [];
             document.querySelectorAll('#tradeCollectionGrid .collection-card').forEach(c => c.classList.remove('selected'));
             document.getElementById('tradeRequestPlayer').value = '';
@@ -3855,60 +4206,26 @@
             const offer = tradeOffers.find(o => o.id === offerId);
             if (!offer) return;
             
-            // Check if user has the requested card
-            const userCard = userCollection.find(c => 
-                c.player === offer.requestedPlayer && 
-                (!offer.requestedRarity || c.rarity === offer.requestedRarity) &&
-                !activeAuctions.some(a => a.cardId === c.id) &&
-                !myAuctions.some(a => a.cardId === c.id) &&
-                !tradeOffers.some(o => o.offeredCardIds?.includes(c.id))
-            );
+            const userCard = userCollection.find(c => c.player === offer.requestedPlayer && (!offer.requestedRarity || c.rarity === offer.requestedRarity) && !activeAuctions.some(a => a.cardId === c.id) && !myAuctions.some(a => a.cardId === c.id) && !tradeOffers.some(o => o.offeredCardIds?.includes(c.id)));
+            if (!userCard) { alert(`You don't have a ${offer.requestedRarity ? offer.requestedRarity + ' ' : ''}${offer.requestedPlayer} to trade!`); return; }
             
-            if (!userCard) {
-                alert(`You don't have a ${offer.requestedRarity ? offer.requestedRarity + ' ' : ''}${offer.requestedPlayer} to trade!`);
-                return;
-            }
-            
-            // Execute trade
-            // Remove user's card
             userCollection = userCollection.filter(c => c.id !== userCard.id);
-            
-            // Add offered cards to user's collection
-            offer.offeredCards.forEach(oc => {
-                userCollection.push({
-                    id: Date.now() + Math.random(),
-                    player: oc.player,
-                    rarity: oc.rarity,
-                    grade: oc.grade,
-                    foil: oc.foil,
-                    evolutionTier: oc.evolutionTier || 0
-                });
-            });
-            
+            offer.offeredCards.forEach(oc => userCollection.push({ id: Date.now() + Math.random(), player: oc.player, rarity: oc.rarity, grade: oc.grade, foil: oc.foil, evolutionTier: oc.evolutionTier || 0 }));
             saveCollection();
             
-            // Remove trade offer
             tradeOffers = tradeOffers.filter(o => o.id !== offerId);
             saveTradeOffers();
             
-            // Update stats
             stats.cardsTraded++;
             saveStats();
             
             renderTradeOffers();
             renderTradeCollection();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('sets').classList.contains('active')) {
-                renderSets();
-            }
-            if (document.getElementById('evolution').classList.contains('active')) {
-                renderEvolution();
-            }
-            if (document.getElementById('crafting').classList.contains('active')) {
-                renderCrafting();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('sets').classList.contains('active')) renderSets();
+            if (document.getElementById('teams').classList.contains('active')) renderTeams();
+            if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
+            if (document.getElementById('crafting').classList.contains('active')) renderCrafting();
             updateStatsDisplay();
             checkAchievements();
             updateChallengeProgress('trade_cards', 1);
@@ -3925,14 +4242,10 @@
                 const setEl = document.createElement('div');
                 setEl.className = 'set-card';
                 
-                // Check which cards user owns
-                const ownedCards = set.cards.filter(player => 
-                    userCollection.some(c => c.player === player)
-                );
+                const ownedCards = set.cards.filter(player => userCollection.some(c => c.player === player));
                 const progress = (ownedCards.length / set.cards.length * 100).toFixed(0);
                 const isComplete = ownedCards.length === set.cards.length;
                 
-                // Check if reward claimed
                 const claimedSets = JSON.parse(localStorage.getItem('basketballCardClaimedSets')) || [];
                 const rewardClaimed = claimedSets.includes(set.id);
                 
@@ -3940,35 +4253,13 @@
                     const owned = userCollection.some(c => c.player === player);
                     const cardData = userCollection.find(c => c.player === player);
                     const rarity = cardData ? cardData.rarity : 'common';
-                    return `
-                        <div class="set-card-mini ${owned ? 'owned' : 'missing'}">
-                            <div class="set-card-mini-name">${player}</div>
-                            <div class="set-card-mini-rarity" style="background: ${getRarityColor(rarity)};">${rarity}</div>
-                        </div>
-                    `;
+                    return `<div class="set-card-mini ${owned ? 'owned' : 'missing'}"><div class="set-card-mini-name">${player}</div><div class="set-card-mini-rarity" style="background: ${getRarityColor(rarity)};">${rarity}</div></div>`;
                 }).join('');
                 
                 setEl.innerHTML = `
-                    <div class="set-header">
-                        <div class="set-name">${set.name}</div>
-                        <div class="set-progress">
-                            <div class="set-progress-fill" style="width: ${progress}%"></div>
-                        </div>
-                        <div class="set-progress-text">${ownedCards.length} / ${set.cards.length} cards (${progress}%)</div>
-                    </div>
-                    <div class="set-body">
-                        <div class="set-reward">
-                            <div class="set-reward-icon">${isComplete ? '🎁' : '🔒'}</div>
-                            <div class="set-reward-info">
-                                <h4>${isComplete && !rewardClaimed ? 'Reward Available!' : (rewardClaimed ? 'Reward Claimed' : 'Complete Set for Reward')}</h4>
-                                <p>${set.rewardDesc}</p>
-                            </div>
-                        </div>
-                        <div class="set-cards">${cardsHtml}</div>
-                        ${isComplete && !rewardClaimed ? `<button class="list-btn" style="width: 100%; margin-top: 15px;" onclick="claimSetReward('${set.id}')">Claim Reward</button>` : ''}
-                    </div>
+                    <div class="set-header"><div class="set-name">${set.name}</div><div class="set-progress"><div class="set-progress-fill" style="width: ${progress}%"></div></div><div class="set-progress-text">${ownedCards.length} / ${set.cards.length} cards (${progress}%)</div></div>
+                    <div class="set-body"><div class="set-reward"><div class="set-reward-icon">${isComplete && !rewardClaimed ? '🎁' : '🔒'}</div><div class="set-reward-info"><h4>${isComplete && !rewardClaimed ? 'Reward Available!' : (rewardClaimed ? 'Reward Claimed' : 'Complete Set for Reward')}</h4><p>${set.rewardDesc}</p></div></div><div class="set-cards">${cardsHtml}</div>${isComplete && !rewardClaimed ? `<button class="list-btn" style="width: 100%; margin-top: 15px;" onclick="claimSetReward('${set.id}')">Claim Reward</button>` : ''}</div>
                 `;
-                
                 grid.appendChild(setEl);
             });
         }
@@ -3980,30 +4271,8 @@
             const claimedSets = JSON.parse(localStorage.getItem('basketballCardClaimedSets')) || [];
             if (claimedSets.includes(setId)) return;
             
-            if (set.reward.type === 'coins') {
-                userCoins += set.reward.amount;
-                stats.coinsEarned += set.reward.amount;
-                showVisualFeedback(`+${set.reward.amount} Coins!`, 'feedback-coins');
-            } else if (set.reward.type === 'pack') {
-                for (let i = 0; i < set.reward.amount; i++) {
-                    const rarity = getRandomRarity(set.reward.rarity);
-                    const player = getRandomPlayer();
-                    const grade = getRandomGrade();
-                    const foil = getRandomFoil();
-                    userCollection.push({
-                        id: Date.now() + i,
-                        player: player.name,
-                        rarity,
-                        grade,
-                        foil,
-                        evolutionTier: 0
-                    });
-                }
-                saveCollection();
-                stats.packsOpened += set.reward.amount;
-                saveStats();
-                showVisualFeedback(`+${set.reward.amount} ${set.reward.rarity} Pack(s)!`, 'feedback-pack');
-            }
+            if (set.reward.type === 'coins') { userCoins += set.reward.amount; stats.coinsEarned += set.reward.amount; showVisualFeedback(`+${set.reward.amount} Coins!`, 'feedback-coins'); }
+            else if (set.reward.type === 'pack') { for (let i = 0; i < set.reward.amount; i++) { const rarity = getRandomRarity(set.reward.rarity); const player = getRandomPlayer(); const grade = getRandomGrade(); const foil = getRandomFoil(); userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil, evolutionTier: 0 }); } saveCollection(); stats.packsOpened += set.reward.amount; saveStats(); showVisualFeedback(`+${set.reward.amount} ${set.reward.rarity} Pack(s)!`, 'feedback-pack'); }
             
             claimedSets.push(setId);
             localStorage.setItem('basketballCardClaimedSets', JSON.stringify(claimedSets));
@@ -4018,32 +4287,98 @@
             alert(`Claimed ${set.rewardDesc}!`);
         }
         
+        // NEW: Team Collections Functions
+        function renderTeams() {
+            const grid = document.getElementById('teamsGrid');
+            grid.innerHTML = '';
+            
+            const claimedTeams = JSON.parse(localStorage.getItem('basketballCardClaimedTeams')) || [];
+            
+            nbaTeams.forEach(team => {
+                const teamEl = document.createElement('div');
+                teamEl.className = 'team-card';
+                
+                const ownedPlayers = team.players.filter(player => userCollection.some(c => c.player === player));
+                const progress = (ownedPlayers.length / team.players.length * 100).toFixed(0);
+                const isComplete = ownedPlayers.length === team.players.length;
+                const rewardClaimed = claimedTeams.includes(team.name);
+                
+                const playersHtml = team.players.map(player => {
+                    const owned = userCollection.some(c => c.player === player);
+                    const cardData = userCollection.find(c => c.player === player);
+                    const rarity = cardData ? cardData.rarity : 'common';
+                    return `<div class="team-player-mini ${owned ? 'owned' : 'missing'}"><div class="set-card-mini-name">${player}</div><div class="set-card-mini-rarity" style="background: ${getRarityColor(rarity)};">${rarity}</div></div>`;
+                }).join('');
+                
+                teamEl.innerHTML = `
+                    <div class="team-header" style="background: ${team.color};">
+                        <div class="team-logo" style="background: ${team.secondary}; color: ${team.color};">${team.abbreviation}</div>
+                        <div class="team-name">${team.name}</div>
+                        <div class="team-progress"><div class="team-progress-fill" style="width: ${progress}%"></div></div>
+                    </div>
+                    <div class="team-body">
+                        <div class="team-players">${playersHtml}</div>
+                        <div class="team-reward">
+                            <div class="team-reward-icon">${isComplete && !rewardClaimed ? '🎁' : (rewardClaimed ? '✅' : '🔒')}</div>
+                            <div>
+                                <strong>${isComplete && !rewardClaimed ? 'Reward Available!' : (rewardClaimed ? 'Reward Claimed' : 'Complete Team for Reward')}</strong><br>
+                                <small>Exclusive Team Frame + 2,000 Coins</small>
+                            </div>
+                        </div>
+                        ${isComplete && !rewardClaimed ? `<button class="list-btn" style="width: 100%; margin-top: 15px;" onclick="claimTeamReward('${team.name}')">Claim Reward</button>` : ''}
+                    </div>
+                `;
+                grid.appendChild(teamEl);
+            });
+        }
+        
+        function claimTeamReward(teamName) {
+            const claimedTeams = JSON.parse(localStorage.getItem('basketballCardClaimedTeams')) || [];
+            if (claimedTeams.includes(teamName)) return;
+            
+            userCoins += 2000;
+            stats.coinsEarned += 2000;
+            stats.teamsCompleted++;
+            saveStats();
+            
+            // Add team frame
+            const team = nbaTeams.find(t => t.name === teamName);
+            if (team && !ownedFrames.includes(`team_${teamName.toLowerCase()}`)) {
+                ownedFrames.push(`team_${teamName.toLowerCase()}`);
+                saveFrames();
+            }
+            
+            claimedTeams.push(teamName);
+            localStorage.setItem('basketballCardClaimedTeams', JSON.stringify(claimedTeams));
+            localStorage.setItem('basketballCardCoins', userCoins.toString());
+            
+            updateCoinsDisplay();
+            renderTeams();
+            updateStatsDisplay();
+            checkAchievements();
+            showVisualFeedback(`+2,000 Coins + ${teamName} Frame!`, 'feedback-coins');
+            alert(`Claimed ${teamName} team reward!`);
+        }
+        
         // Evolution Functions
         function renderEvolution() {
             const container = document.getElementById('evolutionContainer');
             container.innerHTML = '';
             
-            // Group cards by player+rarity to find evolution candidates
             const cardGroups = {};
             userCollection.forEach(card => {
                 const key = `${card.player}_${card.rarity}_${card.grade}_${card.foil}`;
-                if (!cardGroups[key]) {
-                    cardGroups[key] = { ...card, count: 0, cards: [] };
-                }
+                if (!cardGroups[key]) cardGroups[key] = { ...card, count: 0, cards: [] };
                 cardGroups[key].count++;
                 cardGroups[key].cards.push(card);
             });
             
-            // Filter to only show cards that can evolve (have duplicates and not max tier)
             const evolvableGroups = Object.values(cardGroups).filter(group => {
                 const currentTier = group.evolutionTier || 0;
                 return currentTier < evolutionTiers.length - 1 && group.count >= evolutionTiers[currentTier + 1].req.same;
             });
             
-            if (evolvableGroups.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #777; padding: 40px;">No cards ready for evolution. Collect duplicates to evolve your cards!</p>';
-                return;
-            }
+            if (evolvableGroups.length === 0) { container.innerHTML = '<p style="text-align: center; color: #777; padding: 40px;">No cards ready for evolution. Collect duplicates to evolve your cards!</p>'; return; }
             
             evolvableGroups.forEach(group => {
                 const currentTier = group.evolutionTier || 0;
@@ -4065,42 +4400,18 @@
                 const nextStats = calculateCardStats(group.player, group.rarity, group.grade, nextTier);
                 
                 cardEl.innerHTML = `
-                    <div class="evolution-header">
-                        <h3>${group.player} (${group.rarity})</h3>
-                        <span class="collection-full-card-grade" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}</span>
-                    </div>
+                    <div class="evolution-header"><h3>${group.player} (${group.rarity})</h3><span class="collection-full-card-grade" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}</span></div>
                     <div class="evolution-stages">
-                        <div class="evolution-stage">
-                            <div class="evolution-stage-card current" style="border-color: ${getRarityColor(group.rarity)};">
-                                ${imageHtml}
-                                <div style="font-size: 11px; text-align: center; margin-top: 5px;">
-                                    <div style="font-weight: bold;">${evolutionTiers[currentTier].name}</div>
-                                    <div>PPG: ${currentStats.ppg} | RPG: ${currentStats.rpg} | APG: ${currentStats.apg}</div>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="evolution-stage"><div class="evolution-stage-card current" style="border-color: ${getRarityColor(group.rarity)};">${imageHtml}<div style="font-size: 11px; text-align: center; margin-top: 5px;"><div style="font-weight: bold;">${evolutionTiers[currentTier].name}</div><div>PPG: ${currentStats.ppg} | RPG: ${currentStats.rpg} | APG: ${currentStats.apg}</div></div></div></div>
                         <div class="evolution-arrow">→</div>
-                        <div class="evolution-stage">
-                            <div class="evolution-stage-card" style="border-color: #e94560; opacity: ${canEvolve ? 1 : 0.5};">
-                                ${imageHtml}
-                                <div style="font-size: 11px; text-align: center; margin-top: 5px;">
-                                    <div style="font-weight: bold;">${evolutionTiers[nextTier].name}</div>
-                                    <div>PPG: ${nextStats.ppg} | RPG: ${nextStats.rpg} | APG: ${nextStats.apg}</div>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="evolution-stage"><div class="evolution-stage-card" style="border-color: #e94560; opacity: ${canEvolve ? 1 : 0.5};">${imageHtml}<div style="font-size: 11px; text-align: center; margin-top: 5px;"><div style="font-weight: bold;">${evolutionTiers[nextTier].name}</div><div>PPG: ${nextStats.ppg} | RPG: ${nextStats.rpg} | APG: ${nextStats.apg}</div></div></div></div>
                     </div>
                     <div class="evolution-requirements">
-                        <div class="evolution-req ${hasEnoughCards ? 'met' : ''}">
-                            ${group.count}/${req.same} ${group.rarity} ${group.player} cards
-                        </div>
+                        <div class="evolution-req ${hasEnoughCards ? 'met' : ''}">${group.count}/${req.same} ${group.rarity} ${group.player} cards</div>
                         ${req.dust ? `<div class="evolution-req ${hasEnoughDust ? 'met' : ''}">${userDust}/${req.dust} Dust</div>` : ''}
                     </div>
-                    <button class="evolve-btn" onclick="evolveCard('${group.player}', '${group.rarity}', '${group.grade}', ${group.foil}, ${currentTier})" ${!canEvolve ? 'disabled' : ''}>
-                        ${canEvolve ? 'Evolve' : 'Requirements Not Met'}
-                    </button>
+                    <button class="evolve-btn" onclick="evolveCard('${group.player}', '${group.rarity}', '${group.grade}', ${group.foil}, ${currentTier})" ${!canEvolve ? 'disabled' : ''}>${canEvolve ? 'Evolve' : 'Requirements Not Met'}</button>
                 `;
-                
                 container.appendChild(cardEl);
             });
         }
@@ -4109,51 +4420,21 @@
             const nextTier = currentTier + 1;
             const req = evolutionTiers[nextTier].req;
             
-            // Find and remove required cards
-            const cardsToRemove = userCollection
-                .filter(c => c.player === player && c.rarity === rarity && c.grade === grade && c.foil === foil && (c.evolutionTier || 0) === currentTier)
-                .slice(0, req.same);
+            const cardsToRemove = userCollection.filter(c => c.player === player && c.rarity === rarity && c.grade === grade && c.foil === foil && (c.evolutionTier || 0) === currentTier).slice(0, req.same);
+            if (cardsToRemove.length < req.same) { alert('Not enough cards!'); return; }
+            if (userDust < (req.dust || 0)) { alert('Not enough dust!'); return; }
             
-            if (cardsToRemove.length < req.same) {
-                alert('Not enough cards!');
-                return;
-            }
-            
-            if (userDust < (req.dust || 0)) {
-                alert('Not enough dust!');
-                return;
-            }
-            
-            // Remove cards
-            cardsToRemove.forEach(card => {
-                userCollection = userCollection.filter(c => c.id !== card.id);
-            });
-            
-            // Add evolved card
-            userCollection.push({
-                id: Date.now(),
-                player,
-                rarity,
-                grade,
-                foil,
-                evolutionTier: nextTier
-            });
-            
-            // Deduct dust
+            cardsToRemove.forEach(card => userCollection = userCollection.filter(c => c.id !== card.id));
+            userCollection.push({ id: Date.now(), player, rarity, grade, foil, evolutionTier: nextTier });
             userDust -= (req.dust || 0);
             saveDust();
-            
             saveCollection();
             stats.cardsEvolved++;
             saveStats();
             
             renderEvolution();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('crafting').classList.contains('active')) {
-                renderCrafting();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('crafting').classList.contains('active')) renderCrafting();
             updateStatsDisplay();
             checkAchievements();
             updateChallengeProgress('evolve_cards', 1);
@@ -4165,15 +4446,12 @@
         function renderCrafting() {
             document.getElementById('dustAmount').textContent = userDust.toLocaleString();
             
-            // Render recipes
             const recipesContainer = document.getElementById('craftingRecipes');
             recipesContainer.innerHTML = '';
             
             craftingRecipes.forEach(recipe => {
                 const recipeEl = document.createElement('div');
                 recipeEl.className = 'crafting-recipe';
-                
-                // Check if user has ingredients
                 const hasIngredients = checkCraftingIngredients(recipe);
                 
                 const ingredientsHtml = Object.entries(recipe.cost).map(([rarity, count]) => {
@@ -4181,96 +4459,51 @@
                     return `<div class="crafting-ingredient ${owned >= count ? '' : 'missing'}">${rarity}: ${owned}/${count}</div>`;
                 }).join('');
                 
-                recipeEl.innerHTML = `
-                    <div class="crafting-recipe-header">
-                        <span class="crafting-recipe-name">${recipe.name}</span>
-                        <span class="crafting-recipe-cost">${recipe.dustCost} Dust</span>
-                    </div>
-                    <div class="crafting-recipe-ingredients">${ingredientsHtml}</div>
-                    <button class="craft-btn" onclick="craftCard('${recipe.id}')" ${!hasIngredients || userDust < recipe.dustCost ? 'disabled' : ''}>
-                        ${hasIngredients && userDust >= recipe.dustCost ? 'Craft' : 'Missing Materials'}
-                    </button>
-                `;
-                
+                recipeEl.innerHTML = `<div class="crafting-recipe-header"><span class="crafting-recipe-name">${recipe.name}</span><span class="crafting-recipe-cost">${recipe.dustCost} Dust</span></div><div class="crafting-recipe-ingredients">${ingredientsHtml}</div><button class="craft-btn" onclick="craftCard('${recipe.id}')" ${!hasIngredients || userDust < recipe.dustCost ? 'disabled' : ''}>${hasIngredients && userDust >= recipe.dustCost ? 'Craft' : 'Missing Materials'}</button>`;
                 recipesContainer.appendChild(recipeEl);
             });
             
-            // Render dustable cards
             renderDustCollection();
         }
         
         function checkCraftingIngredients(recipe) {
-            return Object.entries(recipe.cost).every(([rarity, count]) => 
-                userCollection.filter(c => c.rarity === rarity).length >= count
-            );
+            return Object.entries(recipe.cost).every(([rarity, count]) => userCollection.filter(c => c.rarity === rarity).length >= count);
         }
         
         function craftCard(recipeId) {
             const recipe = craftingRecipes.find(r => r.id === recipeId);
             if (!recipe) return;
+            if (!checkCraftingIngredients(recipe)) { alert('Missing ingredients!'); return; }
+            if (userDust < recipe.dustCost) { alert('Not enough dust!'); return; }
             
-            if (!checkCraftingIngredients(recipe)) {
-                alert('Missing ingredients!');
-                return;
-            }
-            
-            if (userDust < recipe.dustCost) {
-                alert('Not enough dust!');
-                return;
-            }
-            
-            // Remove ingredient cards (use lowest grade/foil first)
             Object.entries(recipe.cost).forEach(([rarity, count]) => {
-                const cardsToRemove = userCollection
-                    .filter(c => c.rarity === rarity)
-                    .sort((a, b) => {
-                        const gradeOrder = { good: 0, vg: 1, ex: 2, nm: 3, mint: 4, gem: 5 };
-                        return (gradeOrder[a.grade] || 0) - (gradeOrder[b.grade] || 0);
-                    })
-                    .slice(0, count);
-                
-                cardsToRemove.forEach(card => {
-                    userCollection = userCollection.filter(c => c.id !== card.id);
-                });
+                const cardsToRemove = userCollection.filter(c => c.rarity === rarity).sort((a, b) => {
+                    const gradeOrder = { good: 0, vg: 1, ex: 2, nm: 3, mint: 4, gem: 5 };
+                    return (gradeOrder[a.grade] || 0) - (gradeOrder[b.grade] || 0);
+                }).slice(0, count);
+                cardsToRemove.forEach(card => userCollection = userCollection.filter(c => c.id !== card.id));
             });
             
-            // Deduct dust
             userDust -= recipe.dustCost;
             saveDust();
             
-            // Create crafted card
             let craftedRarity = recipe.result.rarity;
-            if (craftedRarity === 'random') {
-                craftedRarity = rarities[Math.floor(Math.random() * rarities.length)].name;
-            }
+            if (craftedRarity === 'random') craftedRarity = rarities[Math.floor(Math.random() * rarities.length)].name;
             
             const player = getRandomPlayer();
             const grade = getRandomGrade();
             const foil = recipe.result.foil || false;
             
-            userCollection.push({
-                id: Date.now(),
-                player: player.name,
-                rarity: craftedRarity,
-                grade,
-                foil,
-                evolutionTier: 0
-            });
-            
+            userCollection.push({ id: Date.now(), player: player.name, rarity: craftedRarity, grade, foil, evolutionTier: 0 });
             saveCollection();
             stats.cardsCrafted++;
             saveStats();
             
             renderCrafting();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('sets').classList.contains('active')) {
-                renderSets();
-            }
-            if (document.getElementById('evolution').classList.contains('active')) {
-                renderEvolution();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('sets').classList.contains('active')) renderSets();
+            if (document.getElementById('teams').classList.contains('active')) renderTeams();
+            if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
             updateStatsDisplay();
             checkAchievements();
             updateChallengeProgress('craft_cards', 1);
@@ -4283,13 +4516,10 @@
             grid.innerHTML = '';
             selectedDustCards = [];
             
-            // Group by player+rarity+grade+foil+evolution
             const cardGroups = {};
             userCollection.forEach(card => {
                 const key = `${card.player}_${card.rarity}_${card.grade}_${card.foil}_${card.evolutionTier || 0}`;
-                if (!cardGroups[key]) {
-                    cardGroups[key] = { ...card, count: 0, ids: [] };
-                }
+                if (!cardGroups[key]) cardGroups[key] = { ...card, count: 0, ids: [] };
                 cardGroups[key].count++;
                 cardGroups[key].ids.push(card.id);
             });
@@ -4311,16 +4541,7 @@
                 const foilHtml = group.foil ? `<span class="collection-card-rarity" style="background: #ffd700; color: #333; margin-top: 3px; display: block;">FOIL</span>` : '';
                 const evoHtml = (group.evolutionTier || 0) > 0 ? `<span class="collection-card-rarity" style="background: #e94560; color: white; margin-top: 3px; display: block;">${evolutionTiers[group.evolutionTier].name}</span>` : '';
                 
-                cardEl.innerHTML = `
-                    <div class="collection-card-image">${imageHtml}</div>
-                    <div class="collection-card-name">${group.player}</div>
-                    <div class="collection-card-rarity" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}${group.count > 1 ? ` x${group.count}` : ''}</div>
-                    ${gradeHtml}
-                    ${foilHtml}
-                    ${evoHtml}
-                    <div style="font-size: 10px; color: #9c27b0; font-weight: bold; margin-top: 3px;">${dustValue} Dust each</div>
-                `;
-                
+                cardEl.innerHTML = `<div class="collection-card-image">${imageHtml}</div><div class="collection-card-name">${group.player}</div><div class="collection-card-rarity" style="background: ${getRarityColor(group.rarity)}; color: white;">${group.rarity}${group.count > 1 ? ` x${group.count}` : ''}</div>${gradeHtml}${foilHtml}${evoHtml}<div style="font-size: 10px; color: #9c27b0; font-weight: bold; margin-top: 3px;">${dustValue} Dust each</div>`;
                 grid.appendChild(cardEl);
             });
         }
@@ -4335,30 +4556,18 @@
         
         function toggleDustCardSelection(cardGroup, cardEl) {
             const index = selectedDustCards.findIndex(c => c.ids[0] === cardGroup.ids[0]);
-            if (index >= 0) {
-                selectedDustCards.splice(index, 1);
-                cardEl.classList.remove('selected');
-            } else {
-                selectedDustCards.push(cardGroup);
-                cardEl.classList.add('selected');
-            }
+            if (index >= 0) { selectedDustCards.splice(index, 1); cardEl.classList.remove('selected'); }
+            else { selectedDustCards.push(cardGroup); cardEl.classList.add('selected'); }
         }
         
         function dustSelectedCards() {
-            if (selectedDustCards.length === 0) {
-                alert('Select cards to dust!');
-                return;
-            }
+            if (selectedDustCards.length === 0) { alert('Select cards to dust!'); return; }
             
             let totalDust = 0;
             selectedDustCards.forEach(group => {
                 const dustPerCard = calculateDustValue(group.rarity, group.grade, group.foil, group.evolutionTier || 0);
                 totalDust += dustPerCard * group.count;
-                
-                // Remove all cards in this group
-                group.ids.forEach(id => {
-                    userCollection = userCollection.filter(c => c.id !== id);
-                });
+                group.ids.forEach(id => userCollection = userCollection.filter(c => c.id !== id));
             });
             
             userDust += totalDust;
@@ -4369,15 +4578,10 @@
             
             selectedDustCards = [];
             renderCrafting();
-            if (document.getElementById('collection').classList.contains('active')) {
-                renderCollection();
-            }
-            if (document.getElementById('sets').classList.contains('active')) {
-                renderSets();
-            }
-            if (document.getElementById('evolution').classList.contains('active')) {
-                renderEvolution();
-            }
+            if (document.getElementById('collection').classList.contains('active')) renderCollection();
+            if (document.getElementById('sets').classList.contains('active')) renderSets();
+            if (document.getElementById('teams').classList.contains('active')) renderTeams();
+            if (document.getElementById('evolution').classList.contains('active')) renderEvolution();
             updateStatsDisplay();
             showVisualFeedback(`+${totalDust} Dust!`, 'feedback-dust');
             alert(`Dusted cards for ${totalDust} Dust!`);
@@ -4401,27 +4605,12 @@
                 let rewardDesc = '';
                 if (achievement.reward.type === 'coins') rewardDesc = `${achievement.reward.amount} Coins`;
                 else if (achievement.reward.type === 'pack') rewardDesc = `${achievement.reward.amount} ${achievement.reward.rarity} Pack(s)`;
+                else if (achievement.reward.type === 'frame') rewardDesc = `${cardFrames.find(f => f.id === achievement.reward.id)?.name} Frame`;
+                else if (achievement.reward.type === 'effect') rewardDesc = `${cardEffects.find(e => e.id === achievement.reward.id)?.name} Effect`;
                 
-                achievementEl.innerHTML = `
-                    <div class="achievement-icon" style="background: ${isComplete ? '#4caf50' : '#eee'}; color: ${isComplete ? 'white' : '#999'};">
-                        ${achievement.icon}
-                    </div>
-                    <div class="achievement-info">
-                        <div class="achievement-name">${achievement.name} ${isComplete && !progress.claimed ? '✨' : ''}</div>
-                        <div class="achievement-desc">${achievement.desc}</div>
-                        <div class="achievement-progress">
-                            <div class="achievement-progress-fill" style="width: ${percentage}%"></div>
-                        </div>
-                        <div class="achievement-progress-text">${current} / ${achievement.target}</div>
-                        <div class="achievement-reward">Reward: ${rewardDesc} ${progress.claimed ? '(Claimed)' : (isComplete ? ' - Click to Claim!' : '')}</div>
-                    </div>
-                `;
+                achievementEl.innerHTML = `<div class="achievement-icon" style="background: ${isComplete ? '#4caf50' : '#eee'}; color: ${isComplete ? 'white' : '#999'};">${achievement.icon}</div><div class="achievement-info"><div class="achievement-name">${achievement.name} ${isComplete && !progress.claimed ? '✨' : ''}</div><div class="achievement-desc">${achievement.desc}</div><div class="achievement-progress"><div class="achievement-progress-fill" style="width: ${percentage}%"></div></div><div class="achievement-progress-text">${current} / ${achievement.target}</div><div class="achievement-reward">Reward: ${rewardDesc} ${progress.claimed ? '(Claimed)' : (isComplete ? ' - Click to Claim!' : '')}</div></div>`;
                 
-                if (isComplete && !progress.claimed) {
-                    achievementEl.style.cursor = 'pointer';
-                    achievementEl.onclick = () => claimAchievement(achievement.id);
-                }
-                
+                if (isComplete && !progress.claimed) { achievementEl.style.cursor = 'pointer'; achievementEl.onclick = () => claimAchievement(achievement.id); }
                 grid.appendChild(achievementEl);
             });
         }
@@ -4431,24 +4620,10 @@
             achievements.forEach(achievement => {
                 const progress = achievementProgress[achievement.id] || { current: 0, completed: false, claimed: false };
                 const statValue = stats[achievement.stat] || 0;
-                
-                if (statValue >= achievement.target && !progress.completed) {
-                    progress.completed = true;
-                    progress.current = statValue;
-                    achievementProgress[achievement.id] = progress;
-                    hasNew = true;
-                } else if (!progress.completed) {
-                    progress.current = statValue;
-                    achievementProgress[achievement.id] = progress;
-                }
+                if (statValue >= achievement.target && !progress.completed) { progress.completed = true; progress.current = statValue; achievementProgress[achievement.id] = progress; hasNew = true; }
+                else if (!progress.completed) { progress.current = statValue; achievementProgress[achievement.id] = progress; }
             });
-            
-            if (hasNew) {
-                saveAchievements();
-                if (document.getElementById('achievements').classList.contains('active')) {
-                    renderAchievements();
-                }
-            }
+            if (hasNew) { saveAchievements(); if (document.getElementById('achievements').classList.contains('active')) renderAchievements(); }
         }
         
         function claimAchievement(achievementId) {
@@ -4458,30 +4633,10 @@
             const progress = achievementProgress[achievementId];
             if (!progress || !progress.completed || progress.claimed) return;
             
-            if (achievement.reward.type === 'coins') {
-                userCoins += achievement.reward.amount;
-                stats.coinsEarned += achievement.reward.amount;
-                showVisualFeedback(`+${achievement.reward.amount} Coins!`, 'feedback-coins');
-            } else if (achievement.reward.type === 'pack') {
-                for (let i = 0; i < achievement.reward.amount; i++) {
-                    const rarity = getRandomRarity(achievement.reward.rarity);
-                    const player = getRandomPlayer();
-                    const grade = getRandomGrade();
-                    const foil = getRandomFoil();
-                    userCollection.push({
-                        id: Date.now() + i,
-                        player: player.name,
-                        rarity,
-                        grade,
-                        foil,
-                        evolutionTier: 0
-                    });
-                }
-                saveCollection();
-                stats.packsOpened += achievement.reward.amount;
-                saveStats();
-                showVisualFeedback(`+${achievement.reward.amount} ${achievement.reward.rarity} Pack(s)!`, 'feedback-pack');
-            }
+            if (achievement.reward.type === 'coins') { userCoins += achievement.reward.amount; stats.coinsEarned += achievement.reward.amount; showVisualFeedback(`+${achievement.reward.amount} Coins!`, 'feedback-coins'); }
+            else if (achievement.reward.type === 'pack') { for (let i = 0; i < achievement.reward.amount; i++) { const rarity = getRandomRarity(achievement.reward.rarity); const player = getRandomPlayer(); const grade = getRandomGrade(); const foil = getRandomFoil(); userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil, evolutionTier: 0 }); } saveCollection(); stats.packsOpened += achievement.reward.amount; saveStats(); showVisualFeedback(`+${achievement.reward.amount} ${achievement.reward.rarity} Pack(s)!`, 'feedback-pack'); }
+            else if (achievement.reward.type === 'frame') { if (!ownedFrames.includes(achievement.reward.id)) { ownedFrames.push(achievement.reward.id); saveFrames(); showVisualFeedback(`🖼️ ${cardFrames.find(f => f.id === achievement.reward.id)?.name} Frame unlocked!`, 'feedback-xp'); } }
+            else if (achievement.reward.type === 'effect') { if (!ownedEffects.includes(achievement.reward.id)) { ownedEffects.push(achievement.reward.id); saveEffects(); showVisualFeedback(`✨ ${cardEffects.find(e => e.id === achievement.reward.id)?.name} Effect unlocked!`, 'feedback-xp'); } }
             
             progress.claimed = true;
             saveAchievements();
@@ -4497,45 +4652,33 @@
         function checkChallengeReset() {
             const now = Date.now();
             const weekMs = 7 * 24 * 60 * 60 * 1000;
-            
             if (now - lastChallengeReset > weekMs) {
-                // Reset challenges
                 currentChallenges = [];
                 challengeProgress = {};
-                lastChallengeReset = now - (now % weekMs); // Align to week boundary
+                lastChallengeReset = now - (now % weekMs);
                 generateWeeklyChallenges();
                 saveChallenges();
             }
         }
         
         function generateWeeklyChallenges() {
-            // Pick 3 random challenges
             const shuffled = [...challengeTemplates].sort(() => 0.5 - Math.random());
             currentChallenges = shuffled.slice(0, 3).map((template, index) => {
-                const target = template.baseTarget + Math.floor(Math.random() * 3); // Add some variance
-                return {
-                    id: `challenge_${index}_${Date.now()}`,
-                    type: template.type,
-                    name: template.name,
-                    desc: template.desc.replace('{target}', target).replace('{rarity}', rarities[Math.floor(Math.random() * 3)].name),
-                    target,
-                    reward: template.reward,
-                    completed: false,
-                    claimed: false
-                };
+                const target = template.baseTarget + Math.floor(Math.random() * 3);
+                let desc = template.desc.replace('{target}', target);
+                if (template.type === 'pull_rarity') {
+                    const rarity = rarities[Math.floor(Math.random() * 3)].name;
+                    desc = desc.replace('{rarity}', rarity);
+                }
+                return { id: `challenge_${index}_${Date.now()}`, type: template.type, name: template.name, desc, target, reward: template.reward, completed: false, claimed: false };
             });
-            
-            // Initialize progress
-            currentChallenges.forEach(challenge => {
-                challengeProgress[challenge.id] = { current: 0, completed: false, claimed: false };
-            });
+            currentChallenges.forEach(challenge => challengeProgress[challenge.id] = { current: 0, completed: false, claimed: false });
         }
         
         function renderChallenges() {
             const grid = document.getElementById('challengesGrid');
             grid.innerHTML = '';
             
-            // Calculate time remaining
             const now = Date.now();
             const weekMs = 7 * 24 * 60 * 60 * 1000;
             const timeLeft = weekMs - (now - lastChallengeReset);
@@ -4554,27 +4697,9 @@
                 
                 const challengeEl = document.createElement('div');
                 challengeEl.className = 'challenge-card';
+                challengeEl.innerHTML = `<div class="challenge-header"><div class="challenge-name">${challenge.name}</div><div class="challenge-time">${daysLeft}d ${hoursLeft}h left</div></div><div class="challenge-desc">${challenge.desc}</div><div class="challenge-progress"><div class="challenge-progress-fill" style="width: ${percentage}%"></div></div><div class="challenge-reward"><div class="challenge-reward-icon">${isComplete && !progress.claimed ? '🎁' : (progress.claimed ? '✅' : '🔒')}</div><div>Reward: ${rewardDesc} ${progress.claimed ? '(Claimed)' : (isComplete ? ' - Click to Claim!' : '')}</div></div>`;
                 
-                challengeEl.innerHTML = `
-                    <div class="challenge-header">
-                        <div class="challenge-name">${challenge.name}</div>
-                        <div class="challenge-time">${daysLeft}d ${hoursLeft}h left</div>
-                    </div>
-                    <div class="challenge-desc">${challenge.desc}</div>
-                    <div class="challenge-progress">
-                        <div class="challenge-progress-fill" style="width: ${percentage}%"></div>
-                    </div>
-                    <div class="challenge-reward">
-                        <div class="challenge-reward-icon">${isComplete && !progress.claimed ? '🎁' : (progress.claimed ? '✅' : '🔒')}</div>
-                        <div>Reward: ${rewardDesc} ${progress.claimed ? '(Claimed)' : (isComplete ? ' - Click to Claim!' : '')}</div>
-                    </div>
-                `;
-                
-                if (isComplete && !progress.claimed) {
-                    challengeEl.style.cursor = 'pointer';
-                    challengeEl.onclick = () => claimChallenge(challenge.id);
-                }
-                
+                if (isComplete && !progress.claimed) { challengeEl.style.cursor = 'pointer'; challengeEl.onclick = () => claimChallenge(challenge.id); }
                 grid.appendChild(challengeEl);
             });
         }
@@ -4585,13 +4710,9 @@
                     const progress = challengeProgress[challenge.id];
                     if (progress && !progress.completed) {
                         progress.current += amount;
-                        if (progress.current >= challenge.target) {
-                            progress.completed = true;
-                        }
+                        if (progress.current >= challenge.target) progress.completed = true;
                         saveChallenges();
-                        if (document.getElementById('challenges').classList.contains('active')) {
-                            renderChallenges();
-                        }
+                        if (document.getElementById('challenges').classList.contains('active')) renderChallenges();
                     }
                 }
             });
@@ -4604,30 +4725,8 @@
             const progress = challengeProgress[challengeId];
             if (!progress || !progress.completed || progress.claimed) return;
             
-            if (challenge.reward.type === 'coins') {
-                userCoins += challenge.reward.amount;
-                stats.coinsEarned += challenge.reward.amount;
-                showVisualFeedback(`+${challenge.reward.amount} Coins!`, 'feedback-coins');
-            } else if (challenge.reward.type === 'pack') {
-                for (let i = 0; i < challenge.reward.amount; i++) {
-                    const rarity = getRandomRarity(challenge.reward.rarity);
-                    const player = getRandomPlayer();
-                    const grade = getRandomGrade();
-                    const foil = getRandomFoil();
-                    userCollection.push({
-                        id: Date.now() + i,
-                        player: player.name,
-                        rarity,
-                        grade,
-                        foil,
-                        evolutionTier: 0
-                    });
-                }
-                saveCollection();
-                stats.packsOpened += challenge.reward.amount;
-                saveStats();
-                showVisualFeedback(`+${challenge.reward.amount} ${challenge.reward.rarity} Pack(s)!`, 'feedback-pack');
-            }
+            if (challenge.reward.type === 'coins') { userCoins += challenge.reward.amount; stats.coinsEarned += challenge.reward.amount; showVisualFeedback(`+${challenge.reward.amount} Coins!`, 'feedback-coins'); }
+            else if (challenge.reward.type === 'pack') { for (let i = 0; i < challenge.reward.amount; i++) { const rarity = getRandomRarity(challenge.reward.rarity); const player = getRandomPlayer(); const grade = getRandomGrade(); const foil = getRandomFoil(); userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil, evolutionTier: 0 }); } saveCollection(); stats.packsOpened += challenge.reward.amount; saveStats(); showVisualFeedback(`+${challenge.reward.amount} ${challenge.reward.rarity} Pack(s)!`, 'feedback-pack'); }
             
             progress.claimed = true;
             saveChallenges();
@@ -4642,57 +4741,28 @@
         // Leaderboard Functions
         function generateMockLeaderboard() {
             const names = ['HoopsFan23', 'CardCollector99', 'NBA_Legend', 'SlamDunkMike', 'ThreePointKing', 'RimProtector', 'FloorGeneral', 'BucketGetter', 'StatSheet', 'CourtVision'];
-            return names.map((name, i) => ({
-                name,
-                rank: i + 1,
-                collectionValue: Math.floor(Math.random() * 500000) + 100000,
-                totalCards: Math.floor(Math.random() * 500) + 100,
-                foilCards: Math.floor(Math.random() * 50) + 5,
-                mythicCards: Math.floor(Math.random() * 10) + 1,
-                setsCompleted: Math.floor(Math.random() * 5)
-            })).sort((a, b) => b.collectionValue - a.collectionValue);
+            return names.map((name, i) => ({ name, rank: i + 1, collectionValue: Math.floor(Math.random() * 500000) + 100000, totalCards: Math.floor(Math.random() * 500) + 100, foilCards: Math.floor(Math.random() * 50) + 5, mythicCards: Math.floor(Math.random() * 10) + 1, setsCompleted: Math.floor(Math.random() * 5) })).sort((a, b) => b.collectionValue - a.collectionValue);
         }
         
         function renderLeaderboard(type) {
             const list = document.getElementById('leaderboardList');
             list.innerHTML = '';
             
-            // Update tab buttons
             document.querySelectorAll('.leaderboard-tab').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
             
-            // Sort leaderboard data
             let sortedData = [...leaderboardData];
             switch (type) {
-                case 'cards':
-                    sortedData.sort((a, b) => b.totalCards - a.totalCards);
-                    break;
-                case 'foil':
-                    sortedData.sort((a, b) => b.foilCards - a.foilCards);
-                    break;
-                case 'mythic':
-                    sortedData.sort((a, b) => b.mythicCards - a.mythicCards);
-                    break;
-                case 'sets':
-                    sortedData.sort((a, b) => b.setsCompleted - a.setsCompleted);
-                    break;
+                case 'cards': sortedData.sort((a, b) => b.totalCards - a.totalCards); break;
+                case 'foil': sortedData.sort((a, b) => b.foilCards - a.foilCards); break;
+                case 'mythic': sortedData.sort((a, b) => b.mythicCards - a.mythicCards); break;
+                case 'sets': sortedData.sort((a, b) => b.setsCompleted - a.setsCompleted); break;
                 case 'value':
-                default:
-                    sortedData.sort((a, b) => b.collectionValue - a.collectionValue);
-                    break;
+                default: sortedData.sort((a, b) => b.collectionValue - a.collectionValue); break;
             }
             
-            // Add current user to leaderboard
-            const userEntry = {
-                name: 'You',
-                collectionValue: userCollection.reduce((sum, c) => sum + calculateCardValue(c.rarity, c.grade, c.foil, c.evolutionTier || 0), 0),
-                totalCards: userCollection.length,
-                foilCards: userCollection.filter(c => c.foil).length,
-                mythicCards: userCollection.filter(c => c.rarity === 'mythic').length,
-                setsCompleted: (JSON.parse(localStorage.getItem('basketballCardClaimedSets')) || []).length
-            };
+            const userEntry = { name: 'You', collectionValue: userCollection.reduce((sum, c) => sum + calculateCardValue(c.rarity, c.grade, c.foil, c.evolutionTier || 0), 0), totalCards: userCollection.length, foilCards: userCollection.filter(c => c.foil).length, mythicCards: userCollection.filter(c => c.rarity === 'mythic').length, setsCompleted: (JSON.parse(localStorage.getItem('basketballCardClaimedSets')) || []).length };
             
-            // Insert user in correct position
             let userRank = 1;
             for (let i = 0; i < sortedData.length; i++) {
                 let userVal, entryVal;
@@ -4703,23 +4773,14 @@
                     case 'sets': userVal = userEntry.setsCompleted; entryVal = sortedData[i].setsCompleted; break;
                     default: userVal = userEntry.collectionValue; entryVal = sortedData[i].collectionValue;
                 }
-                if (userVal >= entryVal) {
-                    userRank = i + 1;
-                    break;
-                }
+                if (userVal >= entryVal) { userRank = i + 1; break; }
                 userRank = i + 2;
             }
             
-            // Create display array with user
             const displayData = [...sortedData];
             displayData.splice(userRank - 1, 0, { ...userEntry, rank: userRank, isUser: true });
+            displayData.forEach((entry, i) => entry.displayRank = i + 1);
             
-            // Re-rank
-            displayData.forEach((entry, i) => {
-                entry.displayRank = i + 1;
-            });
-            
-            // Show top 20
             displayData.slice(0, 20).forEach(entry => {
                 const entryEl = document.createElement('div');
                 entryEl.className = `leaderboard-entry ${entry.isUser ? 'user-entry' : ''}`;
@@ -4736,22 +4797,331 @@
                 
                 const rankClass = entry.displayRank === 1 ? 'first' : entry.displayRank === 2 ? 'second' : entry.displayRank === 3 ? 'third' : '';
                 
-                entryEl.innerHTML = `
-                    <div class="leaderboard-rank ${rankClass}">#${entry.displayRank}</div>
-                    <div class="leaderboard-avatar">${entry.name.charAt(0).toUpperCase()}</div>
-                    <div class="leaderboard-info">
-                        <div class="leaderboard-name">${entry.name}${entry.isUser ? ' (You)' : ''}</div>
-                        <div class="leaderboard-stats">${entry.totalCards} cards • ${entry.foilCards} foil • ${entry.mythicCards} mythic</div>
-                    </div>
-                    <div class="leaderboard-value">${value} ${label}</div>
-                `;
-                
+                entryEl.innerHTML = `<div class="leaderboard-rank ${rankClass}">#${entry.displayRank}</div><div class="leaderboard-avatar">${entry.name.charAt(0).toUpperCase()}</div><div class="leaderboard-info"><div class="leaderboard-name">${entry.name}${entry.isUser ? ' (You)' : ''}</div><div class="leaderboard-stats">${entry.totalCards} cards • ${entry.foilCards} foil • ${entry.mythicCards} mythic</div></div><div class="leaderboard-value">${value} ${label}</div>`;
                 list.appendChild(entryEl);
             });
         }
         
-        function showLeaderboard(type) {
-            renderLeaderboard(type);
+        function showLeaderboard(type) { renderLeaderboard(type); }
+        
+        // NEW: Customization Functions
+        function renderCustomization() {
+            renderFrames();
+            renderEffects();
+        }
+        
+        function renderFrames() {
+            const container = document.getElementById('frameOptions');
+            container.innerHTML = '';
+            
+            cardFrames.forEach(frame => {
+                const isOwned = ownedFrames.includes(frame.id);
+                const isActive = activeFrame === frame.id;
+                
+                const frameEl = document.createElement('div');
+                frameEl.className = `frame-option ${isOwned ? '' : 'locked'} ${isActive ? 'selected' : ''}`;
+                frameEl.onclick = () => selectFrame(frame.id);
+                
+                frameEl.innerHTML = `<div class="frame-preview" style="border: ${frame.border}; background: ${frame.bg};"><div style="font-size: 24px;">🏀</div></div><div class="frame-name">${frame.name}</div><div class="frame-price">${isOwned ? (isActive ? 'Active' : 'Owned') : frame.price.toLocaleString() + ' Coins'}</div>`;
+                container.appendChild(frameEl);
+            });
+        }
+        
+        function selectFrame(frameId) {
+            const frame = cardFrames.find(f => f.id === frameId);
+            if (!frame) return;
+            
+            if (!ownedFrames.includes(frameId)) {
+                if (userCoins < frame.price) { alert('Not enough coins!'); return; }
+                userCoins -= frame.price;
+                stats.coinsSpent += frame.price;
+                saveStats();
+                ownedFrames.push(frameId);
+                saveFrames();
+                localStorage.setItem('basketballCardCoins', userCoins.toString());
+                updateCoinsDisplay();
+                showVisualFeedback(`🖼️ ${frame.name} purchased!`, 'feedback-coins');
+            }
+            
+            activeFrame = frameId;
+            saveFrames();
+            renderFrames();
+        }
+        
+        function renderEffects() {
+            const container = document.getElementById('effectOptions');
+            container.innerHTML = '';
+            
+            cardEffects.forEach(effect => {
+                const isOwned = ownedEffects.includes(effect.id);
+                const isActive = activeEffect === effect.id;
+                
+                const effectEl = document.createElement('div');
+                effectEl.className = `effect-option ${isOwned ? '' : 'locked'} ${isActive ? 'selected' : ''}`;
+                effectEl.onclick = () => selectEffect(effect.id);
+                
+                effectEl.innerHTML = `<div class="effect-preview" style="background: ${isOwned ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : '#ddd'};">${effect.icon}</div><div class="effect-info"><div class="effect-name">${effect.name}</div><div class="effect-desc">${effect.desc}</div></div><div class="effect-price">${isOwned ? (isActive ? 'Active' : 'Owned') : effect.price.toLocaleString() + ' Coins'}</div>`;
+                container.appendChild(effectEl);
+            });
+        }
+        
+        function selectEffect(effectId) {
+            const effect = cardEffects.find(e => e.id === effectId);
+            if (!effect) return;
+            
+            if (!ownedEffects.includes(effectId)) {
+                if (userCoins < effect.price) { alert('Not enough coins!'); return; }
+                userCoins -= effect.price;
+                stats.coinsSpent += effect.price;
+                saveStats();
+                ownedEffects.push(effectId);
+                saveEffects();
+                localStorage.setItem('basketballCardCoins', userCoins.toString());
+                updateCoinsDisplay();
+                showVisualFeedback(`✨ ${effect.name} purchased!`, 'feedback-xp');
+            }
+            
+            activeEffect = effectId;
+            saveEffects();
+            renderEffects();
+        }
+        
+        // NEW: Events Functions
+        function initializeEventProgress() {
+            seasonalEvents.forEach(event => {
+                if (!eventProgress[event.id]) {
+                    eventProgress[event.id] = { progress: 0, claimed: false };
+                }
+            });
+        }
+        
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+            
+            const now = Date.now();
+            
+            seasonalEvents.forEach(event => {
+                const progress = eventProgress[event.id] || { progress: 0, claimed: false };
+                const isComplete = progress.progress >= event.maxProgress;
+                const isActive = now >= event.startDate && now <= event.endDate;
+                const isUpcoming = now < event.startDate;
+                const isEnded = now > event.endDate;
+                
+                let statusClass = 'active';
+                if (isUpcoming) statusClass = 'upcoming';
+                else if (isEnded) statusClass = 'ended';
+                
+                const timeLeft = isActive ? event.endDate - now : (isUpcoming ? event.startDate - now : 0);
+                const daysLeft = Math.floor(timeLeft / (24 * 60 * 60 * 1000));
+                const hoursLeft = Math.floor((timeLeft % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                
+                const eventEl = document.createElement('div');
+                eventEl.className = 'event-card';
+                
+                let rewardsHtml = event.rewards.map(r => {
+                    let icon = '🎁', label = '';
+                    if (r.type === 'coins') { icon = '💰'; label = `${r.amount.toLocaleString()} Coins`; }
+                    else if (r.type === 'pack') { icon = '📦'; label = `${r.amount} ${r.rarity} Pack(s)`; }
+                    else if (r.type === 'frame') { icon = '🖼️'; label = `${cardFrames.find(f => f.id === r.id)?.name} Frame`; }
+                    else if (r.type === 'effect') { icon = '✨'; label = `${cardEffects.find(e => e.id === r.id)?.name} Effect`; }
+                    return `<div class="event-reward"><div class="event-reward-icon">${icon}</div><div>${label}</div></div>`;
+                }).join('');
+                
+                eventEl.innerHTML = `
+                    <div class="event-header ${statusClass}">
+                        <div class="event-name">${event.name}</div>
+                        <div class="event-timer">${isActive ? `${daysLeft}d ${hoursLeft}h left` : isUpcoming ? `Starts in ${daysLeft}d ${hoursLeft}h` : 'Ended'}</div>
+                    </div>
+                    <div class="event-body">
+                        <div class="event-desc">${event.desc}</div>
+                        ${isActive ? `<div class="event-progress"><div class="event-progress-fill" style="width: ${(progress.progress / event.maxProgress * 100).toFixed(0)}%"></div></div><div style="text-align: center; margin-bottom: 15px; font-size: 14px;">Progress: ${progress.progress} / ${event.maxProgress}</div>` : ''}
+                        <div class="event-rewards">${rewardsHtml}</div>
+                        <button class="event-btn" onclick="claimEventReward('${event.id}')" ${!isActive || !isComplete || progress.claimed ? 'disabled' : ''}>
+                            ${progress.claimed ? 'Claimed' : isComplete ? 'Claim Reward' : (isActive ? 'In Progress' : (isUpcoming ? 'Coming Soon' : 'Ended'))}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(eventEl);
+            });
+        }
+        
+        function checkEventProgress(type, amount) {
+            seasonalEvents.forEach(event => {
+                if (event.status === 'active' && event.type === type) {
+                    const progress = eventProgress[event.id];
+                    if (progress && !progress.claimed && progress.progress < event.maxProgress) {
+                        progress.progress = Math.min(progress.progress + amount, event.maxProgress);
+                        saveEventProgress();
+                        if (document.getElementById('events').classList.contains('active')) renderEvents();
+                    }
+                }
+            });
+        }
+        
+        function claimEventReward(eventId) {
+            const event = seasonalEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const progress = eventProgress[eventId];
+            if (!progress || progress.claimed || progress.progress < event.maxProgress) return;
+            
+            event.rewards.forEach(reward => {
+                if (reward.type === 'coins') { userCoins += reward.amount; stats.coinsEarned += reward.amount; showVisualFeedback(`+${reward.amount} Coins!`, 'feedback-coins'); }
+                else if (reward.type === 'pack') { for (let i = 0; i < reward.amount; i++) { const rarity = getRandomRarity(reward.rarity); const player = getRandomPlayer(); const grade = getRandomGrade(); const foil = getRandomFoil(); userCollection.push({ id: Date.now() + i, player: player.name, rarity, grade, foil, evolutionTier: 0 }); } saveCollection(); stats.packsOpened += reward.amount; saveStats(); showVisualFeedback(`+${reward.amount} ${reward.rarity} Pack(s)!`, 'feedback-pack'); }
+                else if (reward.type === 'frame') { if (!ownedFrames.includes(reward.id)) { ownedFrames.push(reward.id); saveFrames(); showVisualFeedback(`🖼️ ${cardFrames.find(f => f.id === reward.id)?.name} Frame unlocked!`, 'feedback-xp'); } }
+                else if (reward.type === 'effect') { if (!ownedEffects.includes(reward.id)) { ownedEffects.push(reward.id); saveEffects(); showVisualFeedback(`✨ ${cardEffects.find(e => e.id === reward.id)?.name} Effect unlocked!`, 'feedback-xp'); } }
+            });
+            
+            progress.claimed = true;
+            stats.eventsCompleted++;
+            saveStats();
+            saveEventProgress();
+            localStorage.setItem('basketballCardCoins', userCoins.toString());
+            
+            updateCoinsDisplay();
+            renderEvents();
+            updateStatsDisplay();
+            checkAchievements();
+            alert(`Event reward claimed: ${event.name}!`);
+        }
+        
+        // NEW: Market Functions
+        function initializeMarketData() {
+            players.forEach(player => {
+                const basePrice = 1000 + Math.random() * 5000;
+                const history = [];
+                for (let i = 30; i >= 0; i--) {
+                    const variation = (Math.random() - 0.5) * 0.2;
+                    history.push(Math.round(basePrice * (1 + variation * (30 - i) / 30)));
+                }
+                marketData[player.name] = {
+                    currentPrice: history[history.length - 1],
+                    history: history,
+                    trend: history[history.length - 1] > history[history.length - 2] ? 'up' : 'down',
+                    change24h: ((history[history.length - 1] - history[history.length - 2]) / history[history.length - 2] * 100).toFixed(1),
+                    volume: Math.floor(Math.random() * 100) + 10
+                };
+            });
+        }
+        
+        function renderMarket() {
+            const grid = document.getElementById('marketGrid');
+            grid.innerHTML = '';
+            
+            Object.entries(marketData).forEach(([playerName, data]) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'market-card';
+                
+                const playerImage = getPlayerImage(playerName);
+                const imageHtml = playerImage 
+                    ? `<img src="${playerImage}" alt="${playerName}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none; width:100%; height:100%; justify-content:center; align-items:center; font-size:48px;">🏀</div>`
+                    : `<div style="width:100%; height:100%; display:flex; justify-content:center; align-items:center; font-size:48px;">🏀</div>`;
+                
+                // Generate simple SVG chart
+                const chartPoints = data.history.map((price, i) => {
+                    const x = (i / (data.history.length - 1)) * 100;
+                    const minPrice = Math.min(...data.history);
+                    const maxPrice = Math.max(...data.history);
+                    const y = 100 - ((price - minPrice) / (maxPrice - minPrice || 1) * 100);
+                    return `${x}%,${y}%`;
+                }).join(' ');
+                
+                cardEl.innerHTML = `
+                    <div class="market-header">
+                        <div class="market-player">${playerName}</div>
+                        <div class="market-trend ${data.trend}">${data.trend === 'up' ? '↑' : '↓'} ${data.change24h}%</div>
+                    </div>
+                    <div class="market-body">
+                        <div class="market-stats">
+                            <div class="market-stat"><div class="market-stat-value">${data.currentPrice.toLocaleString()}</div><div class="market-stat-label">Current Price</div></div>
+                            <div class="market-stat"><div class="market-stat-value">${data.volume}</div><div class="market-stat-label">24h Volume</div></div>
+                            <div class="market-stat"><div class="market-stat-value">${data.history[data.history.length - 1] > data.history[0] ? '+' : ''}${((data.currentPrice - data.history[0]) / data.history[0] * 100).toFixed(1)}%</div><div class="market-stat-label">30d Change</div></div>
+                        </div>
+                        <div class="market-chart">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M${chartPoints}" fill="none" stroke="${data.trend === 'up' ? '#4caf50' : '#f44336'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <button class="market-btn" onclick="viewMarketDetail('${playerName}')">View Details</button>
+                    </div>
+                `;
+                grid.appendChild(cardEl);
+            });
+        }
+        
+        function viewMarketDetail(playerName) {
+            alert(`Market detail for ${playerName} - Feature coming soon!`);
+        }
+        
+        // NEW: Pack History Functions
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            const emptyMsg = document.getElementById('historyEmpty');
+            container.innerHTML = '';
+            
+            const rarityFilter = document.getElementById('historyRarityFilter')?.value || '';
+            const timeFilter = document.getElementById('historyTimeFilter')?.value || 'all';
+            
+            let filteredHistory = [...packHistory];
+            
+            if (rarityFilter) {
+                filteredHistory = filteredHistory.filter(entry => 
+                    entry.cards.some(card => card.rarity === rarityFilter)
+                );
+            }
+            
+            if (timeFilter !== 'all') {
+                const now = Date.now();
+                const cutoff = timeFilter === 'week' ? now - 7 * 24 * 60 * 60 * 1000 : now - 30 * 24 * 60 * 60 * 1000;
+                filteredHistory = filteredHistory.filter(entry => entry.date >= cutoff);
+            }
+            
+            if (filteredHistory.length === 0) {
+                emptyMsg.style.display = 'block';
+                container.style.display = 'none';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            container.style.display = 'block';
+            
+            // Header
+            const header = document.createElement('div');
+            header.className = 'history-header';
+            header.innerHTML = '<div>Date</div><div>Pack</div><div>Cards</div><div>Rarities</div><div>Value</div>';
+            container.appendChild(header);
+            
+            filteredHistory.forEach(entry => {
+                const entryEl = document.createElement('div');
+                entryEl.className = 'history-entry';
+                
+                const date = new Date(entry.date);
+                const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                const cardsHtml = entry.cards.map(card => {
+                    const rarityColor = getRarityColor(card.rarity);
+                    return `<span class="history-card-mini" style="background: ${rarityColor}; color: white;">${card.player} (${card.rarity}${card.foil ? ' FOIL' : ''})</span>`;
+                }).join('');
+                
+                const raritiesHtml = entry.cards.map(card => {
+                    const rarityColor = getRarityColor(card.rarity);
+                    return `<span class="history-card-mini" style="background: ${rarityColor}; color: white;">${card.rarity}</span>`;
+                }).join('');
+                
+                entryEl.innerHTML = `
+                    <div class="history-date">${dateStr}</div>
+                    <div class="history-pack">${entry.packType}</div>
+                    <div class="history-cards">${cardsHtml}</div>
+                    <div class="history-rarity">${raritiesHtml}</div>
+                    <div class="history-value">${entry.totalValue.toLocaleString()} Coins</div>
+                `;
+                container.appendChild(entryEl);
+            });
+        }
+        
+        function filterHistory() {
+            renderHistory();
         }
         
         // Initialize
@@ -4760,32 +5130,21 @@
         
         // Auto-refresh auction timers
         setInterval(() => {
-            if (document.getElementById('auction').classList.contains('active')) {
-                renderBrowseAuctions();
-                renderMyAuctions();
-            }
-            if (document.getElementById('trading').classList.contains('active')) {
-                renderTradeOffers();
-            }
-            if (document.getElementById('challenges').classList.contains('active')) {
-                renderChallenges();
-            }
+            if (document.getElementById('auction').classList.contains('active')) { renderBrowseAuctions(); renderMyAuctions(); }
+            if (document.getElementById('trading').classList.contains('active')) renderTradeOffers();
+            if (document.getElementById('challenges').classList.contains('active')) renderChallenges();
+            if (document.getElementById('events').classList.contains('active')) renderEvents();
+            if (document.getElementById('market').classList.contains('active')) renderMarket();
         }, 30000);
         
         // Close modals on outside click
         document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                }
-            });
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
         });
         
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active'));
-            }
+            if (e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(modal => modal.classList.remove('active'));
         });
     </script>
 </body>

@@ -25,3 +25,10 @@
 - [x] Add collection completion bonuses
 - [x] Add weekly challenges
 - [x] Add card crafting/dusting system
+- [x] Add seasonal events with limited-time rewards
+- [x] Add team collections (all 15 NBA teams)
+- [x] Add pack opening history tracking
+- [x] Add card customization (frames & effects)
+- [x] Add dynamic market with price trends
+- [x] Add new achievements for teams, events, market
+- [x] Add new challenge types (teams, events)
