@@ -616,7 +616,7 @@ function cardHTML(c,i){
  const team=(c.teamCode||c.team||'NBA').toUpperCase();
  return '<div class="card rarity-'+c.rarity+'" data-card-id="'+c.id+'" data-team="'+team+'" style="--delay:'+(i*.08)+'s"><div class="card-inner">'+
  '<div class="card-micro"><span>FULL COURT</span><span>2026 · PLAYER EDITION</span></div>'+
- '<div class="card-photo-stage"><div class="card-photo-aura"></div><div class="card-watermark">'+team+'</div><img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="photo-fallback">'+c.avatar+'</div><div class="card-photo-gloss"></div></div>'+
+ '<div class="card-photo-stage"><div class="card-photo-aura"></div><div class="card-watermark">'+team+'</div>'+(c.photo?'<img class="player-photo" src="https://cdn.nba.com/headshots/nba/latest/1040x760/'+c.photo+'.png" alt="'+c.name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':'')+'<div class="photo-fallback" style="'+(c.photo?'':'display:grid')+'">'+c.avatar+'</div><div class="card-photo-gloss"></div></div>'+
  '<div class="card-player-line"><span class="card-rating">'+c.rating+'</span><div><b>'+c.name+'</b><small>'+c.pos+' · '+(c.team||'NBA')+'</small></div><span class="card-ovr">OVR</span></div>'+
  '<div class="card-cardline"><span class="card-rarity">'+c.rarity.toUpperCase()+'</span><span>NO. '+String(c.photo).slice(-4)+'</span><span>FC / 026</span></div>'+
  '<div class="card-footer"><span>FULL COURT COLLECTOR SERIES</span><span>'+team+'</span></div></div></div>';
