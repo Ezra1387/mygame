@@ -420,7 +420,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#244c70 0,transparent 42%),r
   <div class="stat"><small>Best pull</small><strong id="statBest">—</strong></div>
   <div class="stat"><small>Packs opened</small><strong id="statPacks">0</strong></div>
  </div>
- <div class="set-progress"><div class="set-progress-top"><div><span class="eyebrow">THE 20-PLAYER CHECKLIST</span><h2>COMPLETE THE COURT</h2><p>Find every player to finish your first collection set.</p></div><strong id="setProgressText">0 / 20</strong></div><div class="progress-wrap"><div class="progress-fill" id="setProgressFill" style="width:0%"></div></div><button class="secondary set-reward" id="claimSetReward" hidden>CLAIM COMPLETE SET BONUS · 1,000 COINS</button></div>
+ <div class="set-progress"><div class="set-progress-top"><div><span class="eyebrow">THE 20-PLAYER CHECKLIST</span><h2>COMPLETE THE COURT</h2><p>Find every player to finish your first collection set.</p></div><strong id="setProgressText">0 / 107</strong></div><div class="progress-wrap"><div class="progress-fill" id="setProgressFill" style="width:0%"></div></div><button class="secondary set-reward" id="claimSetReward" hidden>CLAIM COMPLETE SET BONUS · 1,000 COINS</button></div>
  <div class="section-head"><div><h2>FEATURED PACKS</h2><p>Three ways to find your next favorite card.</p></div><button class="text-btn" data-go="packs">VIEW ALL ↗</button></div>
  <div class="pack-grid">
   <button class="pack-tile" data-buy="starter"><span class="tag">THE EVERYDAY RIP</span><h3>ROOKIE PACK</h3><p>5 cards · Great for getting started</p><span class="pack-price">● 150 COINS</span><span class="pack-art"></span></button>
@@ -520,7 +520,7 @@ const players=[
  ['Rudy Gobert','C','Minnesota Timberwolves','MIN',203497,89],
  ['Julius Randle','PF','Minnesota Timberwolves','MIN',203944,90],
  ['Karl-Anthony Towns','C','New York Knicks','NYK',1626157,93],
- ['Devin Vassell','SG','San Antonio Spurs','SAS',163017241,88],
+ ['Devin Vassell','SG','San Antonio Spurs','SAS',1630170,88],
  ['DeMar DeRozan','SF','Sacramento Kings','SAC',201942,90],
  ['Zach LaVine','SG','Sacramento Kings','SAC',203897,90],
  ['Domantas Sabonis','C','Sacramento Kings','SAC',1627734,92],
@@ -605,7 +605,7 @@ function dailyAmount(){return Math.min(300,150+Math.max(0,(state.dailyStreak||0)
 function renderDaily(){const claimed=state.dailyDate===dayKey();$('#dailyClaim').disabled=claimed;$('#dailyClaim').textContent=claimed?'CLAIMED TODAY':'CLAIM '+fmt(dailyAmount())+' COINS';$('#dailyTitle').textContent=claimed?'DAILY BONUS COLLECTED':'YOUR DAILY COINS ARE READY';$('#dailyCopy').textContent=claimed?'Streak: '+(state.dailyStreak||1)+' day(s). Come back tomorrow for another bonus.':'Claim your daily bonus. Keep your streak going for bigger rewards.'}
 function claimDaily(){if(state.dailyDate===dayKey())return;const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.dailyStreak=state.dailyDate===dayKey(yesterday)?(state.dailyStreak||0)+1:1;const reward=dailyAmount();state.dailyDate=dayKey();state.coins+=reward;toast('Daily bonus claimed · +'+reward+' coins');update()}
 $('#dailyClaim').addEventListener('click',claimDaily);$('#claimSetReward').addEventListener('click',()=>{const unique=new Set(state.cards.map(c=>c.name)).size;if(unique<20||state.setRewardClaimed)return;state.setRewardClaimed=true;state.coins+=1000;toast('FULL COURT SET COMPLETE · +1,000 COINS');update()});
-function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/'+players.length;if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / 20';if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/players.length*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=20&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
+function update(){ $('#coins').textContent=fmt(state.coins);$('#statCards').textContent=state.cards.length;const uniqueCount=new Set(state.cards.map(c=>c.name)).size;$('#statUnique').textContent=uniqueCount+'/'+players.length;if($('#setProgressText'))$('#setProgressText').textContent=uniqueCount+' / 20';if($('#setProgressFill'))$('#setProgressFill').style.width=Math.min(100,uniqueCount/players.length*100)+'%';if($('#claimSetReward'))$('#claimSetReward').hidden=!(uniqueCount>=players.length&&!state.setRewardClaimed);$('#statBest').textContent=state.best;$('#statPacks').textContent=state.packs;$('#collectionCount').textContent=state.cards.length+' cards in your vault. Keep building.';renderDaily();renderRecent();renderCollection();renderSell();renderMissions();save()}
 function go(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===view));$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
